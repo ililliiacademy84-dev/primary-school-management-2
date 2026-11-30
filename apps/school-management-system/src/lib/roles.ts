@@ -1,0 +1,76 @@
+export const STAFF_ROLES = [
+  'Super Administrator',
+  'School Director',
+  'Registrar',
+  'Teacher',
+  'Health Officer',
+  'Report Officer',
+  'EMIS Officer',
+  'Accountant',
+] as const;
+export type StaffRole = (typeof STAFF_ROLES)[number];
+export type Role = StaffRole | 'Parent' | 'Student';
+
+export type Module =
+  | 'dashboard'
+  | 'students'
+  | 'classes'
+  | 'staff'
+  | 'attendance'
+  | 'health'
+  | 'playground'
+  | 'finance'
+  | 'documents'
+  | 'emis'
+  | 'reports'
+  | 'notifications'
+  | 'admin';
+
+type Access = 'r' | 'w';
+
+export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'admin'];
+
+const ALL_WRITE: Partial<Record<Module, Access>> = {
+  dashboard: 'r', students: 'w', classes: 'w', staff: 'w', attendance: 'w', health: 'w',
+  playground: 'w', finance: 'w', documents: 'w', emis: 'w', reports: 'r', notifications: 'w', admin: 'w',
+};
+
+export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
+  'Super Administrator': ALL_WRITE,
+  'School Director': {
+    dashboard: 'r', students: 'r', classes: 'w', staff: 'w', attendance: 'r', playground: 'w',
+    finance: 'r', documents: 'w', emis: 'r', reports: 'r', notifications: 'w',
+  },
+  Registrar: {
+    dashboard: 'r', students: 'w', classes: 'w', staff: 'r', attendance: 'r', documents: 'w',
+    reports: 'r', notifications: 'r',
+  },
+  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r' },
+  'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r' },
+  'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r' },
+  'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r' },
+  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r' },
+  Parent: {},
+  Student: {},
+};
+
+export const canRead = (role: Role | null | undefined, m: Module) => !!role && !!PERMISSIONS[role][m];
+export const canWrite = (role: Role | null | undefined, m: Module) => !!role && PERMISSIONS[role][m] === 'w';
+
+export const FINANCE_ROLES: Role[] = ['Super Administrator', 'School Director', 'Accountant'];
+export const HEALTH_ROLES: Role[] = ['Super Administrator', 'Health Officer'];
+
+export const REPORT_TYPES = [
+  'enrollment', 'registration', 'teachers', 'gender', 'grades', 'attendance',
+  'health', 'playground', 'finance', 'academicYear', 'emis',
+] as const;
+export type ReportType = (typeof REPORT_TYPES)[number];
+
+export function canSeeReport(role: Role | null | undefined, type: ReportType) {
+  if (!role || !canRead(role, 'reports')) return false;
+  if (type === 'health') return HEALTH_ROLES.includes(role);
+  if (type === 'finance') return FINANCE_ROLES.includes(role);
+  if (role === 'Health Officer') return false;
+  if (role === 'Accountant') return false;
+  return true;
+}
