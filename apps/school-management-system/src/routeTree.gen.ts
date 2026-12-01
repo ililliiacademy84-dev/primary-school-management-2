@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
+import { Route as AppAcademicsRouteImport } from './routes/_app/academics'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
 import { Route as AppClassesRouteImport } from './routes/_app/classes'
+import { Route as AppClassroomRouteImport } from './routes/_app/classroom'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
 import { Route as AppEmisRouteImport } from './routes/_app/emis'
@@ -24,6 +26,7 @@ import { Route as AppPlaygroundRouteImport } from './routes/_app/playground'
 import { Route as AppPortalRouteImport } from './routes/_app/portal'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppReportsRouteImport } from './routes/_app/reports'
+import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppStaffRouteImport } from './routes/_app/staff'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app/students/index'
 import { Route as AppStudentsIdRouteImport } from './routes/_app/students/$id'
@@ -38,6 +41,11 @@ const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAcademicsRoute = AppAcademicsRouteImport.update({
+  id: '/academics',
+  path: '/academics',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminRoute = AppAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -51,6 +59,11 @@ const AppAttendanceRoute = AppAttendanceRouteImport.update({
 const AppClassesRoute = AppClassesRouteImport.update({
   id: '/classes',
   path: '/classes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClassroomRoute = AppClassroomRouteImport.update({
+  id: '/classroom',
+  path: '/classroom',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -103,6 +116,11 @@ const AppReportsRoute = AppReportsRouteImport.update({
   path: '/reports',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRequestsRoute = AppRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStaffRoute = AppStaffRouteImport.update({
   id: '/staff',
   path: '/staff',
@@ -126,9 +144,11 @@ const AppStudentsNewRoute = AppStudentsNewRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/academics': typeof AppAcademicsRoute
   '/admin': typeof AppAdminRoute
   '/attendance': typeof AppAttendanceRoute
   '/classes': typeof AppClassesRoute
+  '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
   '/documents': typeof AppDocumentsRoute
   '/emis': typeof AppEmisRoute
@@ -139,6 +159,7 @@ export interface FileRoutesByFullPath {
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
+  '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
@@ -146,9 +167,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/academics': typeof AppAcademicsRoute
   '/admin': typeof AppAdminRoute
   '/attendance': typeof AppAttendanceRoute
   '/classes': typeof AppClassesRoute
+  '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
   '/documents': typeof AppDocumentsRoute
   '/emis': typeof AppEmisRoute
@@ -159,6 +182,7 @@ export interface FileRoutesByTo {
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
+  '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
@@ -168,9 +192,11 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/_app/academics': typeof AppAcademicsRoute
   '/_app/admin': typeof AppAdminRoute
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/classes': typeof AppClassesRoute
+  '/_app/classroom': typeof AppClassroomRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/documents': typeof AppDocumentsRoute
   '/_app/emis': typeof AppEmisRoute
@@ -181,6 +207,7 @@ export interface FileRoutesById {
   '/_app/portal': typeof AppPortalRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/reports': typeof AppReportsRoute
+  '/_app/requests': typeof AppRequestsRoute
   '/_app/staff': typeof AppStaffRoute
   '/_app/students/$id': typeof AppStudentsIdRoute
   '/_app/students/new': typeof AppStudentsNewRoute
@@ -190,9 +217,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/academics'
     | '/admin'
     | '/attendance'
     | '/classes'
+    | '/classroom'
     | '/dashboard'
     | '/documents'
     | '/emis'
@@ -203,6 +232,7 @@ export interface FileRouteTypes {
     | '/portal'
     | '/profile'
     | '/reports'
+    | '/requests'
     | '/staff'
     | '/students/$id'
     | '/students/new'
@@ -210,9 +240,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/academics'
     | '/admin'
     | '/attendance'
     | '/classes'
+    | '/classroom'
     | '/dashboard'
     | '/documents'
     | '/emis'
@@ -223,6 +255,7 @@ export interface FileRouteTypes {
     | '/portal'
     | '/profile'
     | '/reports'
+    | '/requests'
     | '/staff'
     | '/students/$id'
     | '/students/new'
@@ -231,9 +264,11 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/_app/academics'
     | '/_app/admin'
     | '/_app/attendance'
     | '/_app/classes'
+    | '/_app/classroom'
     | '/_app/dashboard'
     | '/_app/documents'
     | '/_app/emis'
@@ -244,6 +279,7 @@ export interface FileRouteTypes {
     | '/_app/portal'
     | '/_app/profile'
     | '/_app/reports'
+    | '/_app/requests'
     | '/_app/staff'
     | '/_app/students/$id'
     | '/_app/students/new'
@@ -271,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/academics': {
+      id: '/_app/academics'
+      path: '/academics'
+      fullPath: '/academics'
+      preLoaderRoute: typeof AppAcademicsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/admin': {
       id: '/_app/admin'
       path: '/admin'
@@ -290,6 +333,13 @@ declare module '@tanstack/react-router' {
       path: '/classes'
       fullPath: '/classes'
       preLoaderRoute: typeof AppClassesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/classroom': {
+      id: '/_app/classroom'
+      path: '/classroom'
+      fullPath: '/classroom'
+      preLoaderRoute: typeof AppClassroomRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/dashboard': {
@@ -362,6 +412,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReportsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/requests': {
+      id: '/_app/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof AppRequestsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/staff': {
       id: '/_app/staff'
       path: '/staff'
@@ -394,9 +451,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAcademicsRoute: typeof AppAcademicsRoute
   AppAdminRoute: typeof AppAdminRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
   AppClassesRoute: typeof AppClassesRoute
+  AppClassroomRoute: typeof AppClassroomRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppDocumentsRoute: typeof AppDocumentsRoute
   AppEmisRoute: typeof AppEmisRoute
@@ -407,6 +466,7 @@ interface AppRouteChildren {
   AppPortalRoute: typeof AppPortalRoute
   AppProfileRoute: typeof AppProfileRoute
   AppReportsRoute: typeof AppReportsRoute
+  AppRequestsRoute: typeof AppRequestsRoute
   AppStaffRoute: typeof AppStaffRoute
   AppStudentsIdRoute: typeof AppStudentsIdRoute
   AppStudentsNewRoute: typeof AppStudentsNewRoute
@@ -414,9 +474,11 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAcademicsRoute: AppAcademicsRoute,
   AppAdminRoute: AppAdminRoute,
   AppAttendanceRoute: AppAttendanceRoute,
   AppClassesRoute: AppClassesRoute,
+  AppClassroomRoute: AppClassroomRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppDocumentsRoute: AppDocumentsRoute,
   AppEmisRoute: AppEmisRoute,
@@ -427,6 +489,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortalRoute: AppPortalRoute,
   AppProfileRoute: AppProfileRoute,
   AppReportsRoute: AppReportsRoute,
+  AppRequestsRoute: AppRequestsRoute,
   AppStaffRoute: AppStaffRoute,
   AppStudentsIdRoute: AppStudentsIdRoute,
   AppStudentsNewRoute: AppStudentsNewRoute,

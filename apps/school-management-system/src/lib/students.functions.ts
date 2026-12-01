@@ -5,7 +5,7 @@ import { audit, currentYear, first, ids, notify, requireRead, requireWrite, toda
 import { HEALTH_ROLES } from './roles';
 
 function scopeCheck(a: Actor, classId: string | null) {
-  if (a.role === 'Teacher' && (!classId || !a.classIds.includes(classId))) {
+  if ((a.role === 'Teacher' || a.role === 'Homeroom Teacher') && (!classId || !a.classIds.includes(classId))) {
     throw new ZiteError('NOT_FOUND', 'No such student');
   }
 }
@@ -37,7 +37,7 @@ export const listStudents = signedInFn({ method: 'GET', description: 'Student re
         allergy: !!r.hasAllergyAlert, photo,
       };
     });
-    return a.role === 'Teacher' ? list.filter(s => s.classId && a.classIds.includes(s.classId)) : list;
+    return (a.role === 'Teacher' || a.role === 'Homeroom Teacher') ? list.filter(s => s.classId && a.classIds.includes(s.classId)) : list;
   },
 );
 
@@ -64,7 +64,7 @@ export const getStudent = signedInFn({ method: 'GET', description: 'One student 
                 GROUP BY 1, 2 ORDER BY 1`,
         params: [data.id],
       }),
-      a.role === 'Teacher' ? { rows: [] } : zite.sql({
+      (a.role === 'Teacher' || a.role === 'Homeroom Teacher') ? { rows: [] } : zite.sql({
         query: `SELECT i.id, i."invoiceNumber", i."billingPeriod", i."amount", i."discount", i."amountPaid", i."status", i."dueDate"
                 FROM "Invoices" i JOIN "InvoicesStudents" l ON l."invoicesId" = i.id WHERE l."studentsId"::text = $1
                 ORDER BY i."issueDate" DESC NULLS LAST`,

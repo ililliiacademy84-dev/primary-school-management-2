@@ -94,7 +94,7 @@ function ScheduleDialog({ value, onClose }: { value: Item | null; onClose: () =>
           <Field label="Status"><Pick value={v.status} onChange={x => x && setV({ ...v, status: x as typeof v.status })} placeholder="Status" className="w-full" options={['Scheduled', 'Completed', 'Cancelled'].map(s => ({ id: s, name: s }))} /></Field>
           <Field label="Start"><Input type="time" value={v.start} onChange={e => setV({ ...v, start: e.target.value })} /></Field>
           <Field label="End"><Input type="time" value={v.end} onChange={e => setV({ ...v, end: e.target.value })} /></Field>
-          <Field label="Supervising teacher *" className="col-span-2"><Pick value={v.supervisorId || undefined} onChange={x => setV({ ...v, supervisorId: x ?? '' })} placeholder="Choose" className="w-full" options={lk.staff.filter(s => s.role === 'Teacher')} /></Field>
+          <Field label="Supervising teacher *" className="col-span-2"><Pick value={v.supervisorId || undefined} onChange={x => setV({ ...v, supervisorId: x ?? '' })} placeholder="Choose" className="w-full" options={lk.staff.filter(s => s.role === 'Teacher' || s.role === 'Homeroom Teacher')} /></Field>
           <Field label="Classes *" className="col-span-2">
             <div className="grid grid-cols-3 gap-1.5 max-h-32 overflow-y-auto border border-border rounded-md p-2">
               {lk.classes.map(c => <label key={c.id} className="flex items-center gap-1.5 text-sm"><Checkbox checked={v.classIds.includes(c.id)} onCheckedChange={x => setV({ ...v, classIds: x ? [...v.classIds, c.id] : v.classIds.filter(i => i !== c.id) })} />{c.name}</label>)}

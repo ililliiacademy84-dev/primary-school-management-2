@@ -24,8 +24,8 @@ export const getDashboard = signedInFn({ method: 'GET', description: 'Dashboard 
     if (data.levelId) classes = classes.filter(c => gradeLevel.get(first(c.grade) ?? '') === data.levelId);
     if (data.gradeId) classes = classes.filter(c => first(c.grade) === data.gradeId);
     if (data.classId) classes = classes.filter(c => c.id === data.classId);
-    if (a.role === 'Teacher') classes = classes.filter(c => a.classIds.includes(c.id));
-    const filtered = !!(data.yearId || data.levelId || data.gradeId || data.classId || a.role === 'Teacher');
+    if ((a.role === 'Teacher' || a.role === 'Homeroom Teacher')) classes = classes.filter(c => a.classIds.includes(c.id));
+    const filtered = !!(data.yearId || data.levelId || data.gradeId || data.classId || (a.role === 'Teacher' || a.role === 'Homeroom Teacher'));
     const cls = filtered ? classes.map(c => c.id) : null;
     const day = data.to < today() ? data.to : today();
 
@@ -42,8 +42,8 @@ export const getDashboard = signedInFn({ method: 'GET', description: 'Dashboard 
          JOIN "Grades" g ON g.id = cg."gradesId" WHERE ${studentScope} GROUP BY g."name" ORDER BY ord`, [cls]),
       q(`SELECT to_char(s."enrollmentDate", 'YYYY-MM') AS m, COUNT(*) AS n FROM "Students" s
          WHERE ${studentScope} AND s."enrollmentDate" >= (now() - interval '12 months') GROUP BY 1 ORDER BY 1`, [cls]),
-      q(`SELECT COUNT(*) FILTER (WHERE "role"='Teacher') AS teachers, COUNT(*) FILTER (WHERE "role"='Teacher' AND "gender"='Male') AS male,
-         COUNT(*) FILTER (WHERE "role"='Teacher' AND "gender"='Female') AS female FROM "StaffMembers" WHERE COALESCE("status",'Active') <> 'Inactive'`),
+      q(`SELECT COUNT(*) FILTER (WHERE "role" IN ('Teacher','Homeroom Teacher')) AS teachers, COUNT(*) FILTER (WHERE "role" IN ('Teacher','Homeroom Teacher') AND "gender"='Male') AS male,
+         COUNT(*) FILTER (WHERE "role" IN ('Teacher','Homeroom Teacher') AND "gender"='Female') AS female FROM "StaffMembers" WHERE COALESCE("status",'Active') <> 'Inactive'`),
       q(`SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE a."status" IN ('Present','Late')) AS present, COUNT(*) FILTER (WHERE a."status"='Absent') AS absent
          FROM "AttendanceRecords" a WHERE a."date"::date = $2::date AND ${attScope}`, [cls, day]),
       q(`SELECT to_char(a."date", 'YYYY-MM-DD') AS d, ROUND(100.0 * COUNT(*) FILTER (WHERE a."status" IN ('Present','Late')) / NULLIF(COUNT(*),0), 1) AS rate

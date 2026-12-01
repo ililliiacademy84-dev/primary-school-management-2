@@ -88,7 +88,7 @@ export const getReport = signedInFn({ method: 'GET', description: 'Build a repor
           SELECT sm."staffNumber", sm."fullName", sm."gender", sm."qualification", sm."specialization", sm."phone", sm."employmentDate", sm."status",
             COALESCE(string_agg(DISTINCT c."name", ', '), '') AS classes
           FROM "StaffMembers" sm LEFT JOIN "ClassesStaffMembers" l ON l."staffMembersId" = sm.id LEFT JOIN "Classes" c ON c.id = l."classesId"
-          WHERE sm."role" = 'Teacher' AND ($1::text[] IS NULL OR l."classesId"::text = ANY($1::text[]))
+          WHERE sm."role" IN ('Teacher','Homeroom Teacher') AND ($1::text[] IS NULL OR l."classesId"::text = ANY($1::text[]))
           GROUP BY sm.id ORDER BY sm."fullName"`, [cls]);
         return {
           columns: [{ key: 'num', label: 'Teacher ID' }, { key: 'name', label: 'Name' }, { key: 'gender', label: 'Gender' }, { key: 'qual', label: 'Qualification' }, { key: 'spec', label: 'Specialization' }, { key: 'classes', label: 'Classes' }, { key: 'phone', label: 'Phone' }, { key: 'since', label: 'Employed' }, { key: 'status', label: 'Status' }],
@@ -169,7 +169,7 @@ export const getReport = signedInFn({ method: 'GET', description: 'Build a repor
       case 'emis': {
         const [{ rows: cs }, t, at] = await Promise.all([
           q(`${CLASS_STATS}`, [cls]),
-          q(`SELECT COUNT(*) FILTER (WHERE "gender"='Male') AS m, COUNT(*) FILTER (WHERE "gender"='Female') AS f FROM "StaffMembers" WHERE "role"='Teacher' AND COALESCE("status",'Active') <> 'Inactive'`, []),
+          q(`SELECT COUNT(*) FILTER (WHERE "gender"='Male') AS m, COUNT(*) FILTER (WHERE "gender"='Female') AS f FROM "StaffMembers" WHERE "role" IN ('Teacher','Homeroom Teacher') AND COALESCE("status",'Active') <> 'Inactive'`, []),
           q(`SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE "status" IN ('Present','Late')) / NULLIF(COUNT(*),0),1) AS rate FROM "AttendanceRecords" WHERE "date"::date BETWEEN $1::date AND $2::date`, [data.from, data.to]),
         ]);
         const boys = cs.reduce((x, r) => x + n(r.boys), 0), girls = cs.reduce((x, r) => x + n(r.girls), 0);

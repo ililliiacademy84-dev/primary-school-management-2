@@ -11,6 +11,7 @@ export const LANGUAGES = [
 export type Lang = (typeof LANGUAGES)[number]['code'];
 
 const en = {
+  academics: 'Exams & Academics', classroom: 'Classroom & Diary', requests: 'Leave & Complaints',
   post: 'Post', profile: 'My profile', noAccess: 'You do not have access to this page', excel: 'Excel', pdf: 'PDF', 
   dashboard: 'Dashboard', students: 'Students', classes: 'Classes & Levels', staff: 'Teachers & Staff', attendance: 'Attendance',
   health: 'Health', playground: 'Playground', finance: 'Fees & Expenses', documents: 'ID Cards & Certificates', emis: 'EMIS',
@@ -34,6 +35,7 @@ const en = {
 type Dict = Record<keyof typeof en, string>;
 
 const om: Partial<Dict> = {
+  academics: 'Qormaata fi Barnoota', classroom: 'Daree fi Hojii Manaa', requests: 'Boqonnaa fi Komii',
   post: 'Maxxansi', profile: 'Piroofaayilii koo', noAccess: 'Fuula kana argachuuf hayyama hin qabdu', 
   dashboard: 'Gabatee', students: 'Barattoota', classes: 'Daree fi Sadarkaa', staff: 'Barsiisotaa fi Hojjettoota', attendance: 'Argamuu',
   health: 'Fayyaa', playground: 'Dirree Taphaa', finance: 'Kaffaltii fi Baasii', documents: 'Waraqaa Eenyummaa fi Ragaa', reports: 'Gabaasa',
@@ -55,6 +57,7 @@ const om: Partial<Dict> = {
 };
 
 const am: Partial<Dict> = {
+  academics: 'ፈተና እና ትምህርት', classroom: 'ክፍል እና የቤት ስራ', requests: 'ፈቃድ እና ቅሬታ',
   post: 'ለጥፍ', profile: 'የእኔ መገለጫ', noAccess: 'ይህን ገጽ ለማየት ፈቃድ የለዎትም', 
   dashboard: 'ዳሽቦርድ', students: 'ተማሪዎች', classes: 'ክፍሎች እና ደረጃዎች', staff: 'መምህራን እና ሰራተኞች', attendance: 'ክትትል',
   health: 'ጤና', playground: 'መጫወቻ ሜዳ', finance: 'ክፍያ እና ወጪ', documents: 'መታወቂያ እና ሰርተፊኬት', reports: 'ሪፖርቶች', notifications: 'ማሳወቂያዎች',
@@ -75,6 +78,7 @@ const am: Partial<Dict> = {
 };
 
 const so: Partial<Dict> = {
+  academics: 'Imtixaanaad iyo Waxbarasho', classroom: 'Fasalka iyo Shaqada Guriga', requests: 'Fasax iyo Cabasho',
   post: 'Dhig', profile: 'Astaantayda', noAccess: 'Ma lihid fasax boggan', 
   dashboard: 'Dashboard', students: 'Ardayda', classes: 'Fasallada & Heerarka', staff: 'Macallimiinta & Shaqaalaha', attendance: 'Joogitaanka',
   health: 'Caafimaadka', playground: 'Garoonka Ciyaarta', finance: 'Lacagaha & Kharashka', documents: 'Kaararka & Shahaadooyinka', reports: 'Warbixinnada',
@@ -96,6 +100,7 @@ const so: Partial<Dict> = {
 };
 
 const ti: Partial<Dict> = {
+  academics: 'ፈተናን ትምህርትን', classroom: 'ክፍልን ዕዮ ገዛን', requests: 'ፍቓድን ጥርዓንን',
   post: 'ልጠፍ', profile: 'መግለጺ ናተይ', noAccess: 'ነዚ ገጽ ንምርኣይ ፍቓድ የብልካን', 
   dashboard: 'ዳሽቦርድ', students: 'ተመሃሮ', classes: 'ክፍልታትን ደረጃታትን', staff: 'መምህራንን ሰራሕተኛታትን', attendance: 'ምህላው',
   health: 'ጥዕና', playground: 'ሜዳ ጸወታ', finance: 'ክፍሊትን ወጻኢን', documents: 'መንነትን ሰርቲፊኬትን', reports: 'ጸብጻባት', notifications: 'መፍለጢታት',
@@ -116,6 +121,7 @@ const ti: Partial<Dict> = {
 };
 
 const ar: Partial<Dict> = {
+  academics: 'الامتحانات والأكاديميات', classroom: 'الفصل والواجبات', requests: 'الإجازات والشكاوى',
   post: 'نشر', profile: 'ملفي الشخصي', noAccess: 'ليس لديك صلاحية لهذه الصفحة', 
   dashboard: 'لوحة التحكم', students: 'الطلاب', classes: 'الفصول والمراحل', staff: 'المعلمون والموظفون', attendance: 'الحضور',
   health: 'الصحة', playground: 'الملعب', finance: 'الرسوم والمصروفات', documents: 'البطاقات والشهادات', emis: 'نظام EMIS', reports: 'التقارير',

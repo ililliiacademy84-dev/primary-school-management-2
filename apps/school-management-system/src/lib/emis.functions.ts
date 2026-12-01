@@ -25,7 +25,7 @@ export const getEmisData = signedInFn({ method: 'GET', description: 'EMIS datase
       }),
       zite.sql({
         query: `SELECT "staffNumber", "fullName", "gender", "qualification", "specialization", "employmentDate", "status" FROM "StaffMembers"
-                WHERE "role"='Teacher' AND COALESCE("status",'Active') <> 'Inactive' ORDER BY "fullName"`,
+                WHERE "role" IN ('Teacher','Homeroom Teacher') AND COALESCE("status",'Active') <> 'Inactive' ORDER BY "fullName"`,
       }),
       zite.sql({
         query: `SELECT to_char(a."date",'YYYY-MM') AS m, COUNT(*) AS total, COUNT(*) FILTER (WHERE a."status" IN ('Present','Late')) AS present

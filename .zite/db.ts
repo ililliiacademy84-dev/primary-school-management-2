@@ -87,6 +87,27 @@
 //   "InvoicesPayments" — columns: "invoicesId", "paymentsId" (joins "Invoices" and "Payments")
 //   "PaymentsStudents" — columns: "paymentsId", "studentsId" (joins "Payments" and "Students")
 //   "AcademicYearsEmisSyncLogs" — columns: "academicYearsId", "emisSyncLogsId" (joins "Academic Years" and "EMIS Sync Logs")
+//   "GradesSubjects" — columns: "gradesId", "subjectsId" (joins "Grades" and "Subjects")
+//   "ClassesTimetableEntries" — columns: "classesId", "timetableEntriesId" (joins "Classes" and "Timetable Entries")
+//   "SubjectsTimetableEntries" — columns: "subjectsId", "timetableEntriesId" (joins "Subjects" and "Timetable Entries")
+//   "StaffMembersTimetableEntries" — columns: "staffMembersId", "timetableEntriesId" (joins "Staff Members" and "Timetable Entries")
+//   "AcademicYearsExams" — columns: "academicYearsId", "examsId" (joins "Academic Years" and "Exams")
+//   "ExamMarksExams" — columns: "examMarksId", "examsId" (joins "Exam Marks" and "Exams")
+//   "ExamMarksStudents" — columns: "examMarksId", "studentsId" (joins "Exam Marks" and "Students")
+//   "ExamMarksSubjects" — columns: "examMarksId", "subjectsId" (joins "Exam Marks" and "Subjects")
+//   "ClassesExamMarks" — columns: "classesId", "examMarksId" (joins "Classes" and "Exam Marks")
+//   "ExamsResultRemarks" — columns: "examsId", "resultRemarksId" (joins "Exams" and "Result Remarks")
+//   "ResultRemarksStudents" — columns: "resultRemarksId", "studentsId" (joins "Result Remarks" and "Students")
+//   "ExamTimetableExams" — columns: "examTimetableId", "examsId" (joins "Exam Timetable" and "Exams")
+//   "ExamTimetableGrades" — columns: "examTimetableId", "gradesId" (joins "Exam Timetable" and "Grades")
+//   "ExamTimetableSubjects" — columns: "examTimetableId", "subjectsId" (joins "Exam Timetable" and "Subjects")
+//   "ClassesHomeworkDiaries" — columns: "classesId", "homeworkDiariesId" (joins "Classes" and "Homework Diaries")
+//   "HomeworkDiariesSubjects" — columns: "homeworkDiariesId", "subjectsId" (joins "Homework Diaries" and "Subjects")
+//   "ClassesStudyMaterials" — columns: "classesId", "studyMaterialsId" (joins "Classes" and "Study Materials")
+//   "StudyMaterialsSubjects" — columns: "studyMaterialsId", "subjectsId" (joins "Study Materials" and "Subjects")
+//   "LeaveRequestsStaffMembers" — columns: "leaveRequestsId", "staffMembersId" (joins "Leave Requests" and "Staff Members")
+//   "LeaveRequestsStudents" — columns: "leaveRequestsId", "studentsId" (joins "Leave Requests" and "Students")
+//   "ComplaintsStudents" — columns: "complaintsId", "studentsId" (joins "Complaints" and "Students")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -151,6 +172,8 @@ export type AcademicYearsRecordType = {
   enrollments?: string | string[];
   /** Links to emisSyncLogs ("EMIS Sync Logs"). "EMIS Sync Logs" */
   emisSyncLogs?: string | string[];
+  /** Links to exams ("Exams"). "Exams" */
+  exams?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Academic Years" table. */
@@ -162,6 +185,7 @@ export type AcademicYearsRecordInput = {
   classes: string | string[] | null;
   enrollments: string | string[] | null;
   emisSyncLogs: string | string[] | null;
+  exams: string | string[] | null;
 };
 
 /** A record in the "Educational Levels" table, as it is read back. */
@@ -197,6 +221,10 @@ export type GradesRecordType = {
   sortOrder?: number;
   /** Links to classes ("Classes"). "Classes" */
   classes?: string | string[];
+  /** Links to subjects ("Subjects"). "Subjects" */
+  subjects?: string | string[];
+  /** Links to examTimetable ("Exam Timetable"). "Exam Timetable" */
+  examTimetable?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Grades" table. */
@@ -205,6 +233,8 @@ export type GradesRecordInput = {
   educationalLevel: string | string[] | null;
   sortOrder: string | number | null;
   classes: string | string[] | null;
+  subjects: string | string[] | null;
+  examTimetable: string | string[] | null;
 };
 
 /** A record in the "Staff Members" table, as it is read back. */
@@ -229,6 +259,10 @@ export type StaffMembersRecordType = {
   classes?: string | string[];
   /** Links to playgroundSchedules ("Playground Schedules"). "Playground Schedules" */
   playgroundSchedules?: string | string[];
+  /** Links to timetableEntries ("Timetable Entries"). "Timetable Entries" */
+  timetableEntries?: string | string[];
+  /** Links to leaveRequests ("Leave Requests"). "Leave Requests" */
+  leaveRequests?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Staff Members" table. */
@@ -248,6 +282,8 @@ export type StaffMembersRecordInput = {
   accessEnabled: string | boolean | null;
   classes: string | string[] | null;
   playgroundSchedules: string | string[] | null;
+  timetableEntries: string | string[] | null;
+  leaveRequests: string | string[] | null;
 };
 
 /** A record in the "Classes" table, as it is read back. */
@@ -273,6 +309,14 @@ export type ClassesRecordType = {
   attendanceRecords?: string | string[];
   /** Links to playgroundSchedules ("Playground Schedules"). "Playground Schedules" */
   playgroundSchedules?: string | string[];
+  /** Links to timetableEntries ("Timetable Entries"). "Timetable Entries" */
+  timetableEntries?: string | string[];
+  /** Links to examMarks ("Exam Marks"). "Exam Marks" */
+  examMarks?: string | string[];
+  /** Links to homeworkDiaries ("Homework Diaries"). "Homework Diaries" */
+  homeworkDiaries?: string | string[];
+  /** Links to studyMaterials ("Study Materials"). "Study Materials" */
+  studyMaterials?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Classes" table. */
@@ -288,6 +332,10 @@ export type ClassesRecordInput = {
   enrollments: string | string[] | null;
   attendanceRecords: string | string[] | null;
   playgroundSchedules: string | string[] | null;
+  timetableEntries: string | string[] | null;
+  examMarks: string | string[] | null;
+  homeworkDiaries: string | string[] | null;
+  studyMaterials: string | string[] | null;
 };
 
 /** A record in the "Guardians" table, as it is read back. */
@@ -356,6 +404,14 @@ export type StudentsRecordType = {
   invoices?: string | string[];
   /** Links to payments ("Payments"). "Payments" */
   payments?: string | string[];
+  /** Links to examMarks ("Exam Marks"). "Exam Marks" */
+  examMarks?: string | string[];
+  /** Links to resultRemarks ("Result Remarks"). "Result Remarks" */
+  resultRemarks?: string | string[];
+  /** Links to leaveRequests ("Leave Requests"). "Leave Requests" */
+  leaveRequests?: string | string[];
+  /** Links to complaints ("Complaints"). "Complaints" */
+  complaints?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Students" table. */
@@ -382,6 +438,10 @@ export type StudentsRecordInput = {
   playgroundRecords: string | string[] | null;
   invoices: string | string[] | null;
   payments: string | string[] | null;
+  examMarks: string | string[] | null;
+  resultRemarks: string | string[] | null;
+  leaveRequests: string | string[] | null;
+  complaints: string | string[] | null;
 };
 
 /** A record in the "Enrollments" table, as it is read back. */
@@ -753,6 +813,309 @@ export type AuditLogsRecordInput = {
   details: string | null;
 };
 
+/** A record in the "Subjects" table, as it is read back. */
+export type SubjectsRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  code?: string;
+  /** Links to grades ("Grades"). "Grades" */
+  grades?: string | string[];
+  /** Links to timetableEntries ("Timetable Entries"). "Timetable Entries" */
+  timetableEntries?: string | string[];
+  /** Links to examMarks ("Exam Marks"). "Exam Marks" */
+  examMarks?: string | string[];
+  /** Links to examTimetable ("Exam Timetable"). "Exam Timetable" */
+  examTimetable?: string | string[];
+  /** Links to homeworkDiaries ("Homework Diaries"). "Homework Diaries" */
+  homeworkDiaries?: string | string[];
+  /** Links to studyMaterials ("Study Materials"). "Study Materials" */
+  studyMaterials?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Subjects" table. */
+export type SubjectsRecordInput = {
+  name: string | null;
+  code: string | null;
+  grades: string | string[] | null;
+  timetableEntries: string | string[] | null;
+  examMarks: string | string[] | null;
+  examTimetable: string | string[] | null;
+  homeworkDiaries: string | string[] | null;
+  studyMaterials: string | string[] | null;
+};
+
+/** A record in the "Timetable Entries" table, as it is read back. */
+export type TimetableEntriesRecordType = {
+  id: string;
+  /** Primary field. "Label" */
+  label?: string;
+  /** Links to classes ("Classes"). "Class" */
+  class?: string | string[];
+  /** Links to subjects ("Subjects"). "Subject" */
+  subject?: string | string[];
+  /** Links to staffMembers ("Staff Members"). "Teacher" */
+  teacher?: string | string[];
+  day?: "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | string;
+  startTime?: string;
+  endTime?: string;
+  room?: string;
+};
+
+/** What you may write when creating or updating a record in the "Timetable Entries" table. */
+export type TimetableEntriesRecordInput = {
+  label: string | null;
+  class: string | string[] | null;
+  subject: string | string[] | null;
+  teacher: string | string[] | null;
+  day: "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | string | null;
+  startTime: string | null;
+  endTime: string | null;
+  room: string | null;
+};
+
+/** A record in the "Exams" table, as it is read back. */
+export type ExamsRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  examType?: "Test" | "Term Exam" | "Final Exam" | string;
+  /** Links to academicYears ("Academic Years"). "Academic Year" */
+  academicYear?: string | string[];
+  /** "Start Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  startDate?: string;
+  /** "End Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  endDate?: string;
+  /** "Max Marks". 0 decimal places, format: local (e.g. 1,000,000.50) */
+  maxMarks?: number;
+  /** "Weight". 0 decimal places, format: local (e.g. 1,000,000.50) */
+  weight?: number;
+  status?: "Upcoming" | "Marks Entry" | "Published" | string;
+  /** Links to examMarks ("Exam Marks"). "Exam Marks" */
+  examMarks?: string | string[];
+  /** Links to resultRemarks ("Result Remarks"). "Result Remarks" */
+  resultRemarks?: string | string[];
+  /** Links to examTimetable ("Exam Timetable"). "Exam Timetable" */
+  examTimetable?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Exams" table. */
+export type ExamsRecordInput = {
+  name: string | null;
+  examType: "Test" | "Term Exam" | "Final Exam" | string | null;
+  academicYear: string | string[] | null;
+  startDate: string | Date | null;
+  endDate: string | Date | null;
+  maxMarks: string | number | null;
+  weight: string | number | null;
+  status: "Upcoming" | "Marks Entry" | "Published" | string | null;
+  examMarks: string | string[] | null;
+  resultRemarks: string | string[] | null;
+  examTimetable: string | string[] | null;
+};
+
+/** A record in the "Exam Marks" table, as it is read back. */
+export type ExamMarksRecordType = {
+  id: string;
+  /** Primary field. "Mark Key" */
+  markKey?: string;
+  /** Links to exams ("Exams"). "Exam" */
+  exam?: string | string[];
+  /** Links to students ("Students"). "Student" */
+  student?: string | string[];
+  /** Links to subjects ("Subjects"). "Subject" */
+  subject?: string | string[];
+  /** Links to classes ("Classes"). "Class" */
+  class?: string | string[];
+  /** "Marks Obtained". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  marksObtained?: number;
+  /** "Max Marks". 0 decimal places, format: local (e.g. 1,000,000.50) */
+  maxMarks?: number;
+  absent?: boolean;
+  enteredBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Exam Marks" table. */
+export type ExamMarksRecordInput = {
+  markKey: string | null;
+  exam: string | string[] | null;
+  student: string | string[] | null;
+  subject: string | string[] | null;
+  class: string | string[] | null;
+  marksObtained: string | number | null;
+  maxMarks: string | number | null;
+  absent: string | boolean | null;
+  enteredBy: string | string[] | null;
+};
+
+/** A record in the "Result Remarks" table, as it is read back. */
+export type ResultRemarksRecordType = {
+  id: string;
+  /** Primary field. "Remark Key" */
+  remarkKey?: string;
+  /** Links to exams ("Exams"). "Exam" */
+  exam?: string | string[];
+  /** Links to students ("Students"). "Student" */
+  student?: string | string[];
+  remark?: string;
+  writtenBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Result Remarks" table. */
+export type ResultRemarksRecordInput = {
+  remarkKey: string | null;
+  exam: string | string[] | null;
+  student: string | string[] | null;
+  remark: string | null;
+  writtenBy: string | string[] | null;
+};
+
+/** A record in the "Exam Timetable" table, as it is read back. */
+export type ExamTimetableRecordType = {
+  id: string;
+  /** Primary field. "Label" */
+  label?: string;
+  /** Links to exams ("Exams"). "Exam" */
+  exam?: string | string[];
+  /** Links to grades ("Grades"). "Grade" */
+  grade?: string | string[];
+  /** Links to subjects ("Subjects"). "Subject" */
+  subject?: string | string[];
+  /** "Paper Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  paperDate?: string;
+  startTime?: string;
+  endTime?: string;
+};
+
+/** What you may write when creating or updating a record in the "Exam Timetable" table. */
+export type ExamTimetableRecordInput = {
+  label: string | null;
+  exam: string | string[] | null;
+  grade: string | string[] | null;
+  subject: string | string[] | null;
+  paperDate: string | Date | null;
+  startTime: string | null;
+  endTime: string | null;
+};
+
+/** A record in the "Homework Diaries" table, as it is read back. */
+export type HomeworkDiariesRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  /** Links to classes ("Classes"). "Class" */
+  class?: string | string[];
+  /** Links to subjects ("Subjects"). "Subject" */
+  subject?: string | string[];
+  /** "Diary Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  diaryDate?: string;
+  /** "Due Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  dueDate?: string;
+  details?: string;
+  postedBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Homework Diaries" table. */
+export type HomeworkDiariesRecordInput = {
+  title: string | null;
+  class: string | string[] | null;
+  subject: string | string[] | null;
+  diaryDate: string | Date | null;
+  dueDate: string | Date | null;
+  details: string | null;
+  postedBy: string | string[] | null;
+};
+
+/** A record in the "Study Materials" table, as it is read back. */
+export type StudyMaterialsRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  /** Links to classes ("Classes"). "Class" */
+  class?: string | string[];
+  /** Links to subjects ("Subjects"). "Subject" */
+  subject?: string | string[];
+  materialType?: "Notes" | "Lecture Video" | "Worksheet" | "Online Class" | "Other" | string;
+  description?: string;
+  link?: string;
+  files?: ZiteAttachment[];
+  /** "Scheduled For". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  scheduledFor?: string;
+  postedBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Study Materials" table. */
+export type StudyMaterialsRecordInput = {
+  title: string | null;
+  class: string | string[] | null;
+  subject: string | string[] | null;
+  materialType: "Notes" | "Lecture Video" | "Worksheet" | "Online Class" | "Other" | string | null;
+  description: string | null;
+  link: string | null;
+  files: ZiteAttachmentInput[] | ZiteAttachmentInput | null;
+  scheduledFor: string | Date | null;
+  postedBy: string | string[] | null;
+};
+
+/** A record in the "Leave Requests" table, as it is read back. */
+export type LeaveRequestsRecordType = {
+  id: string;
+  /** Primary field. "Reason" */
+  reason?: string;
+  applicantType?: "Staff" | "Student" | string;
+  /** Links to staffMembers ("Staff Members"). "Staff Member" */
+  staffMember?: string | string[];
+  /** Links to students ("Students"). "Student" */
+  student?: string | string[];
+  leaveType?: "Sick" | "Casual" | "Family" | "Other" | string;
+  /** "From Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  fromDate?: string;
+  /** "To Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  toDate?: string;
+  status?: "Pending" | "Approved" | "Rejected" | string;
+  reviewNote?: string;
+  requestedBy?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Leave Requests" table. */
+export type LeaveRequestsRecordInput = {
+  reason: string | null;
+  applicantType: "Staff" | "Student" | string | null;
+  staffMember: string | string[] | null;
+  student: string | string[] | null;
+  leaveType: "Sick" | "Casual" | "Family" | "Other" | string | null;
+  fromDate: string | Date | null;
+  toDate: string | Date | null;
+  status: "Pending" | "Approved" | "Rejected" | string | null;
+  reviewNote: string | null;
+  requestedBy: string | string[] | null;
+};
+
+/** A record in the "Complaints" table, as it is read back. */
+export type ComplaintsRecordType = {
+  id: string;
+  /** Primary field. "Subject Line" */
+  subjectLine?: string;
+  message?: string;
+  /** Links to students ("Students"). "Student" */
+  student?: string | string[];
+  status?: "Open" | "In Progress" | "Resolved" | string;
+  response?: string;
+  submittedBy?: string | string[];
+  /** Read-only. "Submitted At". Auto-set when record was created (ISO 8601) */
+  submittedAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Complaints" table. */
+export type ComplaintsRecordInput = {
+  subjectLine: string | null;
+  message: string | null;
+  student: string | string[] | null;
+  status: "Open" | "In Progress" | "Resolved" | string | null;
+  response: string | null;
+  submittedBy: string | string[] | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -784,6 +1147,16 @@ export const zite = {
   notifications: createTableClient<NotificationsRecordType, NotificationsRecordInput>('Notifications'), // "Notifications"
   emisSyncLogs: createTableClient<EmisSyncLogsRecordType, EmisSyncLogsRecordInput>('EmisSyncLogs'), // "EMIS Sync Logs"
   auditLogs: createTableClient<AuditLogsRecordType, AuditLogsRecordInput>('AuditLogs'), // "Audit Logs"
+  subjects: createTableClient<SubjectsRecordType, SubjectsRecordInput>('Subjects'), // "Subjects"
+  timetableEntries: createTableClient<TimetableEntriesRecordType, TimetableEntriesRecordInput>('TimetableEntries'), // "Timetable Entries"
+  exams: createTableClient<ExamsRecordType, ExamsRecordInput>('Exams'), // "Exams"
+  examMarks: createTableClient<ExamMarksRecordType, ExamMarksRecordInput>('ExamMarks'), // "Exam Marks"
+  resultRemarks: createTableClient<ResultRemarksRecordType, ResultRemarksRecordInput>('ResultRemarks'), // "Result Remarks"
+  examTimetable: createTableClient<ExamTimetableRecordType, ExamTimetableRecordInput>('ExamTimetable'), // "Exam Timetable"
+  homeworkDiaries: createTableClient<HomeworkDiariesRecordType, HomeworkDiariesRecordInput>('HomeworkDiaries'), // "Homework Diaries"
+  studyMaterials: createTableClient<StudyMaterialsRecordType, StudyMaterialsRecordInput>('StudyMaterials'), // "Study Materials"
+  leaveRequests: createTableClient<LeaveRequestsRecordType, LeaveRequestsRecordInput>('LeaveRequests'), // "Leave Requests"
+  complaints: createTableClient<ComplaintsRecordType, ComplaintsRecordInput>('Complaints'), // "Complaints"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

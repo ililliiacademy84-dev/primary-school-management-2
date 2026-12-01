@@ -79,7 +79,7 @@ export function StaffDialog({ value, onClose, nextNumber }: { value: StaffRow | 
             <Field label="Status"><Pick value={v.status} onChange={x => x && setV({ ...v, status: x as typeof v.status })} placeholder="Status" className="w-full" options={['Active', 'On Leave', 'Inactive'].map(s => ({ id: s, name: s }))} /></Field>
           </div>
         </div>
-        {v.role === 'Teacher' && lk && (
+        {(v.role === 'Teacher' || v.role === 'Homeroom Teacher') && lk && (
           <Field label="Assigned classes">
             <div className="grid sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto border border-border rounded-md p-2">
               {lk.classes.map(c => (
@@ -96,7 +96,7 @@ export function StaffDialog({ value, onClose, nextNumber }: { value: StaffRow | 
 }
 
 export const nextStaffNumber = (rows: StaffRow[], role: string) => {
-  const prefix = role === 'Teacher' ? 'TCH-' : 'STF-';
+  const prefix = role === 'Teacher' || role === 'Homeroom Teacher' ? 'TCH-' : 'STF-';
   const max = Math.max(0, ...rows.map(r => (r.staffNumber.startsWith(prefix) ? Number(r.staffNumber.slice(4)) || 0 : 0)));
   return `${prefix}${String(max + 1).padStart(4, '0')}`;
 };

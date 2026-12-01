@@ -5,7 +5,7 @@ import { canWrite } from './roles';
 import { audit, first, ids, notify, requireRead, requireWrite, type Actor } from './actor.server';
 
 function checkClass(a: Actor, classId: string) {
-  if (a.role === 'Teacher' && !a.classIds.includes(classId)) throw new ZiteError('FORBIDDEN', 'Not your class');
+  if ((a.role === 'Teacher' || a.role === 'Homeroom Teacher') && !a.classIds.includes(classId)) throw new ZiteError('FORBIDDEN', 'Not your class');
 }
 
 const STATUSES = ['Present', 'Absent', 'Late', 'Excused'] as const;

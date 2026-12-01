@@ -96,7 +96,7 @@
     "use-debounce": "10.0.6",
     "vite": "8.3.4",
     "wrangler": "4.149.0",
-    "zitejs": "0.10.29",
+    "zitejs": "0.10.36",
     "zod": "4.6.5"
   },
   "devDependencies": {

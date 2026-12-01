@@ -55,7 +55,7 @@ export const savePlayground = signedInFn({ method: 'POST', description: 'Create 
     await notify({
       title: data.id ? 'Playground schedule changed' : 'New playground activity',
       message: `${data.name} on ${data.date}, ${data.start}–${data.end}${data.status === 'Cancelled' ? ' (cancelled)' : ''}`,
-      category: 'Playground', roles: ['Teacher', 'School Director'], link: '/playground',
+      category: 'Playground', roles: ['Teacher', 'Homeroom Teacher', 'School Director'], link: '/playground',
     });
   });
 

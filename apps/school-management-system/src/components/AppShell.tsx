@@ -4,14 +4,14 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
+  School, Search, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { Sheet, SheetContent } from '@project/components/ui/sheet';
 import { Popover, PopoverContent, PopoverTrigger } from '@project/components/ui/popover';
 import { Button } from '@project/components/ui/button';
-import { canRead, type Module } from '../lib/roles';
+import { canRead, FAMILY_MODULES, type Module } from '../lib/roles';
 import { LANGUAGES, useI18n, type Lang, type TKey } from '../lib/i18n';
 import type { getSession } from '../lib/core.functions';
 import { notificationsQuery } from '../lib/queries';
@@ -25,6 +25,9 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/classes', key: 'classes', icon: School, module: 'classes' },
   { to: '/staff', key: 'staff', icon: GraduationCap, module: 'staff' },
   { to: '/attendance', key: 'attendance', icon: ClipboardCheck, module: 'attendance' },
+  { to: '/academics', key: 'academics', icon: Award, module: 'academics' },
+  { to: '/classroom', key: 'classroom', icon: BookMarked, module: 'classroom' },
+  { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
   { to: '/health', key: 'health', icon: HeartPulse, module: 'health' },
   { to: '/playground', key: 'playground', icon: Trophy, module: 'playground' },
   { to: '/finance', key: 'finance', icon: Wallet, module: 'finance' },
@@ -41,7 +44,7 @@ function Sidebar({ session, onNavigate }: { session: Session; onNavigate?: () =>
   const { pathname } = useLocation();
   const role = session.actor.role;
   const family = role === 'Parent' || role === 'Student';
-  const items = NAV.filter(n => (n.module === 'portal' ? family : family ? n.module === 'notifications' : canRead(role, n.module as Module)));
+  const items = NAV.filter(n => (n.module === 'portal' ? family : family ? FAMILY_MODULES.includes(n.module as Module) : canRead(role, n.module as Module)));
   return (
     <div className="h-full flex flex-col bg-sidebar text-sidebar-foreground">
       <div className="h-3 bg-[radial-gradient(circle,hsl(var(--primary))_1.5px,transparent_2px)] [background-size:12px_6px] opacity-70" />

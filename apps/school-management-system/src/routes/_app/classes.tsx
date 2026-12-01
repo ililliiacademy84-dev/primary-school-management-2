@@ -91,7 +91,7 @@ function ClassDialog({ lk, value, onClose }: { lk: Lookups; value: Lookups['clas
     section: value?.section ?? 'A', room: value?.room ?? '', capacity: value?.capacity ?? 40, teacherIds: value?.teacherIds ?? [],
   });
   const m = useSave(() => saveClass({ data: { ...v, id: value?.id } }), onClose);
-  const teachers = lk.staff.filter(s => s.role === 'Teacher');
+  const teachers = lk.staff.filter(s => s.role === 'Teacher' || s.role === 'Homeroom Teacher');
   return (
     <Dialog open onOpenChange={o => !o && onClose()}>
       <DialogContent className="max-w-lg">

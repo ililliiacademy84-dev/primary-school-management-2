@@ -3,6 +3,7 @@ export const STAFF_ROLES = [
   'School Director',
   'Registrar',
   'Teacher',
+  'Homeroom Teacher',
   'Health Officer',
   'Report Officer',
   'EMIS Officer',
@@ -24,15 +25,20 @@ export type Module =
   | 'emis'
   | 'reports'
   | 'notifications'
+  | 'academics'
+  | 'classroom'
+  | 'leave'
+  | 'complaints'
   | 'admin';
 
 type Access = 'r' | 'w';
 
-export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'admin'];
+export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin'];
 
 const ALL_WRITE: Partial<Record<Module, Access>> = {
   dashboard: 'r', students: 'w', classes: 'w', staff: 'w', attendance: 'w', health: 'w',
   playground: 'w', finance: 'w', documents: 'w', emis: 'w', reports: 'r', notifications: 'w', admin: 'w',
+  academics: 'w', classroom: 'w', leave: 'w', complaints: 'w',
 };
 
 export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
@@ -40,16 +46,18 @@ export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
   'School Director': {
     dashboard: 'r', students: 'r', classes: 'w', staff: 'w', attendance: 'r', playground: 'w',
     finance: 'r', documents: 'w', emis: 'r', reports: 'r', notifications: 'w',
+    academics: 'w', classroom: 'r', leave: 'w', complaints: 'w',
   },
   Registrar: {
     dashboard: 'r', students: 'w', classes: 'w', staff: 'r', attendance: 'r', documents: 'w',
-    reports: 'r', notifications: 'r',
+    reports: 'r', notifications: 'r', academics: 'r', leave: 'r', complaints: 'r',
   },
-  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r' },
-  'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r' },
-  'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r' },
-  'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r' },
-  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r' },
+  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r' },
+  'Homeroom Teacher': { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', reports: 'r' },
+  'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r', leave: 'r' },
+  'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r', academics: 'r', leave: 'r' },
+  'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r', leave: 'r' },
+  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r', leave: 'r' },
   Parent: {},
   Student: {},
 };
@@ -74,3 +82,8 @@ export function canSeeReport(role: Role | null | undefined, type: ReportType) {
   if (role === 'Accountant') return false;
   return true;
 }
+
+/** Modules a parent or student opens (server functions scope them to their own children). */
+export const FAMILY_MODULES: Module[] = ['academics', 'classroom', 'leave', 'complaints', 'notifications'];
+export const TEACHING_ROLES: Role[] = ['Teacher', 'Homeroom Teacher'];
+export const LEAVE_REVIEWERS: Role[] = ['Super Administrator', 'School Director'];
