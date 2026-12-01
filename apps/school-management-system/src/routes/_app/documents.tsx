@@ -15,6 +15,7 @@ import { openPrint } from '../../lib/exporters';
 import { certificateHtml, staffCardsHtml, studentCardsHtml, type CertKind, type School } from '../../lib/templates';
 import { Empty, Field, PageHeader, Panel } from '../../components/kit';
 import { Pick } from '../../components/ScopeFilters';
+import { CertificateDesigner, IdCardDesigner } from '../../components/designs/Designers';
 
 const studentsQuery = queryOptions({ queryKey: ['students', 'list'], queryFn: () => listStudents() });
 
@@ -33,8 +34,10 @@ function Documents() {
   return (
     <div>
       <PageHeader title="ID Cards & Certificates" icon={IdCard} subtitle="Print-ready documents from student and staff records" />
-      <Tabs defaultValue="students">
-        <TabsList><TabsTrigger value="students">Student cards</TabsTrigger><TabsTrigger value="staff">Staff cards</TabsTrigger><TabsTrigger value="certs">Certificates</TabsTrigger></TabsList>
+      <Tabs defaultValue="designed-ids">
+        <TabsList className="flex-wrap h-auto"><TabsTrigger value="designed-ids">Designer ID cards</TabsTrigger><TabsTrigger value="designed-certs">Designer certificates</TabsTrigger><TabsTrigger value="students">Student cards</TabsTrigger><TabsTrigger value="staff">Staff cards</TabsTrigger><TabsTrigger value="certs">Certificates</TabsTrigger></TabsList>
+        <TabsContent value="designed-ids"><IdCardDesigner /></TabsContent>
+        <TabsContent value="designed-certs"><CertificateDesigner /></TabsContent>
         <TabsContent value="students"><StudentCards /></TabsContent>
         <TabsContent value="staff"><StaffCards /></TabsContent>
         <TabsContent value="certs"><Certificates /></TabsContent>

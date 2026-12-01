@@ -628,6 +628,20 @@
               "inverseFieldId": "fnrRRkTbKqA"
             }
           }
+        },
+        {
+          "id": "f3v1AVXaRDx",
+          "sdkName": "staffAttendance",
+          "definition": {
+            "name": "Staff Attendance",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5BukjcBrbi",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fioHaoeKAUc"
+            }
+          }
         }
       ]
     },
@@ -6620,6 +6634,250 @@
             "type": "date",
             "template": {
               "dateFormat": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tkfqTMmLC8E",
+      "sdkName": "biometricEnrollments",
+      "name": "Biometric Enrollments",
+      "primaryFieldId": "f7QKuECYaFh",
+      "fields": [
+        {
+          "id": "f7QKuECYaFh",
+          "sdkName": "personName",
+          "definition": {
+            "name": "Person Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwK7riECc5y",
+          "sdkName": "personType",
+          "definition": {
+            "name": "Person Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "gtpt",
+                  "label": "Student",
+                  "color": "purple"
+                },
+                {
+                  "value": "djN8",
+                  "label": "Staff",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f7agTgeiSp8",
+          "sdkName": "personRef",
+          "definition": {
+            "name": "Person Ref",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhYsmfmyCim",
+          "sdkName": "classRef",
+          "definition": {
+            "name": "Class Ref",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuke5hJk3yC",
+          "sdkName": "faceDescriptor",
+          "definition": {
+            "name": "Face Descriptor",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjk9tZW64pJ",
+          "sdkName": "facePhoto",
+          "definition": {
+            "name": "Face Photo",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjGTtDAzQox",
+          "sdkName": "credentialIds",
+          "definition": {
+            "name": "Credential Ids",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2sP9UmQUft",
+          "sdkName": "enrolledAt",
+          "definition": {
+            "name": "Enrolled At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5BukjcBrbi",
+      "sdkName": "staffAttendance",
+      "name": "Staff Attendance",
+      "primaryFieldId": "ffmrs4uRCeh",
+      "fields": [
+        {
+          "id": "ffmrs4uRCeh",
+          "sdkName": "attendanceKey",
+          "definition": {
+            "name": "Attendance Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fioHaoeKAUc",
+          "sdkName": "staff",
+          "definition": {
+            "name": "Staff",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t14RHRY68D2",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f3v1AVXaRDx"
+            }
+          }
+        },
+        {
+          "id": "f2pFfsTh5mG",
+          "sdkName": "staffName",
+          "definition": {
+            "name": "Staff Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fifAL3ERGSy",
+          "sdkName": "date",
+          "definition": {
+            "name": "Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f8nTTQ4sWvE",
+          "sdkName": "checkIn",
+          "definition": {
+            "name": "Check In",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "feVc3gWKW4o",
+          "sdkName": "checkOut",
+          "definition": {
+            "name": "Check Out",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fqVFDECyAMh",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "tw8a",
+                  "label": "Present",
+                  "color": "purple"
+                },
+                {
+                  "value": "m4ir",
+                  "label": "Late",
+                  "color": "orange"
+                },
+                {
+                  "value": "hyvs",
+                  "label": "Absent",
+                  "color": "blue"
+                },
+                {
+                  "value": "77UA",
+                  "label": "On Leave",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fpCAU5JrkEa",
+          "sdkName": "method",
+          "definition": {
+            "name": "Method",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "d2gY",
+                  "label": "Face",
+                  "color": "purple"
+                },
+                {
+                  "value": "32Ja",
+                  "label": "Fingerprint",
+                  "color": "orange"
+                },
+                {
+                  "value": "qPmn",
+                  "label": "Manual",
+                  "color": "blue"
+                },
+                {
+                  "value": "xvm9",
+                  "label": "Barcode",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
             }
           }
         }

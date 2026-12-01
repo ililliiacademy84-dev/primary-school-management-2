@@ -16,6 +16,7 @@ import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppAdmissionsRouteImport } from './routes/_app/admissions'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
 import { Route as AppAutomationsRouteImport } from './routes/_app/automations'
+import { Route as AppBiometricsRouteImport } from './routes/_app/biometrics'
 import { Route as AppCampusesRouteImport } from './routes/_app/campuses'
 import { Route as AppCertificatesRouteImport } from './routes/_app/certificates'
 import { Route as AppCheckInRouteImport } from './routes/_app/check-in'
@@ -82,6 +83,11 @@ const AppAttendanceRoute = AppAttendanceRouteImport.update({
 const AppAutomationsRoute = AppAutomationsRouteImport.update({
   id: '/automations',
   path: '/automations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppBiometricsRoute = AppBiometricsRouteImport.update({
+  id: '/biometrics',
+  path: '/biometrics',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCampusesRoute = AppCampusesRouteImport.update({
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
   '/automations': typeof AppAutomationsRoute
+  '/biometrics': typeof AppBiometricsRoute
   '/campuses': typeof AppCampusesRoute
   '/certificates': typeof AppCertificatesRoute
   '/check-in': typeof AppCheckInRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
   '/automations': typeof AppAutomationsRoute
+  '/biometrics': typeof AppBiometricsRoute
   '/campuses': typeof AppCampusesRoute
   '/certificates': typeof AppCertificatesRoute
   '/check-in': typeof AppCheckInRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/_app/admissions': typeof AppAdmissionsRoute
   '/_app/attendance': typeof AppAttendanceRoute
   '/_app/automations': typeof AppAutomationsRoute
+  '/_app/biometrics': typeof AppBiometricsRoute
   '/_app/campuses': typeof AppCampusesRoute
   '/_app/certificates': typeof AppCertificatesRoute
   '/_app/check-in': typeof AppCheckInRoute
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/admissions'
     | '/attendance'
     | '/automations'
+    | '/biometrics'
     | '/campuses'
     | '/certificates'
     | '/check-in'
@@ -425,6 +435,7 @@ export interface FileRouteTypes {
     | '/admissions'
     | '/attendance'
     | '/automations'
+    | '/biometrics'
     | '/campuses'
     | '/certificates'
     | '/check-in'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/_app/admissions'
     | '/_app/attendance'
     | '/_app/automations'
+    | '/_app/biometrics'
     | '/_app/campuses'
     | '/_app/certificates'
     | '/_app/check-in'
@@ -556,6 +568,13 @@ declare module '@tanstack/react-router' {
       path: '/automations'
       fullPath: '/automations'
       preLoaderRoute: typeof AppAutomationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/biometrics': {
+      id: '/_app/biometrics'
+      path: '/biometrics'
+      fullPath: '/biometrics'
+      preLoaderRoute: typeof AppBiometricsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/campuses': {
@@ -798,6 +817,7 @@ interface AppRouteChildren {
   AppAdmissionsRoute: typeof AppAdmissionsRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
   AppAutomationsRoute: typeof AppAutomationsRoute
+  AppBiometricsRoute: typeof AppBiometricsRoute
   AppCampusesRoute: typeof AppCampusesRoute
   AppCertificatesRoute: typeof AppCertificatesRoute
   AppCheckInRoute: typeof AppCheckInRoute
@@ -839,6 +859,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdmissionsRoute: AppAdmissionsRoute,
   AppAttendanceRoute: AppAttendanceRoute,
   AppAutomationsRoute: AppAutomationsRoute,
+  AppBiometricsRoute: AppBiometricsRoute,
   AppCampusesRoute: AppCampusesRoute,
   AppCertificatesRoute: AppCertificatesRoute,
   AppCheckInRoute: AppCheckInRoute,

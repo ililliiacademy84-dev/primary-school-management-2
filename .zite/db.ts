@@ -118,6 +118,7 @@
 //   "StaffMembersStudentGroups" — columns: "staffMembersId", "studentGroupsId" (joins "Staff Members" and "Student Groups")
 //   "AttendanceSessionsClasses" — columns: "attendanceSessionsId", "classesId" (joins "Attendance Sessions" and "Classes")
 //   "QuizAttemptsQuizzes" — columns: "quizAttemptsId", "quizzesId" (joins "Quiz Attempts" and "Quizzes")
+//   "StaffAttendanceStaffMembers" — columns: "staffAttendanceId", "staffMembersId" (joins "Staff Attendance" and "Staff Members")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -279,6 +280,8 @@ export type StaffMembersRecordType = {
   staffLoans?: string | string[];
   /** Links to studentGroups ("Student Groups"). "Student Groups" */
   studentGroups?: string | string[];
+  /** Links to staffAttendance ("Staff Attendance"). "Staff Attendance" */
+  staffAttendance?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Staff Members" table. */
@@ -303,6 +306,7 @@ export type StaffMembersRecordInput = {
   salaryPayments: string | string[] | null;
   staffLoans: string | string[] | null;
   studentGroups: string | string[] | null;
+  staffAttendance: string | string[] | null;
 };
 
 /** A record in the "Classes" table, as it is read back. */
@@ -1760,6 +1764,63 @@ export type PublicMessagesRecordInput = {
   receivedOn: string | Date | null;
 };
 
+/** A record in the "Biometric Enrollments" table, as it is read back. */
+export type BiometricEnrollmentsRecordType = {
+  id: string;
+  /** Primary field. "Person Name" */
+  personName?: string;
+  personType?: "Student" | "Staff" | string;
+  personRef?: string;
+  classRef?: string;
+  faceDescriptor?: string;
+  facePhoto?: string;
+  credentialIds?: string;
+  /** "Enrolled At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  enrolledAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Biometric Enrollments" table. */
+export type BiometricEnrollmentsRecordInput = {
+  personName: string | null;
+  personType: "Student" | "Staff" | string | null;
+  personRef: string | null;
+  classRef: string | null;
+  faceDescriptor: string | null;
+  facePhoto: string | null;
+  credentialIds: string | null;
+  enrolledAt: string | Date | null;
+};
+
+/** A record in the "Staff Attendance" table, as it is read back. */
+export type StaffAttendanceRecordType = {
+  id: string;
+  /** Primary field. "Attendance Key" */
+  attendanceKey?: string;
+  /** Links to staffMembers ("Staff Members"). "Staff" */
+  staff?: string | string[];
+  staffName?: string;
+  /** "Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  date?: string;
+  /** "Check In". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  checkIn?: string;
+  /** "Check Out". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  checkOut?: string;
+  status?: "Present" | "Late" | "Absent" | "On Leave" | string;
+  method?: "Face" | "Fingerprint" | "Manual" | "Barcode" | string;
+};
+
+/** What you may write when creating or updating a record in the "Staff Attendance" table. */
+export type StaffAttendanceRecordInput = {
+  attendanceKey: string | null;
+  staff: string | string[] | null;
+  staffName: string | null;
+  date: string | Date | null;
+  checkIn: string | Date | null;
+  checkOut: string | Date | null;
+  status: "Present" | "Late" | "Absent" | "On Leave" | string | null;
+  method: "Face" | "Fingerprint" | "Manual" | "Barcode" | string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1824,6 +1885,8 @@ export const zite = {
   websiteContent: createTableClient<WebsiteContentRecordType, WebsiteContentRecordInput>('WebsiteContent'), // "Website Content"
   automationTasks: createTableClient<AutomationTasksRecordType, AutomationTasksRecordInput>('AutomationTasks'), // "Automation Tasks"
   publicMessages: createTableClient<PublicMessagesRecordType, PublicMessagesRecordInput>('PublicMessages'), // "Public Messages"
+  biometricEnrollments: createTableClient<BiometricEnrollmentsRecordType, BiometricEnrollmentsRecordInput>('BiometricEnrollments'), // "Biometric Enrollments"
+  staffAttendance: createTableClient<StaffAttendanceRecordType, StaffAttendanceRecordInput>('StaffAttendance'), // "Staff Attendance"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery, useSuspenseQuery } from '@tanstack/react-qu
 import { useState } from 'react';
 import {
   Users, GraduationCap, School, Layers, ClipboardCheck, HeartPulse, Trophy, Receipt, Wallet, TrendingUp, TrendingDown, CalendarRange,
-  Banknote, PiggyBank, UserPlus, FileSpreadsheet, IdCard, BarChart3, Bell, Settings, Gauge,
+  Banknote, PiggyBank, UserPlus, FileSpreadsheet, IdCard, BarChart3, Bell, Settings, Gauge, ScanFace, MessageSquare, Award, Package, Bus, FileQuestion, BookMarked, Megaphone,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -33,6 +33,16 @@ const QUICK: { to: string; icon: LucideIcon; module: Module; label: string; tone
   { to: '/emis', icon: FileSpreadsheet, module: 'emis', label: 'EMIS', tone: 'bg-info' },
   { to: '/reports', icon: BarChart3, module: 'reports', label: 'Reports', tone: 'bg-warning' },
   { to: '/notifications', icon: Bell, module: 'notifications', label: 'Notices', tone: 'bg-zinc-600' },
+  { to: '/biometrics', icon: ScanFace, module: 'attendance', label: 'Face & fingerprint', tone: 'bg-success' },
+  { to: '/payroll', icon: Banknote, module: 'payroll', label: 'Payroll', tone: 'bg-primary' },
+  { to: '/wallet', icon: PiggyBank, module: 'finance', label: 'Parent wallet', tone: 'bg-info' },
+  { to: '/messages', icon: MessageSquare, module: 'messages', label: 'Messages', tone: 'bg-warning' },
+  { to: '/certificates', icon: Award, module: 'documents', label: 'Certificates', tone: 'bg-zinc-600' },
+  { to: '/inventory', icon: Package, module: 'inventory', label: 'Inventory', tone: 'bg-primary' },
+  { to: '/transport', icon: Bus, module: 'transport', label: 'Transport', tone: 'bg-success' },
+  { to: '/quizzes', icon: FileQuestion, module: 'academics', label: 'Quizzes', tone: 'bg-info' },
+  { to: '/classroom', icon: BookMarked, module: 'classroom', label: 'Diary', tone: 'bg-warning' },
+  { to: '/notices', icon: Megaphone, module: 'notices', label: 'Notice board', tone: 'bg-zinc-600' },
   { to: '/admin', icon: Settings, module: 'admin', label: 'Settings', tone: 'bg-primary' },
 ];
 
