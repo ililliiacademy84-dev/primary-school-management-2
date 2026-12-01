@@ -117,6 +117,7 @@
 //   "StudentGroupsStudents" — columns: "studentGroupsId", "studentsId" (joins "Student Groups" and "Students")
 //   "StaffMembersStudentGroups" — columns: "staffMembersId", "studentGroupsId" (joins "Staff Members" and "Student Groups")
 //   "AttendanceSessionsClasses" — columns: "attendanceSessionsId", "classesId" (joins "Attendance Sessions" and "Classes")
+//   "QuizAttemptsQuizzes" — columns: "quizAttemptsId", "quizzesId" (joins "Quiz Attempts" and "Quizzes")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -1515,6 +1516,250 @@ export type AttendanceSessionsRecordInput = {
   openedBy: string | string[] | null;
 };
 
+/** A record in the "Message Logs" table, as it is read back. */
+export type MessageLogsRecordType = {
+  id: string;
+  /** Primary field. "Subject" */
+  subject?: string;
+  channel?: "SMS" | "WhatsApp" | "Telegram" | "Email" | "App notification" | string;
+  audience?: "Parents" | "Students" | "Staff" | "Fee defaulters" | "Admission inquiries" | "Specific numbers" | string;
+  recipients?: string;
+  /** "Recipient Count". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  recipientCount?: number;
+  message?: string;
+  status?: "Queued" | "Sent" | "Failed" | string;
+  /** "Sent At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  sentAt?: string;
+  sentBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "Message Logs" table. */
+export type MessageLogsRecordInput = {
+  subject: string | null;
+  channel: "SMS" | "WhatsApp" | "Telegram" | "Email" | "App notification" | string | null;
+  audience: "Parents" | "Students" | "Staff" | "Fee defaulters" | "Admission inquiries" | "Specific numbers" | string | null;
+  recipients: string | null;
+  recipientCount: string | number | null;
+  message: string | null;
+  status: "Queued" | "Sent" | "Failed" | string | null;
+  sentAt: string | Date | null;
+  sentBy: string | null;
+};
+
+/** A record in the "Message Templates" table, as it is read back. */
+export type MessageTemplatesRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  category?: "Fees" | "Attendance" | "Exams" | "Diary" | "Birthday" | "General" | string;
+  body?: string;
+};
+
+/** What you may write when creating or updating a record in the "Message Templates" table. */
+export type MessageTemplatesRecordInput = {
+  name: string | null;
+  category: "Fees" | "Attendance" | "Exams" | "Diary" | "Birthday" | "General" | string | null;
+  body: string | null;
+};
+
+/** A record in the "Certificate Templates" table, as it is read back. */
+export type CertificateTemplatesRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  for?: "Student" | "Staff" | string;
+  heading?: string;
+  body?: string;
+  signatory?: string;
+};
+
+/** What you may write when creating or updating a record in the "Certificate Templates" table. */
+export type CertificateTemplatesRecordInput = {
+  name: string | null;
+  for: "Student" | "Staff" | string | null;
+  heading: string | null;
+  body: string | null;
+  signatory: string | null;
+};
+
+/** A record in the "Wallet Transactions" table, as it is read back. */
+export type WalletTransactionsRecordType = {
+  id: string;
+  /** Primary field. "Family" */
+  family?: string;
+  student?: string;
+  type?: "Credit" | "Debit" | string;
+  /** "Amount". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  amount?: number;
+  method?: "Cash" | "Mobile Money" | "Bank" | "Fee settlement" | string;
+  /** "Transaction Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  transactionDate?: string;
+  note?: string;
+};
+
+/** What you may write when creating or updating a record in the "Wallet Transactions" table. */
+export type WalletTransactionsRecordInput = {
+  family: string | null;
+  student: string | null;
+  type: "Credit" | "Debit" | string | null;
+  amount: string | number | null;
+  method: "Cash" | "Mobile Money" | "Bank" | "Fee settlement" | string | null;
+  transactionDate: string | Date | null;
+  note: string | null;
+};
+
+/** A record in the "Quizzes" table, as it is read back. */
+export type QuizzesRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  className?: string;
+  subject?: string;
+  /** "Duration Minutes". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  durationMinutes?: number;
+  questions?: string;
+  status?: "Draft" | "Published" | "Closed" | string;
+  createdBy?: string;
+  /** Links to quizAttempts ("Quiz Attempts"). "Quiz Attempts" */
+  quizAttempts?: string | string[];
+};
+
+/** What you may write when creating or updating a record in the "Quizzes" table. */
+export type QuizzesRecordInput = {
+  title: string | null;
+  className: string | null;
+  subject: string | null;
+  durationMinutes: string | number | null;
+  questions: string | null;
+  status: "Draft" | "Published" | "Closed" | string | null;
+  createdBy: string | null;
+  quizAttempts: string | string[] | null;
+};
+
+/** A record in the "Quiz Attempts" table, as it is read back. */
+export type QuizAttemptsRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  /** Links to quizzes ("Quizzes"). "Quiz" */
+  quiz?: string | string[];
+  takenBy?: string | string[];
+  /** "Score". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  score?: number;
+  /** "Total". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  total?: number;
+  answers?: string;
+  /** "Submitted At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  submittedAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Quiz Attempts" table. */
+export type QuizAttemptsRecordInput = {
+  studentName: string | null;
+  quiz: string | string[] | null;
+  takenBy: string | string[] | null;
+  score: string | number | null;
+  total: string | number | null;
+  answers: string | null;
+  submittedAt: string | Date | null;
+};
+
+/** A record in the "Attendance Devices" table, as it is read back. */
+export type AttendanceDevicesRecordType = {
+  id: string;
+  /** Primary field. "Device Name" */
+  deviceName?: string;
+  deviceType?: "Biometric" | "Barcode scanner" | "RFID" | "Face recognition" | string;
+  serialNumber?: string;
+  location?: string;
+  ipAddress?: string;
+  status?: "Online" | "Offline" | "Maintenance" | string;
+  /** "Last Sync". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  lastSync?: string;
+};
+
+/** What you may write when creating or updating a record in the "Attendance Devices" table. */
+export type AttendanceDevicesRecordInput = {
+  deviceName: string | null;
+  deviceType: "Biometric" | "Barcode scanner" | "RFID" | "Face recognition" | string | null;
+  serialNumber: string | null;
+  location: string | null;
+  ipAddress: string | null;
+  status: "Online" | "Offline" | "Maintenance" | string | null;
+  lastSync: string | Date | null;
+};
+
+/** A record in the "Website Content" table, as it is read back. */
+export type WebsiteContentRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  section?: "General" | "Gallery" | "Classes to show" | "About" | "Contact" | string;
+  content?: string;
+  imageUrl?: string;
+  visible?: boolean;
+};
+
+/** What you may write when creating or updating a record in the "Website Content" table. */
+export type WebsiteContentRecordInput = {
+  title: string | null;
+  section: "General" | "Gallery" | "Classes to show" | "About" | "Contact" | string | null;
+  content: string | null;
+  imageUrl: string | null;
+  visible: string | boolean | null;
+};
+
+/** A record in the "Automation Tasks" table, as it is read back. */
+export type AutomationTasksRecordType = {
+  id: string;
+  /** Primary field. "Task Name" */
+  taskName?: string;
+  taskType?: "Auto fee generation" | "Auto salary generation" | "Fee defaulter reminder" | "Birthday wishes" | "Absence alert" | "Other" | string;
+  frequency?: "Daily" | "Weekly" | "Monthly" | string;
+  /** "Day Of Month". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  dayOfMonth?: number;
+  enabled?: boolean;
+  /** "Last Run". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  lastRun?: string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Automation Tasks" table. */
+export type AutomationTasksRecordInput = {
+  taskName: string | null;
+  taskType: "Auto fee generation" | "Auto salary generation" | "Fee defaulter reminder" | "Birthday wishes" | "Absence alert" | "Other" | string | null;
+  frequency: "Daily" | "Weekly" | "Monthly" | string | null;
+  dayOfMonth: string | number | null;
+  enabled: string | boolean | null;
+  lastRun: string | Date | null;
+  notes: string | null;
+};
+
+/** A record in the "Public Messages" table, as it is read back. */
+export type PublicMessagesRecordType = {
+  id: string;
+  /** Primary field. "Sender Name" */
+  senderName?: string;
+  email?: string;
+  phone?: string;
+  subject?: string;
+  message?: string;
+  status?: "New" | "Replied" | "Closed" | string;
+  /** "Received On". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  receivedOn?: string;
+};
+
+/** What you may write when creating or updating a record in the "Public Messages" table. */
+export type PublicMessagesRecordInput = {
+  senderName: string | null;
+  email: string | null;
+  phone: string | null;
+  subject: string | null;
+  message: string | null;
+  status: "New" | "Replied" | "Closed" | string | null;
+  receivedOn: string | Date | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1569,6 +1814,16 @@ export const zite = {
   assignmentSubmissions: createTableClient<AssignmentSubmissionsRecordType, AssignmentSubmissionsRecordInput>('AssignmentSubmissions'), // "Assignment Submissions"
   studentGroups: createTableClient<StudentGroupsRecordType, StudentGroupsRecordInput>('StudentGroups'), // "Student Groups"
   attendanceSessions: createTableClient<AttendanceSessionsRecordType, AttendanceSessionsRecordInput>('AttendanceSessions'), // "Attendance Sessions"
+  messageLogs: createTableClient<MessageLogsRecordType, MessageLogsRecordInput>('MessageLogs'), // "Message Logs"
+  messageTemplates: createTableClient<MessageTemplatesRecordType, MessageTemplatesRecordInput>('MessageTemplates'), // "Message Templates"
+  certificateTemplates: createTableClient<CertificateTemplatesRecordType, CertificateTemplatesRecordInput>('CertificateTemplates'), // "Certificate Templates"
+  walletTransactions: createTableClient<WalletTransactionsRecordType, WalletTransactionsRecordInput>('WalletTransactions'), // "Wallet Transactions"
+  quizzes: createTableClient<QuizzesRecordType, QuizzesRecordInput>('Quizzes'), // "Quizzes"
+  quizAttempts: createTableClient<QuizAttemptsRecordType, QuizAttemptsRecordInput>('QuizAttempts'), // "Quiz Attempts"
+  attendanceDevices: createTableClient<AttendanceDevicesRecordType, AttendanceDevicesRecordInput>('AttendanceDevices'), // "Attendance Devices"
+  websiteContent: createTableClient<WebsiteContentRecordType, WebsiteContentRecordInput>('WebsiteContent'), // "Website Content"
+  automationTasks: createTableClient<AutomationTasksRecordType, AutomationTasksRecordInput>('AutomationTasks'), // "Automation Tasks"
+  publicMessages: createTableClient<PublicMessagesRecordType, PublicMessagesRecordInput>('PublicMessages'), // "Public Messages"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

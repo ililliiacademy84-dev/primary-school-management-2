@@ -15,17 +15,21 @@ import { Route as AppAcademicsRouteImport } from './routes/_app/academics'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppAdmissionsRouteImport } from './routes/_app/admissions'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
+import { Route as AppAutomationsRouteImport } from './routes/_app/automations'
 import { Route as AppCampusesRouteImport } from './routes/_app/campuses'
+import { Route as AppCertificatesRouteImport } from './routes/_app/certificates'
 import { Route as AppCheckInRouteImport } from './routes/_app/check-in'
 import { Route as AppClassesRouteImport } from './routes/_app/classes'
 import { Route as AppClassroomRouteImport } from './routes/_app/classroom'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppDevicesRouteImport } from './routes/_app/devices'
 import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
 import { Route as AppEmisRouteImport } from './routes/_app/emis'
 import { Route as AppFinanceRouteImport } from './routes/_app/finance'
 import { Route as AppGroupsRouteImport } from './routes/_app/groups'
 import { Route as AppHealthRouteImport } from './routes/_app/health'
 import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
+import { Route as AppMessagesRouteImport } from './routes/_app/messages'
 import { Route as AppNoticesRouteImport } from './routes/_app/notices'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppOnlineClassesRouteImport } from './routes/_app/online-classes'
@@ -33,11 +37,14 @@ import { Route as AppPayrollRouteImport } from './routes/_app/payroll'
 import { Route as AppPlaygroundRouteImport } from './routes/_app/playground'
 import { Route as AppPortalRouteImport } from './routes/_app/portal'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as AppQuizzesRouteImport } from './routes/_app/quizzes'
 import { Route as AppReportsRouteImport } from './routes/_app/reports'
 import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppStaffRouteImport } from './routes/_app/staff'
 import { Route as AppTasksRouteImport } from './routes/_app/tasks'
 import { Route as AppTransportRouteImport } from './routes/_app/transport'
+import { Route as AppWalletRouteImport } from './routes/_app/wallet'
+import { Route as AppWebsiteRouteImport } from './routes/_app/website'
 import { Route as AppYearbookRouteImport } from './routes/_app/yearbook'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app/students/index'
 import { Route as AppStudentsIdRouteImport } from './routes/_app/students/$id'
@@ -72,9 +79,19 @@ const AppAttendanceRoute = AppAttendanceRouteImport.update({
   path: '/attendance',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAutomationsRoute = AppAutomationsRouteImport.update({
+  id: '/automations',
+  path: '/automations',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCampusesRoute = AppCampusesRouteImport.update({
   id: '/campuses',
   path: '/campuses',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCertificatesRoute = AppCertificatesRouteImport.update({
+  id: '/certificates',
+  path: '/certificates',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCheckInRoute = AppCheckInRouteImport.update({
@@ -95,6 +112,11 @@ const AppClassroomRoute = AppClassroomRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDevicesRoute = AppDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDocumentsRoute = AppDocumentsRouteImport.update({
@@ -125,6 +147,11 @@ const AppHealthRoute = AppHealthRouteImport.update({
 const AppInventoryRoute = AppInventoryRouteImport.update({
   id: '/inventory',
   path: '/inventory',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppMessagesRoute = AppMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
   getParentRoute: () => AppRoute,
 } as any)
 const AppNoticesRoute = AppNoticesRouteImport.update({
@@ -162,6 +189,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AppRoute,
 } as any)
+const AppQuizzesRoute = AppQuizzesRouteImport.update({
+  id: '/quizzes',
+  path: '/quizzes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppReportsRoute = AppReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -185,6 +217,16 @@ const AppTasksRoute = AppTasksRouteImport.update({
 const AppTransportRoute = AppTransportRouteImport.update({
   id: '/transport',
   path: '/transport',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWalletRoute = AppWalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWebsiteRoute = AppWebsiteRouteImport.update({
+  id: '/website',
+  path: '/website',
   getParentRoute: () => AppRoute,
 } as any)
 const AppYearbookRoute = AppYearbookRouteImport.update({
@@ -214,17 +256,21 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AppAdminRoute
   '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
+  '/automations': typeof AppAutomationsRoute
   '/campuses': typeof AppCampusesRoute
+  '/certificates': typeof AppCertificatesRoute
   '/check-in': typeof AppCheckInRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
+  '/devices': typeof AppDevicesRoute
   '/documents': typeof AppDocumentsRoute
   '/emis': typeof AppEmisRoute
   '/finance': typeof AppFinanceRoute
   '/groups': typeof AppGroupsRoute
   '/health': typeof AppHealthRoute
   '/inventory': typeof AppInventoryRoute
+  '/messages': typeof AppMessagesRoute
   '/notices': typeof AppNoticesRoute
   '/notifications': typeof AppNotificationsRoute
   '/online-classes': typeof AppOnlineClassesRoute
@@ -232,11 +278,14 @@ export interface FileRoutesByFullPath {
   '/playground': typeof AppPlaygroundRoute
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
+  '/quizzes': typeof AppQuizzesRoute
   '/reports': typeof AppReportsRoute
   '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
   '/tasks': typeof AppTasksRoute
   '/transport': typeof AppTransportRoute
+  '/wallet': typeof AppWalletRoute
+  '/website': typeof AppWebsiteRoute
   '/yearbook': typeof AppYearbookRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
@@ -248,17 +297,21 @@ export interface FileRoutesByTo {
   '/admin': typeof AppAdminRoute
   '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
+  '/automations': typeof AppAutomationsRoute
   '/campuses': typeof AppCampusesRoute
+  '/certificates': typeof AppCertificatesRoute
   '/check-in': typeof AppCheckInRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
+  '/devices': typeof AppDevicesRoute
   '/documents': typeof AppDocumentsRoute
   '/emis': typeof AppEmisRoute
   '/finance': typeof AppFinanceRoute
   '/groups': typeof AppGroupsRoute
   '/health': typeof AppHealthRoute
   '/inventory': typeof AppInventoryRoute
+  '/messages': typeof AppMessagesRoute
   '/notices': typeof AppNoticesRoute
   '/notifications': typeof AppNotificationsRoute
   '/online-classes': typeof AppOnlineClassesRoute
@@ -266,11 +319,14 @@ export interface FileRoutesByTo {
   '/playground': typeof AppPlaygroundRoute
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
+  '/quizzes': typeof AppQuizzesRoute
   '/reports': typeof AppReportsRoute
   '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
   '/tasks': typeof AppTasksRoute
   '/transport': typeof AppTransportRoute
+  '/wallet': typeof AppWalletRoute
+  '/website': typeof AppWebsiteRoute
   '/yearbook': typeof AppYearbookRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
@@ -284,17 +340,21 @@ export interface FileRoutesById {
   '/_app/admin': typeof AppAdminRoute
   '/_app/admissions': typeof AppAdmissionsRoute
   '/_app/attendance': typeof AppAttendanceRoute
+  '/_app/automations': typeof AppAutomationsRoute
   '/_app/campuses': typeof AppCampusesRoute
+  '/_app/certificates': typeof AppCertificatesRoute
   '/_app/check-in': typeof AppCheckInRoute
   '/_app/classes': typeof AppClassesRoute
   '/_app/classroom': typeof AppClassroomRoute
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/devices': typeof AppDevicesRoute
   '/_app/documents': typeof AppDocumentsRoute
   '/_app/emis': typeof AppEmisRoute
   '/_app/finance': typeof AppFinanceRoute
   '/_app/groups': typeof AppGroupsRoute
   '/_app/health': typeof AppHealthRoute
   '/_app/inventory': typeof AppInventoryRoute
+  '/_app/messages': typeof AppMessagesRoute
   '/_app/notices': typeof AppNoticesRoute
   '/_app/notifications': typeof AppNotificationsRoute
   '/_app/online-classes': typeof AppOnlineClassesRoute
@@ -302,11 +362,14 @@ export interface FileRoutesById {
   '/_app/playground': typeof AppPlaygroundRoute
   '/_app/portal': typeof AppPortalRoute
   '/_app/profile': typeof AppProfileRoute
+  '/_app/quizzes': typeof AppQuizzesRoute
   '/_app/reports': typeof AppReportsRoute
   '/_app/requests': typeof AppRequestsRoute
   '/_app/staff': typeof AppStaffRoute
   '/_app/tasks': typeof AppTasksRoute
   '/_app/transport': typeof AppTransportRoute
+  '/_app/wallet': typeof AppWalletRoute
+  '/_app/website': typeof AppWebsiteRoute
   '/_app/yearbook': typeof AppYearbookRoute
   '/_app/students/$id': typeof AppStudentsIdRoute
   '/_app/students/new': typeof AppStudentsNewRoute
@@ -320,17 +383,21 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admissions'
     | '/attendance'
+    | '/automations'
     | '/campuses'
+    | '/certificates'
     | '/check-in'
     | '/classes'
     | '/classroom'
     | '/dashboard'
+    | '/devices'
     | '/documents'
     | '/emis'
     | '/finance'
     | '/groups'
     | '/health'
     | '/inventory'
+    | '/messages'
     | '/notices'
     | '/notifications'
     | '/online-classes'
@@ -338,11 +405,14 @@ export interface FileRouteTypes {
     | '/playground'
     | '/portal'
     | '/profile'
+    | '/quizzes'
     | '/reports'
     | '/requests'
     | '/staff'
     | '/tasks'
     | '/transport'
+    | '/wallet'
+    | '/website'
     | '/yearbook'
     | '/students/$id'
     | '/students/new'
@@ -354,17 +424,21 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admissions'
     | '/attendance'
+    | '/automations'
     | '/campuses'
+    | '/certificates'
     | '/check-in'
     | '/classes'
     | '/classroom'
     | '/dashboard'
+    | '/devices'
     | '/documents'
     | '/emis'
     | '/finance'
     | '/groups'
     | '/health'
     | '/inventory'
+    | '/messages'
     | '/notices'
     | '/notifications'
     | '/online-classes'
@@ -372,11 +446,14 @@ export interface FileRouteTypes {
     | '/playground'
     | '/portal'
     | '/profile'
+    | '/quizzes'
     | '/reports'
     | '/requests'
     | '/staff'
     | '/tasks'
     | '/transport'
+    | '/wallet'
+    | '/website'
     | '/yearbook'
     | '/students/$id'
     | '/students/new'
@@ -389,17 +466,21 @@ export interface FileRouteTypes {
     | '/_app/admin'
     | '/_app/admissions'
     | '/_app/attendance'
+    | '/_app/automations'
     | '/_app/campuses'
+    | '/_app/certificates'
     | '/_app/check-in'
     | '/_app/classes'
     | '/_app/classroom'
     | '/_app/dashboard'
+    | '/_app/devices'
     | '/_app/documents'
     | '/_app/emis'
     | '/_app/finance'
     | '/_app/groups'
     | '/_app/health'
     | '/_app/inventory'
+    | '/_app/messages'
     | '/_app/notices'
     | '/_app/notifications'
     | '/_app/online-classes'
@@ -407,11 +488,14 @@ export interface FileRouteTypes {
     | '/_app/playground'
     | '/_app/portal'
     | '/_app/profile'
+    | '/_app/quizzes'
     | '/_app/reports'
     | '/_app/requests'
     | '/_app/staff'
     | '/_app/tasks'
     | '/_app/transport'
+    | '/_app/wallet'
+    | '/_app/website'
     | '/_app/yearbook'
     | '/_app/students/$id'
     | '/_app/students/new'
@@ -467,11 +551,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAttendanceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/automations': {
+      id: '/_app/automations'
+      path: '/automations'
+      fullPath: '/automations'
+      preLoaderRoute: typeof AppAutomationsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/campuses': {
       id: '/_app/campuses'
       path: '/campuses'
       fullPath: '/campuses'
       preLoaderRoute: typeof AppCampusesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/certificates': {
+      id: '/_app/certificates'
+      path: '/certificates'
+      fullPath: '/certificates'
+      preLoaderRoute: typeof AppCertificatesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/check-in': {
@@ -500,6 +598,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/devices': {
+      id: '/_app/devices'
+      path: '/devices'
+      fullPath: '/devices'
+      preLoaderRoute: typeof AppDevicesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/documents': {
@@ -542,6 +647,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory'
       preLoaderRoute: typeof AppInventoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/messages': {
+      id: '/_app/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof AppMessagesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/notices': {
@@ -593,6 +705,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProfileRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/quizzes': {
+      id: '/_app/quizzes'
+      path: '/quizzes'
+      fullPath: '/quizzes'
+      preLoaderRoute: typeof AppQuizzesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/reports': {
       id: '/_app/reports'
       path: '/reports'
@@ -626,6 +745,20 @@ declare module '@tanstack/react-router' {
       path: '/transport'
       fullPath: '/transport'
       preLoaderRoute: typeof AppTransportRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/wallet': {
+      id: '/_app/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof AppWalletRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/website': {
+      id: '/_app/website'
+      path: '/website'
+      fullPath: '/website'
+      preLoaderRoute: typeof AppWebsiteRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/yearbook': {
@@ -664,17 +797,21 @@ interface AppRouteChildren {
   AppAdminRoute: typeof AppAdminRoute
   AppAdmissionsRoute: typeof AppAdmissionsRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
+  AppAutomationsRoute: typeof AppAutomationsRoute
   AppCampusesRoute: typeof AppCampusesRoute
+  AppCertificatesRoute: typeof AppCertificatesRoute
   AppCheckInRoute: typeof AppCheckInRoute
   AppClassesRoute: typeof AppClassesRoute
   AppClassroomRoute: typeof AppClassroomRoute
   AppDashboardRoute: typeof AppDashboardRoute
+  AppDevicesRoute: typeof AppDevicesRoute
   AppDocumentsRoute: typeof AppDocumentsRoute
   AppEmisRoute: typeof AppEmisRoute
   AppFinanceRoute: typeof AppFinanceRoute
   AppGroupsRoute: typeof AppGroupsRoute
   AppHealthRoute: typeof AppHealthRoute
   AppInventoryRoute: typeof AppInventoryRoute
+  AppMessagesRoute: typeof AppMessagesRoute
   AppNoticesRoute: typeof AppNoticesRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
   AppOnlineClassesRoute: typeof AppOnlineClassesRoute
@@ -682,11 +819,14 @@ interface AppRouteChildren {
   AppPlaygroundRoute: typeof AppPlaygroundRoute
   AppPortalRoute: typeof AppPortalRoute
   AppProfileRoute: typeof AppProfileRoute
+  AppQuizzesRoute: typeof AppQuizzesRoute
   AppReportsRoute: typeof AppReportsRoute
   AppRequestsRoute: typeof AppRequestsRoute
   AppStaffRoute: typeof AppStaffRoute
   AppTasksRoute: typeof AppTasksRoute
   AppTransportRoute: typeof AppTransportRoute
+  AppWalletRoute: typeof AppWalletRoute
+  AppWebsiteRoute: typeof AppWebsiteRoute
   AppYearbookRoute: typeof AppYearbookRoute
   AppStudentsIdRoute: typeof AppStudentsIdRoute
   AppStudentsNewRoute: typeof AppStudentsNewRoute
@@ -698,17 +838,21 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminRoute: AppAdminRoute,
   AppAdmissionsRoute: AppAdmissionsRoute,
   AppAttendanceRoute: AppAttendanceRoute,
+  AppAutomationsRoute: AppAutomationsRoute,
   AppCampusesRoute: AppCampusesRoute,
+  AppCertificatesRoute: AppCertificatesRoute,
   AppCheckInRoute: AppCheckInRoute,
   AppClassesRoute: AppClassesRoute,
   AppClassroomRoute: AppClassroomRoute,
   AppDashboardRoute: AppDashboardRoute,
+  AppDevicesRoute: AppDevicesRoute,
   AppDocumentsRoute: AppDocumentsRoute,
   AppEmisRoute: AppEmisRoute,
   AppFinanceRoute: AppFinanceRoute,
   AppGroupsRoute: AppGroupsRoute,
   AppHealthRoute: AppHealthRoute,
   AppInventoryRoute: AppInventoryRoute,
+  AppMessagesRoute: AppMessagesRoute,
   AppNoticesRoute: AppNoticesRoute,
   AppNotificationsRoute: AppNotificationsRoute,
   AppOnlineClassesRoute: AppOnlineClassesRoute,
@@ -716,11 +860,14 @@ const AppRouteChildren: AppRouteChildren = {
   AppPlaygroundRoute: AppPlaygroundRoute,
   AppPortalRoute: AppPortalRoute,
   AppProfileRoute: AppProfileRoute,
+  AppQuizzesRoute: AppQuizzesRoute,
   AppReportsRoute: AppReportsRoute,
   AppRequestsRoute: AppRequestsRoute,
   AppStaffRoute: AppStaffRoute,
   AppTasksRoute: AppTasksRoute,
   AppTransportRoute: AppTransportRoute,
+  AppWalletRoute: AppWalletRoute,
+  AppWebsiteRoute: AppWebsiteRoute,
   AppYearbookRoute: AppYearbookRoute,
   AppStudentsIdRoute: AppStudentsIdRoute,
   AppStudentsNewRoute: AppStudentsNewRoute,

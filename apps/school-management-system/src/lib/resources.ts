@@ -112,6 +112,107 @@ export const RESOURCES = {
       { key: 'mainCampus', label: 'Main campus', kind: 'checkbox', list: true },
     ],
   },
+  messageLogs: {
+    table: 'messageLogs', module: 'messages', title: 'Message history', singular: 'message',
+    fields: [
+      { key: 'subject', label: 'Subject', kind: 'text', list: true },
+      { key: 'channel', label: 'Channel', kind: 'select', options: ['SMS', 'WhatsApp', 'Telegram', 'Email', 'App notification'], list: true },
+      { key: 'audience', label: 'Audience', kind: 'select', options: ['Parents', 'Students', 'Staff', 'Fee defaulters', 'Admission inquiries', 'Specific numbers'], list: true },
+      { key: 'recipientCount', label: 'Recipients', kind: 'number', list: true },
+      { key: 'recipients', label: 'Recipient list', kind: 'textarea' },
+      { key: 'message', label: 'Message', kind: 'textarea', required: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Queued', 'Sent', 'Failed'], list: true },
+      { key: 'sentAt', label: 'Sent at', kind: 'datetime', list: true },
+      { key: 'sentBy', label: 'Sent by', kind: 'text' },
+    ],
+  },
+  messageTemplates: {
+    table: 'messageTemplates', module: 'messages', title: 'Message templates', singular: 'template',
+    fields: [
+      { key: 'name', label: 'Template name', kind: 'text', required: true, list: true },
+      { key: 'category', label: 'Category', kind: 'select', options: ['Fees', 'Attendance', 'Exams', 'Diary', 'Birthday', 'General'], list: true },
+      { key: 'body', label: 'Message ({name}, {amount}, {date}, {school} are filled in)', kind: 'textarea', required: true, list: true },
+    ],
+  },
+  certificateTemplates: {
+    table: 'certificateTemplates', module: 'documents', title: 'Certificate templates', singular: 'template',
+    fields: [
+      { key: 'name', label: 'Template name', kind: 'text', required: true, list: true },
+      { key: 'for', label: 'For', kind: 'select', options: ['Student', 'Staff'], list: true },
+      { key: 'heading', label: 'Heading', kind: 'text', required: true, list: true },
+      { key: 'body', label: 'Body ({name}, {class}, {date}, {school})', kind: 'textarea', required: true },
+      { key: 'signatory', label: 'Signatory', kind: 'text', list: true },
+    ],
+  },
+  walletTransactions: {
+    table: 'walletTransactions', module: 'finance', title: 'Parent wallet & family credit', singular: 'transaction',
+    fields: [
+      { key: 'family', label: 'Family / parent', kind: 'text', required: true, list: true },
+      { key: 'student', label: 'Student', kind: 'text', list: true },
+      { key: 'type', label: 'Type', kind: 'select', options: ['Credit', 'Debit'], required: true, list: true },
+      { key: 'amount', label: 'Amount', kind: 'number', required: true, list: true },
+      { key: 'method', label: 'Method', kind: 'select', options: ['Cash', 'Mobile Money', 'Bank', 'Fee settlement'], list: true },
+      { key: 'transactionDate', label: 'Date', kind: 'date', list: true },
+      { key: 'note', label: 'Note', kind: 'textarea' },
+    ],
+  },
+  attendanceDevices: {
+    table: 'attendanceDevices', module: 'attendance', title: 'Biometric & barcode devices', singular: 'device',
+    fields: [
+      { key: 'deviceName', label: 'Device name', kind: 'text', required: true, list: true },
+      { key: 'deviceType', label: 'Type', kind: 'select', options: ['Biometric', 'Barcode scanner', 'RFID', 'Face recognition'], list: true },
+      { key: 'serialNumber', label: 'Serial no.', kind: 'text', list: true },
+      { key: 'location', label: 'Location', kind: 'text', list: true },
+      { key: 'ipAddress', label: 'IP address', kind: 'text' },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Online', 'Offline', 'Maintenance'], list: true },
+      { key: 'lastSync', label: 'Last sync', kind: 'datetime', list: true },
+    ],
+  },
+  websiteContent: {
+    table: 'websiteContent', module: 'admin', title: 'Website content', singular: 'item',
+    fields: [
+      { key: 'title', label: 'Title', kind: 'text', required: true, list: true },
+      { key: 'section', label: 'Section', kind: 'select', options: ['General', 'Gallery', 'Classes to show', 'About', 'Contact'], list: true },
+      { key: 'content', label: 'Content', kind: 'textarea' },
+      { key: 'imageUrl', label: 'Image URL', kind: 'url', list: true },
+      { key: 'visible', label: 'Show on website', kind: 'checkbox', list: true },
+    ],
+  },
+  automationTasks: {
+    table: 'automationTasks', module: 'admin', title: 'Automation settings', singular: 'automation',
+    fields: [
+      { key: 'taskName', label: 'Task', kind: 'text', required: true, list: true },
+      { key: 'taskType', label: 'Type', kind: 'select', options: ['Auto fee generation', 'Auto salary generation', 'Fee defaulter reminder', 'Birthday wishes', 'Absence alert', 'Other'], list: true },
+      { key: 'frequency', label: 'Frequency', kind: 'select', options: ['Daily', 'Weekly', 'Monthly'], list: true },
+      { key: 'dayOfMonth', label: 'Day of month', kind: 'number', list: true },
+      { key: 'enabled', label: 'Enabled', kind: 'checkbox', list: true },
+      { key: 'lastRun', label: 'Last run', kind: 'datetime', list: true },
+      { key: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+  publicMessages: {
+    table: 'publicMessages', module: 'messages', title: 'Public messages', singular: 'message',
+    fields: [
+      { key: 'senderName', label: 'From', kind: 'text', required: true, list: true },
+      { key: 'email', label: 'Email', kind: 'email', list: true },
+      { key: 'phone', label: 'Phone', kind: 'phone', list: true },
+      { key: 'subject', label: 'Subject', kind: 'text', list: true },
+      { key: 'message', label: 'Message', kind: 'textarea', required: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['New', 'Replied', 'Closed'], list: true },
+      { key: 'receivedOn', label: 'Received', kind: 'date', list: true },
+    ],
+  },
+  quizzes: {
+    table: 'quizzes', module: 'academics', title: 'Quizzes', singular: 'quiz',
+    fields: [
+      { key: 'title', label: 'Quiz title', kind: 'text', required: true, list: true },
+      { key: 'className', label: 'Class', kind: 'text', list: true },
+      { key: 'subject', label: 'Subject', kind: 'text', list: true },
+      { key: 'durationMinutes', label: 'Time limit (minutes)', kind: 'number', list: true },
+      { key: 'questions', label: 'Questions — one per line: Question | option A | option B | option C | option D | correct letter', kind: 'textarea', required: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Draft', 'Published', 'Closed'], list: true },
+    ],
+  },
 } satisfies Record<string, { table: string; module: Module; title: string; singular: string; fields: FieldDef[] }>;
 
 export type ResourceKey = keyof typeof RESOURCES;

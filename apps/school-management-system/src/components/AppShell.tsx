@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -45,6 +45,13 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/reports', key: 'reports', icon: BarChart3, module: 'reports' },
   { to: '/notices', key: 'noticeBoard', icon: Megaphone, module: 'notices' },
   { to: '/notifications', key: 'notifications', icon: Bell, module: 'notifications' },
+  { to: '/messages', key: 'messages', icon: MessageSquare, module: 'messages' },
+  { to: '/quizzes', key: 'quizzes', icon: FileQuestion, module: 'academics' },
+  { to: '/certificates', key: 'certificates', icon: Award, module: 'documents' },
+  { to: '/wallet', key: 'wallet', icon: PiggyBank, module: 'finance' },
+  { to: '/devices', key: 'devices', icon: Fingerprint, module: 'attendance' },
+  { to: '/website', key: 'website', icon: Globe, module: 'admin' },
+  { to: '/automations', key: 'automations', icon: Workflow, module: 'admin' },
   { to: '/campuses', key: 'campuses', icon: Building2, module: 'campuses' },
   { to: '/admin', key: 'admin', icon: Settings, module: 'admin' },
 ];
