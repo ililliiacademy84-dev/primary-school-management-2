@@ -614,6 +614,20 @@
               "inverseFieldId": "finL8BC9Lsh"
             }
           }
+        },
+        {
+          "id": "frnDkNdmoad",
+          "sdkName": "studentGroups",
+          "definition": {
+            "name": "Student Groups",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tvZZNP16DsB",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fnrRRkTbKqA"
+            }
+          }
         }
       ]
     },
@@ -813,6 +827,48 @@
               "isInverse": true,
               "allowMultiple": true,
               "inverseFieldId": "f2dqFEBsoPF"
+            }
+          }
+        },
+        {
+          "id": "fcycALptuVe",
+          "sdkName": "assignments",
+          "definition": {
+            "name": "Assignments",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tejFBCx8mvR",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f13txFm9nx4"
+            }
+          }
+        },
+        {
+          "id": "fqdnYCtpLyj",
+          "sdkName": "studentGroups",
+          "definition": {
+            "name": "Student Groups",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tvZZNP16DsB",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f4ndR1tNVJi"
+            }
+          }
+        },
+        {
+          "id": "fuDenSRt8s2",
+          "sdkName": "attendanceSessions",
+          "definition": {
+            "name": "Attendance Sessions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t8WA1DFQrj6",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fgd3PmK4hva"
             }
           }
         }
@@ -1289,6 +1345,43 @@
               "allowMultiple": true,
               "inverseFieldId": "fiHkxq4S8KA"
             }
+          }
+        },
+        {
+          "id": "f9cUQXPay8Q",
+          "sdkName": "assignmentSubmissions",
+          "definition": {
+            "name": "Assignment Submissions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t9MUZa6aH22",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "fwrjtARtuDR"
+            }
+          }
+        },
+        {
+          "id": "fbpDE8BMYiM",
+          "sdkName": "studentGroups",
+          "definition": {
+            "name": "Student Groups",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tvZZNP16DsB",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "ffreHBgZ63W"
+            }
+          }
+        },
+        {
+          "id": "fnWtFxqXRdn",
+          "sdkName": "yearbookQuote",
+          "definition": {
+            "name": "Yearbook Quote",
+            "type": "long_text",
+            "template": {}
           }
         }
       ]
@@ -5041,6 +5134,441 @@
             "name": "Main Campus",
             "type": "checkbox",
             "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tejFBCx8mvR",
+      "sdkName": "assignments",
+      "name": "Assignments",
+      "primaryFieldId": "f8xZup2V8fL",
+      "fields": [
+        {
+          "id": "f8xZup2V8fL",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgjY4HsEA45",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuZTTun2NA7",
+          "sdkName": "kind",
+          "definition": {
+            "name": "Kind",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "onGZ",
+                  "label": "Task",
+                  "color": "purple"
+                },
+                {
+                  "value": "oRmF",
+                  "label": "Project",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f13txFm9nx4",
+          "sdkName": "class",
+          "definition": {
+            "name": "Class",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t35eBieuQ5F",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fcycALptuVe"
+            }
+          }
+        },
+        {
+          "id": "fxfKDUPkE4E",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8fhKfFoy4G",
+          "sdkName": "dueAt",
+          "definition": {
+            "name": "Due At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fo5vsgNYDzi",
+          "sdkName": "maxScore",
+          "definition": {
+            "name": "Max Score",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fb73QLJ9KxA",
+          "sdkName": "open",
+          "definition": {
+            "name": "Open",
+            "type": "checkbox",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbQzyLJZ9Fu",
+          "sdkName": "createdBy",
+          "definition": {
+            "name": "Created By",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
+          }
+        },
+        {
+          "id": "fbzyh5XCBoD",
+          "sdkName": "assignmentSubmissions",
+          "definition": {
+            "name": "Assignment Submissions",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t9MUZa6aH22",
+              "isInverse": true,
+              "allowMultiple": true,
+              "inverseFieldId": "f7r94GDa4oz"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t9MUZa6aH22",
+      "sdkName": "assignmentSubmissions",
+      "name": "Assignment Submissions",
+      "primaryFieldId": "faASanJsa9i",
+      "fields": [
+        {
+          "id": "faASanJsa9i",
+          "sdkName": "reference",
+          "definition": {
+            "name": "Reference",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7r94GDa4oz",
+          "sdkName": "assignment",
+          "definition": {
+            "name": "Assignment",
+            "type": "linked_record",
+            "template": {
+              "tableId": "tejFBCx8mvR",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fbzyh5XCBoD"
+            }
+          }
+        },
+        {
+          "id": "fwrjtARtuDR",
+          "sdkName": "student",
+          "definition": {
+            "name": "Student",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5Exbpj8J1d",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "f9cUQXPay8Q"
+            }
+          }
+        },
+        {
+          "id": "ftTiKqqxmAw",
+          "sdkName": "answer",
+          "definition": {
+            "name": "Answer",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjDwn91PkYC",
+          "sdkName": "link",
+          "definition": {
+            "name": "Link",
+            "type": "url",
+            "template": {}
+          }
+        },
+        {
+          "id": "f97V4Ny72Pw",
+          "sdkName": "files",
+          "definition": {
+            "name": "Files",
+            "type": "attachments",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiXnaE3u8k2",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "5svF",
+                  "label": "Submitted",
+                  "color": "purple"
+                },
+                {
+                  "value": "n5w1",
+                  "label": "Accepted",
+                  "color": "orange"
+                },
+                {
+                  "value": "ejHH",
+                  "label": "Graded",
+                  "color": "blue"
+                },
+                {
+                  "value": "t9Nb",
+                  "label": "Returned",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f4tcyQQKrB9",
+          "sdkName": "score",
+          "definition": {
+            "name": "Score",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fwrcZRbdM6z",
+          "sdkName": "feedback",
+          "definition": {
+            "name": "Feedback",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhTNapBJgtN",
+          "sdkName": "submittedAt",
+          "definition": {
+            "name": "Submitted At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tvZZNP16DsB",
+      "sdkName": "studentGroups",
+      "name": "Student Groups",
+      "primaryFieldId": "faRPYB3eHgm",
+      "fields": [
+        {
+          "id": "faRPYB3eHgm",
+          "sdkName": "name",
+          "definition": {
+            "name": "Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4ndR1tNVJi",
+          "sdkName": "class",
+          "definition": {
+            "name": "Class",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t35eBieuQ5F",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fqdnYCtpLyj"
+            }
+          }
+        },
+        {
+          "id": "fuqA725BSZ4",
+          "sdkName": "topic",
+          "definition": {
+            "name": "Topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffreHBgZ63W",
+          "sdkName": "members",
+          "definition": {
+            "name": "Members",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t5Exbpj8J1d",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fbpDE8BMYiM"
+            }
+          }
+        },
+        {
+          "id": "fnrRRkTbKqA",
+          "sdkName": "mentor",
+          "definition": {
+            "name": "Mentor",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t14RHRY68D2",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "frnDkNdmoad"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8WA1DFQrj6",
+      "sdkName": "attendanceSessions",
+      "name": "Attendance Sessions",
+      "primaryFieldId": "fcij65GJY9G",
+      "fields": [
+        {
+          "id": "fcij65GJY9G",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgd3PmK4hva",
+          "sdkName": "class",
+          "definition": {
+            "name": "Class",
+            "type": "linked_record",
+            "template": {
+              "tableId": "t35eBieuQ5F",
+              "isInverse": false,
+              "allowMultiple": true,
+              "inverseFieldId": "fuDenSRt8s2"
+            }
+          }
+        },
+        {
+          "id": "fxdZYRGdbbG",
+          "sdkName": "code",
+          "definition": {
+            "name": "Code",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1L1g5VQVeq",
+          "sdkName": "opensAt",
+          "definition": {
+            "name": "Opens At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fn4SfNFNzyz",
+          "sdkName": "closesAt",
+          "definition": {
+            "name": "Closes At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f9hpiZfbEJ9",
+          "sdkName": "lateAfterMinutes",
+          "definition": {
+            "name": "Late After Minutes",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fxjiPj757VS",
+          "sdkName": "openedBy",
+          "definition": {
+            "name": "Opened By",
+            "type": "user",
+            "template": {
+              "internalOnly": false,
+              "allowMultiple": false,
+              "deleteRowWhenUserDeleted": false
+            }
           }
         }
       ]

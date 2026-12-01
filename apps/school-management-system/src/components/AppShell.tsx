@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -28,6 +28,10 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/attendance', key: 'attendance', icon: ClipboardCheck, module: 'attendance' },
   { to: '/academics', key: 'academics', icon: Award, module: 'academics' },
   { to: '/classroom', key: 'classroom', icon: BookMarked, module: 'classroom' },
+  { to: '/tasks', key: 'tasks', icon: ClipboardList, module: 'classroom' },
+  { to: '/groups', key: 'groups', icon: UsersRound, module: 'classroom' },
+  { to: '/check-in', key: 'qrAttendance', icon: QrCode, module: 'attendance' },
+  { to: '/yearbook', key: 'yearbook', icon: BookOpen, module: 'classroom' },
   { to: '/online-classes', key: 'onlineClasses', icon: Video, module: 'online' },
   { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
   { to: '/health', key: 'health', icon: HeartPulse, module: 'health' },
@@ -51,7 +55,7 @@ function Sidebar({ session, onNavigate }: { session: Session; onNavigate?: () =>
   const { pathname } = useLocation();
   const role = session.actor.role;
   const family = role === 'Parent' || role === 'Student';
-  const items = NAV.filter(n => (n.module === 'portal' ? family : family ? FAMILY_MODULES.includes(n.module as Module) : canRead(role, n.module as Module)));
+  const items = NAV.filter(n => (n.module === 'portal' ? family : family ? FAMILY_MODULES.includes(n.module as Module) || n.to === '/check-in' : canRead(role, n.module as Module)));
   return (
     <div className="h-full flex flex-col bg-sidebar text-sidebar-foreground">
       <div className="h-3 bg-[radial-gradient(circle,hsl(var(--primary))_1.5px,transparent_2px)] [background-size:12px_6px] opacity-70" />
