@@ -108,6 +108,8 @@
 //   "LeaveRequestsStaffMembers" — columns: "leaveRequestsId", "staffMembersId" (joins "Leave Requests" and "Staff Members")
 //   "LeaveRequestsStudents" — columns: "leaveRequestsId", "studentsId" (joins "Leave Requests" and "Students")
 //   "ComplaintsStudents" — columns: "complaintsId", "studentsId" (joins "Complaints" and "Students")
+//   "SalaryPaymentsStaffMembers" — columns: "salaryPaymentsId", "staffMembersId" (joins "Salary Payments" and "Staff Members")
+//   "StaffLoansStaffMembers" — columns: "staffLoansId", "staffMembersId" (joins "Staff Loans" and "Staff Members")
 import { createTableClient, createSqlClient, createAuthClient } from 'zitejs/runtime';
 
 /** An attachment as returned when reading a record. */
@@ -263,6 +265,10 @@ export type StaffMembersRecordType = {
   timetableEntries?: string | string[];
   /** Links to leaveRequests ("Leave Requests"). "Leave Requests" */
   leaveRequests?: string | string[];
+  /** Links to salaryPayments ("Salary Payments"). "Salary Payments" */
+  salaryPayments?: string | string[];
+  /** Links to staffLoans ("Staff Loans"). "Staff Loans" */
+  staffLoans?: string | string[];
 };
 
 /** What you may write when creating or updating a record in the "Staff Members" table. */
@@ -284,6 +290,8 @@ export type StaffMembersRecordInput = {
   playgroundSchedules: string | string[] | null;
   timetableEntries: string | string[] | null;
   leaveRequests: string | string[] | null;
+  salaryPayments: string | string[] | null;
+  staffLoans: string | string[] | null;
 };
 
 /** A record in the "Classes" table, as it is read back. */
@@ -1116,6 +1124,251 @@ export type ComplaintsRecordInput = {
   submittedBy: string | string[] | null;
 };
 
+/** A record in the "Products" table, as it is read back. */
+export type ProductsRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  category?: string;
+  sku?: string;
+  /** "Price". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  price?: number;
+  /** "Cost". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  cost?: number;
+  /** "Stock Quantity". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  stockQuantity?: number;
+  /** "Reorder Level". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  reorderLevel?: number;
+};
+
+/** What you may write when creating or updating a record in the "Products" table. */
+export type ProductsRecordInput = {
+  name: string | null;
+  category: string | null;
+  sku: string | null;
+  price: string | number | null;
+  cost: string | number | null;
+  stockQuantity: string | number | null;
+  reorderLevel: string | number | null;
+};
+
+/** A record in the "Sales" table, as it is read back. */
+export type SalesRecordType = {
+  id: string;
+  /** Primary field. "Receipt No" */
+  receiptNo?: string;
+  /** "Sale Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  saleDate?: string;
+  items?: string;
+  /** "Total". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  total?: number;
+  paymentMethod?: "Cash" | "Mobile Money" | "Bank" | "Card" | string;
+  customer?: string;
+};
+
+/** What you may write when creating or updating a record in the "Sales" table. */
+export type SalesRecordInput = {
+  receiptNo: string | null;
+  saleDate: string | Date | null;
+  items: string | null;
+  total: string | number | null;
+  paymentMethod: "Cash" | "Mobile Money" | "Bank" | "Card" | string | null;
+  customer: string | null;
+};
+
+/** A record in the "Salary Payments" table, as it is read back. */
+export type SalaryPaymentsRecordType = {
+  id: string;
+  /** Primary field. "Reference" */
+  reference?: string;
+  /** Links to staffMembers ("Staff Members"). "Staff" */
+  staff?: string | string[];
+  month?: string;
+  /** "Basic". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  basic?: number;
+  /** "Allowances". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  allowances?: number;
+  /** "Deductions". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  deductions?: number;
+  /** "Loan Deduction". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  loanDeduction?: number;
+  /** "Net Pay". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  netPay?: number;
+  status?: "Pending" | "Paid" | string;
+  /** "Paid Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  paidDate?: string;
+};
+
+/** What you may write when creating or updating a record in the "Salary Payments" table. */
+export type SalaryPaymentsRecordInput = {
+  reference: string | null;
+  staff: string | string[] | null;
+  month: string | null;
+  basic: string | number | null;
+  allowances: string | number | null;
+  deductions: string | number | null;
+  loanDeduction: string | number | null;
+  netPay: string | number | null;
+  status: "Pending" | "Paid" | string | null;
+  paidDate: string | Date | null;
+};
+
+/** A record in the "Staff Loans" table, as it is read back. */
+export type StaffLoansRecordType = {
+  id: string;
+  /** Primary field. "Reference" */
+  reference?: string;
+  /** Links to staffMembers ("Staff Members"). "Staff" */
+  staff?: string | string[];
+  /** "Amount". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  amount?: number;
+  /** "Monthly Installment". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  monthlyInstallment?: number;
+  /** "Balance". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  balance?: number;
+  /** "Issue Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  issueDate?: string;
+  status?: "Active" | "Settled" | string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Staff Loans" table. */
+export type StaffLoansRecordInput = {
+  reference: string | null;
+  staff: string | string[] | null;
+  amount: string | number | null;
+  monthlyInstallment: string | number | null;
+  balance: string | number | null;
+  issueDate: string | Date | null;
+  status: "Active" | "Settled" | string | null;
+  notes: string | null;
+};
+
+/** A record in the "Transport Routes" table, as it is read back. */
+export type TransportRoutesRecordType = {
+  id: string;
+  /** Primary field. "Route Name" */
+  routeName?: string;
+  vehicleNumber?: string;
+  driverName?: string;
+  driverPhone?: string;
+  stops?: string;
+  /** "Monthly Fee". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  monthlyFee?: number;
+  /** "Capacity". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  capacity?: number;
+  /** "Riders". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  riders?: number;
+};
+
+/** What you may write when creating or updating a record in the "Transport Routes" table. */
+export type TransportRoutesRecordInput = {
+  routeName: string | null;
+  vehicleNumber: string | null;
+  driverName: string | null;
+  driverPhone: string | null;
+  stops: string | null;
+  monthlyFee: string | number | null;
+  capacity: string | number | null;
+  riders: string | number | null;
+};
+
+/** A record in the "Admission Inquiries" table, as it is read back. */
+export type AdmissionInquiriesRecordType = {
+  id: string;
+  /** Primary field. "Child Name" */
+  childName?: string;
+  parentName?: string;
+  phone?: string;
+  email?: string;
+  gradeInterested?: string;
+  /** "Inquiry Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  inquiryDate?: string;
+  source?: "Walk-in" | "Phone" | "Website" | "Referral" | "Social media" | string;
+  status?: "New" | "Contacted" | "Visited" | "Admitted" | "Closed" | string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Admission Inquiries" table. */
+export type AdmissionInquiriesRecordInput = {
+  childName: string | null;
+  parentName: string | null;
+  phone: string | null;
+  email: string | null;
+  gradeInterested: string | null;
+  inquiryDate: string | Date | null;
+  source: "Walk-in" | "Phone" | "Website" | "Referral" | "Social media" | string | null;
+  status: "New" | "Contacted" | "Visited" | "Admitted" | "Closed" | string | null;
+  notes: string | null;
+};
+
+/** A record in the "Notices" table, as it is read back. */
+export type NoticesRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  body?: string;
+  audience?: "Everyone" | "Staff" | "Parents" | "Students" | string;
+  /** "Publish Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  publishDate?: string;
+  pinned?: boolean;
+};
+
+/** What you may write when creating or updating a record in the "Notices" table. */
+export type NoticesRecordInput = {
+  title: string | null;
+  body: string | null;
+  audience: "Everyone" | "Staff" | "Parents" | "Students" | string | null;
+  publishDate: string | Date | null;
+  pinned: string | boolean | null;
+};
+
+/** A record in the "Online Classes" table, as it is read back. */
+export type OnlineClassesRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  className?: string;
+  teacher?: string;
+  platform?: "Zoom" | "Google Meet" | "Jitsi" | "Teams" | string;
+  meetingLink?: string;
+  /** "Starts At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  startsAt?: string;
+  /** "Duration Minutes". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  durationMinutes?: number;
+};
+
+/** What you may write when creating or updating a record in the "Online Classes" table. */
+export type OnlineClassesRecordInput = {
+  title: string | null;
+  className: string | null;
+  teacher: string | null;
+  platform: "Zoom" | "Google Meet" | "Jitsi" | "Teams" | string | null;
+  meetingLink: string | null;
+  startsAt: string | Date | null;
+  durationMinutes: string | number | null;
+};
+
+/** A record in the "Campuses" table, as it is read back. */
+export type CampusesRecordType = {
+  id: string;
+  /** Primary field. "Name" */
+  name?: string;
+  address?: string;
+  phone?: string;
+  principal?: string;
+  mainCampus?: boolean;
+};
+
+/** What you may write when creating or updating a record in the "Campuses" table. */
+export type CampusesRecordInput = {
+  name: string | null;
+  address: string | null;
+  phone: string | null;
+  principal: string | null;
+  mainCampus: string | boolean | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1157,6 +1410,15 @@ export const zite = {
   studyMaterials: createTableClient<StudyMaterialsRecordType, StudyMaterialsRecordInput>('StudyMaterials'), // "Study Materials"
   leaveRequests: createTableClient<LeaveRequestsRecordType, LeaveRequestsRecordInput>('LeaveRequests'), // "Leave Requests"
   complaints: createTableClient<ComplaintsRecordType, ComplaintsRecordInput>('Complaints'), // "Complaints"
+  products: createTableClient<ProductsRecordType, ProductsRecordInput>('Products'), // "Products"
+  sales: createTableClient<SalesRecordType, SalesRecordInput>('Sales'), // "Sales"
+  salaryPayments: createTableClient<SalaryPaymentsRecordType, SalaryPaymentsRecordInput>('SalaryPayments'), // "Salary Payments"
+  staffLoans: createTableClient<StaffLoansRecordType, StaffLoansRecordInput>('StaffLoans'), // "Staff Loans"
+  transportRoutes: createTableClient<TransportRoutesRecordType, TransportRoutesRecordInput>('TransportRoutes'), // "Transport Routes"
+  admissionInquiries: createTableClient<AdmissionInquiriesRecordType, AdmissionInquiriesRecordInput>('AdmissionInquiries'), // "Admission Inquiries"
+  notices: createTableClient<NoticesRecordType, NoticesRecordInput>('Notices'), // "Notices"
+  onlineClasses: createTableClient<OnlineClassesRecordType, OnlineClassesRecordInput>('OnlineClasses'), // "Online Classes"
+  campuses: createTableClient<CampusesRecordType, CampusesRecordInput>('Campuses'), // "Campuses"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

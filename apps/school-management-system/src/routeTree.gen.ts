@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppAcademicsRouteImport } from './routes/_app/academics'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
+import { Route as AppAdmissionsRouteImport } from './routes/_app/admissions'
 import { Route as AppAttendanceRouteImport } from './routes/_app/attendance'
+import { Route as AppCampusesRouteImport } from './routes/_app/campuses'
 import { Route as AppClassesRouteImport } from './routes/_app/classes'
 import { Route as AppClassroomRouteImport } from './routes/_app/classroom'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
@@ -21,13 +23,18 @@ import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
 import { Route as AppEmisRouteImport } from './routes/_app/emis'
 import { Route as AppFinanceRouteImport } from './routes/_app/finance'
 import { Route as AppHealthRouteImport } from './routes/_app/health'
+import { Route as AppInventoryRouteImport } from './routes/_app/inventory'
+import { Route as AppNoticesRouteImport } from './routes/_app/notices'
 import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
+import { Route as AppOnlineClassesRouteImport } from './routes/_app/online-classes'
+import { Route as AppPayrollRouteImport } from './routes/_app/payroll'
 import { Route as AppPlaygroundRouteImport } from './routes/_app/playground'
 import { Route as AppPortalRouteImport } from './routes/_app/portal'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppReportsRouteImport } from './routes/_app/reports'
 import { Route as AppRequestsRouteImport } from './routes/_app/requests'
 import { Route as AppStaffRouteImport } from './routes/_app/staff'
+import { Route as AppTransportRouteImport } from './routes/_app/transport'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app/students/index'
 import { Route as AppStudentsIdRouteImport } from './routes/_app/students/$id'
 import { Route as AppStudentsNewRouteImport } from './routes/_app/students/new'
@@ -51,9 +58,19 @@ const AppAdminRoute = AppAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdmissionsRoute = AppAdmissionsRouteImport.update({
+  id: '/admissions',
+  path: '/admissions',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAttendanceRoute = AppAttendanceRouteImport.update({
   id: '/attendance',
   path: '/attendance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampusesRoute = AppCampusesRouteImport.update({
+  id: '/campuses',
+  path: '/campuses',
   getParentRoute: () => AppRoute,
 } as any)
 const AppClassesRoute = AppClassesRouteImport.update({
@@ -91,9 +108,29 @@ const AppHealthRoute = AppHealthRouteImport.update({
   path: '/health',
   getParentRoute: () => AppRoute,
 } as any)
+const AppInventoryRoute = AppInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNoticesRoute = AppNoticesRouteImport.update({
+  id: '/notices',
+  path: '/notices',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNotificationsRoute = AppNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOnlineClassesRoute = AppOnlineClassesRouteImport.update({
+  id: '/online-classes',
+  path: '/online-classes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPayrollRoute = AppPayrollRouteImport.update({
+  id: '/payroll',
+  path: '/payroll',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPlaygroundRoute = AppPlaygroundRouteImport.update({
@@ -126,6 +163,11 @@ const AppStaffRoute = AppStaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTransportRoute = AppTransportRouteImport.update({
+  id: '/transport',
+  path: '/transport',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStudentsIndexRoute = AppStudentsIndexRouteImport.update({
   id: '/students/',
   path: '/students/',
@@ -146,7 +188,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/academics': typeof AppAcademicsRoute
   '/admin': typeof AppAdminRoute
+  '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
+  '/campuses': typeof AppCampusesRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
@@ -154,13 +198,18 @@ export interface FileRoutesByFullPath {
   '/emis': typeof AppEmisRoute
   '/finance': typeof AppFinanceRoute
   '/health': typeof AppHealthRoute
+  '/inventory': typeof AppInventoryRoute
+  '/notices': typeof AppNoticesRoute
   '/notifications': typeof AppNotificationsRoute
+  '/online-classes': typeof AppOnlineClassesRoute
+  '/payroll': typeof AppPayrollRoute
   '/playground': typeof AppPlaygroundRoute
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
   '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
+  '/transport': typeof AppTransportRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
   '/students/': typeof AppStudentsIndexRoute
@@ -169,7 +218,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/academics': typeof AppAcademicsRoute
   '/admin': typeof AppAdminRoute
+  '/admissions': typeof AppAdmissionsRoute
   '/attendance': typeof AppAttendanceRoute
+  '/campuses': typeof AppCampusesRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
   '/dashboard': typeof AppDashboardRoute
@@ -177,13 +228,18 @@ export interface FileRoutesByTo {
   '/emis': typeof AppEmisRoute
   '/finance': typeof AppFinanceRoute
   '/health': typeof AppHealthRoute
+  '/inventory': typeof AppInventoryRoute
+  '/notices': typeof AppNoticesRoute
   '/notifications': typeof AppNotificationsRoute
+  '/online-classes': typeof AppOnlineClassesRoute
+  '/payroll': typeof AppPayrollRoute
   '/playground': typeof AppPlaygroundRoute
   '/portal': typeof AppPortalRoute
   '/profile': typeof AppProfileRoute
   '/reports': typeof AppReportsRoute
   '/requests': typeof AppRequestsRoute
   '/staff': typeof AppStaffRoute
+  '/transport': typeof AppTransportRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
   '/students': typeof AppStudentsIndexRoute
@@ -194,7 +250,9 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/academics': typeof AppAcademicsRoute
   '/_app/admin': typeof AppAdminRoute
+  '/_app/admissions': typeof AppAdmissionsRoute
   '/_app/attendance': typeof AppAttendanceRoute
+  '/_app/campuses': typeof AppCampusesRoute
   '/_app/classes': typeof AppClassesRoute
   '/_app/classroom': typeof AppClassroomRoute
   '/_app/dashboard': typeof AppDashboardRoute
@@ -202,13 +260,18 @@ export interface FileRoutesById {
   '/_app/emis': typeof AppEmisRoute
   '/_app/finance': typeof AppFinanceRoute
   '/_app/health': typeof AppHealthRoute
+  '/_app/inventory': typeof AppInventoryRoute
+  '/_app/notices': typeof AppNoticesRoute
   '/_app/notifications': typeof AppNotificationsRoute
+  '/_app/online-classes': typeof AppOnlineClassesRoute
+  '/_app/payroll': typeof AppPayrollRoute
   '/_app/playground': typeof AppPlaygroundRoute
   '/_app/portal': typeof AppPortalRoute
   '/_app/profile': typeof AppProfileRoute
   '/_app/reports': typeof AppReportsRoute
   '/_app/requests': typeof AppRequestsRoute
   '/_app/staff': typeof AppStaffRoute
+  '/_app/transport': typeof AppTransportRoute
   '/_app/students/$id': typeof AppStudentsIdRoute
   '/_app/students/new': typeof AppStudentsNewRoute
   '/_app/students/': typeof AppStudentsIndexRoute
@@ -219,7 +282,9 @@ export interface FileRouteTypes {
     | '/'
     | '/academics'
     | '/admin'
+    | '/admissions'
     | '/attendance'
+    | '/campuses'
     | '/classes'
     | '/classroom'
     | '/dashboard'
@@ -227,13 +292,18 @@ export interface FileRouteTypes {
     | '/emis'
     | '/finance'
     | '/health'
+    | '/inventory'
+    | '/notices'
     | '/notifications'
+    | '/online-classes'
+    | '/payroll'
     | '/playground'
     | '/portal'
     | '/profile'
     | '/reports'
     | '/requests'
     | '/staff'
+    | '/transport'
     | '/students/$id'
     | '/students/new'
     | '/students/'
@@ -242,7 +312,9 @@ export interface FileRouteTypes {
     | '/'
     | '/academics'
     | '/admin'
+    | '/admissions'
     | '/attendance'
+    | '/campuses'
     | '/classes'
     | '/classroom'
     | '/dashboard'
@@ -250,13 +322,18 @@ export interface FileRouteTypes {
     | '/emis'
     | '/finance'
     | '/health'
+    | '/inventory'
+    | '/notices'
     | '/notifications'
+    | '/online-classes'
+    | '/payroll'
     | '/playground'
     | '/portal'
     | '/profile'
     | '/reports'
     | '/requests'
     | '/staff'
+    | '/transport'
     | '/students/$id'
     | '/students/new'
     | '/students'
@@ -266,7 +343,9 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/academics'
     | '/_app/admin'
+    | '/_app/admissions'
     | '/_app/attendance'
+    | '/_app/campuses'
     | '/_app/classes'
     | '/_app/classroom'
     | '/_app/dashboard'
@@ -274,13 +353,18 @@ export interface FileRouteTypes {
     | '/_app/emis'
     | '/_app/finance'
     | '/_app/health'
+    | '/_app/inventory'
+    | '/_app/notices'
     | '/_app/notifications'
+    | '/_app/online-classes'
+    | '/_app/payroll'
     | '/_app/playground'
     | '/_app/portal'
     | '/_app/profile'
     | '/_app/reports'
     | '/_app/requests'
     | '/_app/staff'
+    | '/_app/transport'
     | '/_app/students/$id'
     | '/_app/students/new'
     | '/_app/students/'
@@ -321,11 +405,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admissions': {
+      id: '/_app/admissions'
+      path: '/admissions'
+      fullPath: '/admissions'
+      preLoaderRoute: typeof AppAdmissionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/attendance': {
       id: '/_app/attendance'
       path: '/attendance'
       fullPath: '/attendance'
       preLoaderRoute: typeof AppAttendanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/campuses': {
+      id: '/_app/campuses'
+      path: '/campuses'
+      fullPath: '/campuses'
+      preLoaderRoute: typeof AppCampusesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/classes': {
@@ -377,11 +475,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHealthRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/inventory': {
+      id: '/_app/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof AppInventoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/notices': {
+      id: '/_app/notices'
+      path: '/notices'
+      fullPath: '/notices'
+      preLoaderRoute: typeof AppNoticesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/notifications': {
       id: '/_app/notifications'
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/online-classes': {
+      id: '/_app/online-classes'
+      path: '/online-classes'
+      fullPath: '/online-classes'
+      preLoaderRoute: typeof AppOnlineClassesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/payroll': {
+      id: '/_app/payroll'
+      path: '/payroll'
+      fullPath: '/payroll'
+      preLoaderRoute: typeof AppPayrollRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/playground': {
@@ -426,6 +552,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStaffRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/transport': {
+      id: '/_app/transport'
+      path: '/transport'
+      fullPath: '/transport'
+      preLoaderRoute: typeof AppTransportRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/students/': {
       id: '/_app/students/'
       path: '/students'
@@ -453,7 +586,9 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppAcademicsRoute: typeof AppAcademicsRoute
   AppAdminRoute: typeof AppAdminRoute
+  AppAdmissionsRoute: typeof AppAdmissionsRoute
   AppAttendanceRoute: typeof AppAttendanceRoute
+  AppCampusesRoute: typeof AppCampusesRoute
   AppClassesRoute: typeof AppClassesRoute
   AppClassroomRoute: typeof AppClassroomRoute
   AppDashboardRoute: typeof AppDashboardRoute
@@ -461,13 +596,18 @@ interface AppRouteChildren {
   AppEmisRoute: typeof AppEmisRoute
   AppFinanceRoute: typeof AppFinanceRoute
   AppHealthRoute: typeof AppHealthRoute
+  AppInventoryRoute: typeof AppInventoryRoute
+  AppNoticesRoute: typeof AppNoticesRoute
   AppNotificationsRoute: typeof AppNotificationsRoute
+  AppOnlineClassesRoute: typeof AppOnlineClassesRoute
+  AppPayrollRoute: typeof AppPayrollRoute
   AppPlaygroundRoute: typeof AppPlaygroundRoute
   AppPortalRoute: typeof AppPortalRoute
   AppProfileRoute: typeof AppProfileRoute
   AppReportsRoute: typeof AppReportsRoute
   AppRequestsRoute: typeof AppRequestsRoute
   AppStaffRoute: typeof AppStaffRoute
+  AppTransportRoute: typeof AppTransportRoute
   AppStudentsIdRoute: typeof AppStudentsIdRoute
   AppStudentsNewRoute: typeof AppStudentsNewRoute
   AppStudentsIndexRoute: typeof AppStudentsIndexRoute
@@ -476,7 +616,9 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppAcademicsRoute: AppAcademicsRoute,
   AppAdminRoute: AppAdminRoute,
+  AppAdmissionsRoute: AppAdmissionsRoute,
   AppAttendanceRoute: AppAttendanceRoute,
+  AppCampusesRoute: AppCampusesRoute,
   AppClassesRoute: AppClassesRoute,
   AppClassroomRoute: AppClassroomRoute,
   AppDashboardRoute: AppDashboardRoute,
@@ -484,13 +626,18 @@ const AppRouteChildren: AppRouteChildren = {
   AppEmisRoute: AppEmisRoute,
   AppFinanceRoute: AppFinanceRoute,
   AppHealthRoute: AppHealthRoute,
+  AppInventoryRoute: AppInventoryRoute,
+  AppNoticesRoute: AppNoticesRoute,
   AppNotificationsRoute: AppNotificationsRoute,
+  AppOnlineClassesRoute: AppOnlineClassesRoute,
+  AppPayrollRoute: AppPayrollRoute,
   AppPlaygroundRoute: AppPlaygroundRoute,
   AppPortalRoute: AppPortalRoute,
   AppProfileRoute: AppProfileRoute,
   AppReportsRoute: AppReportsRoute,
   AppRequestsRoute: AppRequestsRoute,
   AppStaffRoute: AppStaffRoute,
+  AppTransportRoute: AppTransportRoute,
   AppStudentsIdRoute: AppStudentsIdRoute,
   AppStudentsNewRoute: AppStudentsNewRoute,
   AppStudentsIndexRoute: AppStudentsIndexRoute,

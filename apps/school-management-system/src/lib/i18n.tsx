@@ -11,6 +11,7 @@ export const LANGUAGES = [
 export type Lang = (typeof LANGUAGES)[number]['code'];
 
 const en = {
+  admissions: 'Admission Inquiries', onlineClasses: 'Online Classes', payroll: 'Salary & Loans', inventory: 'Stock & Inventory', transport: 'Transport', campuses: 'Campuses',
   academics: 'Exams & Academics', classroom: 'Classroom & Diary', requests: 'Leave & Complaints',
   post: 'Post', profile: 'My profile', noAccess: 'You do not have access to this page', excel: 'Excel', pdf: 'PDF', 
   dashboard: 'Dashboard', students: 'Students', classes: 'Classes & Levels', staff: 'Teachers & Staff', attendance: 'Attendance',

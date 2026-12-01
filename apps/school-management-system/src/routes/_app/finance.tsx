@@ -16,6 +16,7 @@ import { printReceipt, printVoucher } from '../../lib/billing';
 import { DataTable, type Column } from '../../components/DataTable';
 import { Confirm, DateField, Field, PageHeader, StatTile, StatusBadge } from '../../components/kit';
 import { Pick } from '../../components/ScopeFilters';
+import { AdjustFeesButton } from '../../components/AdjustFees';
 
 const financeQuery = queryOptions({ queryKey: ['invoices', 'finance'], queryFn: () => getFinance() });
 
@@ -105,7 +106,7 @@ function FinancePage() {
           ]} />
         </TabsContent>
         <TabsContent value="types">
-          <div className="flex justify-end mb-3">{can && <Button size="sm" onClick={() => setFee('new')}><Plus className="h-3.5 w-3.5 me-1" />Fee type</Button>}</div>
+          <div className="flex justify-end gap-2 mb-3">{can && <AdjustFeesButton feeTypes={data.feeTypes} />}{can && <Button size="sm" onClick={() => setFee('new')}><Plus className="h-3.5 w-3.5 me-1" />Fee type</Button>}</div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {data.feeTypes.map(f => (
               <button key={f.id} disabled={!can} onClick={() => setFee(f)} className="text-start bg-card border border-border rounded-xl p-4 hover:border-primary transition-colors">

@@ -29,16 +29,24 @@ export type Module =
   | 'classroom'
   | 'leave'
   | 'complaints'
-  | 'admin';
+  | 'admin'
+  | 'inventory'
+  | 'payroll'
+  | 'transport'
+  | 'admissions'
+  | 'notices'
+  | 'online'
+  | 'campuses';
 
 type Access = 'r' | 'w';
 
-export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin'];
+export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin', 'inventory', 'payroll', 'transport', 'admissions', 'notices', 'online', 'campuses'];
 
 const ALL_WRITE: Partial<Record<Module, Access>> = {
   dashboard: 'r', students: 'w', classes: 'w', staff: 'w', attendance: 'w', health: 'w',
   playground: 'w', finance: 'w', documents: 'w', emis: 'w', reports: 'r', notifications: 'w', admin: 'w',
   academics: 'w', classroom: 'w', leave: 'w', complaints: 'w',
+  inventory: 'w', payroll: 'w', transport: 'w', admissions: 'w', notices: 'w', online: 'w', campuses: 'w',
 };
 
 export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
@@ -47,17 +55,19 @@ export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
     dashboard: 'r', students: 'r', classes: 'w', staff: 'w', attendance: 'r', playground: 'w',
     finance: 'r', documents: 'w', emis: 'r', reports: 'r', notifications: 'w',
     academics: 'w', classroom: 'r', leave: 'w', complaints: 'w',
+    inventory: 'r', payroll: 'r', transport: 'w', admissions: 'w', notices: 'w', online: 'r', campuses: 'r',
   },
   Registrar: {
     dashboard: 'r', students: 'w', classes: 'w', staff: 'r', attendance: 'r', documents: 'w',
     reports: 'r', notifications: 'r', academics: 'r', leave: 'r', complaints: 'r',
+    admissions: 'w', transport: 'r', notices: 'r', online: 'r',
   },
-  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r' },
-  'Homeroom Teacher': { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', reports: 'r' },
-  'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r', leave: 'r' },
-  'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r', academics: 'r', leave: 'r' },
-  'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r', leave: 'r' },
-  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r', leave: 'r' },
+  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', notices: 'r', online: 'w' },
+  'Homeroom Teacher': { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', reports: 'r', notices: 'r', online: 'w' },
+  'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r' },
+  'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r', academics: 'r', leave: 'r', notices: 'r' },
+  'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r' },
+  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r', inventory: 'w', payroll: 'w', transport: 'r' },
   Parent: {},
   Student: {},
 };
@@ -84,6 +94,6 @@ export function canSeeReport(role: Role | null | undefined, type: ReportType) {
 }
 
 /** Modules a parent or student opens (server functions scope them to their own children). */
-export const FAMILY_MODULES: Module[] = ['academics', 'classroom', 'leave', 'complaints', 'notifications'];
+export const FAMILY_MODULES: Module[] = ['academics', 'classroom', 'leave', 'complaints', 'notifications', 'notices', 'online'];
 export const TEACHING_ROLES: Role[] = ['Teacher', 'Homeroom Teacher'];
 export const LEAVE_REVIEWERS: Role[] = ['Super Administrator', 'School Director'];

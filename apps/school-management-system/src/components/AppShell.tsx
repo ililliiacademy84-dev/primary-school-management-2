@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
+  School, Search, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -21,20 +21,27 @@ type Session = Awaited<ReturnType<typeof getSession>>;
 const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' }[] = [
   { to: '/dashboard', key: 'dashboard', icon: LayoutDashboard, module: 'dashboard' },
   { to: '/portal', key: 'portal', icon: Home, module: 'portal' },
+  { to: '/admissions', key: 'admissions', icon: UserPlus, module: 'admissions' },
   { to: '/students', key: 'students', icon: Users, module: 'students' },
   { to: '/classes', key: 'classes', icon: School, module: 'classes' },
   { to: '/staff', key: 'staff', icon: GraduationCap, module: 'staff' },
   { to: '/attendance', key: 'attendance', icon: ClipboardCheck, module: 'attendance' },
   { to: '/academics', key: 'academics', icon: Award, module: 'academics' },
   { to: '/classroom', key: 'classroom', icon: BookMarked, module: 'classroom' },
+  { to: '/online-classes', key: 'onlineClasses', icon: Video, module: 'online' },
   { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
   { to: '/health', key: 'health', icon: HeartPulse, module: 'health' },
   { to: '/playground', key: 'playground', icon: Trophy, module: 'playground' },
   { to: '/finance', key: 'finance', icon: Wallet, module: 'finance' },
+  { to: '/payroll', key: 'payroll', icon: Banknote, module: 'payroll' },
+  { to: '/inventory', key: 'inventory', icon: Package, module: 'inventory' },
+  { to: '/transport', key: 'transport', icon: Bus, module: 'transport' },
   { to: '/documents', key: 'documents', icon: IdCard, module: 'documents' },
   { to: '/emis', key: 'emis', icon: FileSpreadsheet, module: 'emis' },
   { to: '/reports', key: 'reports', icon: BarChart3, module: 'reports' },
+  { to: '/notices', key: 'noticeBoard', icon: Megaphone, module: 'notices' },
   { to: '/notifications', key: 'notifications', icon: Bell, module: 'notifications' },
+  { to: '/campuses', key: 'campuses', icon: Building2, module: 'campuses' },
   { to: '/admin', key: 'admin', icon: Settings, module: 'admin' },
 ];
 
