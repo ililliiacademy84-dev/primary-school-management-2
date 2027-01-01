@@ -473,6 +473,31 @@ export const RESOURCES = {
       { key: 'lastUpdated', label: 'Last updated', kind: 'date', list: true },
     ],
   },
+  paymentPromises: {
+    table: 'paymentPromises', module: 'finance', title: 'Payment promises', singular: 'promise',
+    fields: [
+      { key: 'studentName', label: 'Student', kind: 'text', required: true, list: true },
+      { key: 'guardianName', label: 'Parent / guardian', kind: 'text', list: true },
+      { key: 'invoiceNumber', label: 'Invoice no.', kind: 'text', list: true },
+      { key: 'promisedAmount', label: 'Promised amount', kind: 'number', required: true, list: true },
+      { key: 'promiseDate', label: 'Will pay by', kind: 'date', required: true, list: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Pending', 'Kept', 'Broken'], list: true },
+      { key: 'notes', label: 'Notes', kind: 'textarea' },
+    ],
+  },
+  installmentPlans: {
+    table: 'installmentPlans', module: 'finance', title: 'Instalment plans', singular: 'instalment plan',
+    fields: [
+      { key: 'studentName', label: 'Student', kind: 'text', required: true, list: true },
+      { key: 'invoiceNumber', label: 'Invoice no.', kind: 'text', list: true },
+      { key: 'totalAmount', label: 'Total', kind: 'number', required: true, list: true },
+      { key: 'installments', label: 'Instalments', kind: 'number', required: true, list: true },
+      { key: 'frequency', label: 'Frequency', kind: 'select', options: ['Weekly', 'Monthly'], list: true },
+      { key: 'startDate', label: 'First payment', kind: 'date', list: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Active', 'Completed', 'Defaulted'], list: true },
+      { key: 'schedule', label: 'Schedule (filled automatically if empty)', kind: 'textarea' },
+    ],
+  },
 } satisfies Record<string, { table: string; module: Module; title: string; singular: string; fields: FieldDef[] }>;
 
 export type ResourceKey = keyof typeof RESOURCES;

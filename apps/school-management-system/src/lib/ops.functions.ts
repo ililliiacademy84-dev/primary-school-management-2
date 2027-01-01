@@ -66,6 +66,17 @@ export const saveResource = signedInFn({ method: 'POST', description: 'Create or
       const n = (k: string) => Number(record[k] ?? 0) || 0;
       record.netPay = n('basic') + n('allowances') - n('deductions') - n('loanDeduction');
     }
+    if (data.resource === 'installmentPlans' && !record.schedule) {
+      const total = Number(record.totalAmount ?? 0), count = Math.max(1, Math.min(52, Number(record.installments ?? 1)));
+      const start = record.startDate ? new Date(`${record.startDate}T00:00:00Z`) : new Date();
+      const each = Math.round((total / count) * 100) / 100;
+      record.schedule = Array.from({ length: count }, (_, i) => {
+        const dt = new Date(start);
+        if (record.frequency === 'Weekly') dt.setUTCDate(dt.getUTCDate() + 7 * i); else dt.setUTCMonth(dt.getUTCMonth() + i);
+        const amt = i === count - 1 ? Math.round((total - each * (count - 1)) * 100) / 100 : each;
+        return `${i + 1}. ${dt.toISOString().slice(0, 10)} — ${amt.toFixed(2)}`;
+      }).join('\n');
+    }
     const t = table(data.resource);
     const r = data.id ? await t.update({ id: data.id, record }) : await t.create({ record });
     await audit(a, def.title, data.id ? 'Updated' : 'Created', r.id);

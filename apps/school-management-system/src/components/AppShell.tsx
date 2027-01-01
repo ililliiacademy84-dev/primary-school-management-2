@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake, Receipt,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -45,6 +45,7 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/health', key: 'health', icon: HeartPulse, module: 'health' },
   { to: '/playground', key: 'playground', icon: Trophy, module: 'playground' },
   { to: '/finance', key: 'finance', icon: Wallet, module: 'finance' },
+  { to: '/modules/fees', key: 'fees', icon: Receipt, module: 'finance' },
   { to: '/payroll', key: 'payroll', icon: Banknote, module: 'payroll' },
   { to: '/modules/accounts', key: 'accounts', icon: Landmark, module: 'accounts' },
   { to: '/modules/assets', key: 'assets', icon: Boxes, module: 'assets' },

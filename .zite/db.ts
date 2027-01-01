@@ -2387,6 +2387,91 @@ export type LearningProfilesRecordInput = {
   lastUpdated: string | Date | null;
 };
 
+/** A record in the "Payment Promises" table, as it is read back. */
+export type PaymentPromisesRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  invoiceNumber?: string;
+  guardianName?: string;
+  /** "Promised Amount". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  promisedAmount?: number;
+  /** "Promise Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  promiseDate?: string;
+  status?: "Pending" | "Kept" | "Broken" | string;
+  notes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Payment Promises" table. */
+export type PaymentPromisesRecordInput = {
+  studentName: string | null;
+  invoiceNumber: string | null;
+  guardianName: string | null;
+  promisedAmount: string | number | null;
+  promiseDate: string | Date | null;
+  status: "Pending" | "Kept" | "Broken" | string | null;
+  notes: string | null;
+};
+
+/** A record in the "Installment Plans" table, as it is read back. */
+export type InstallmentPlansRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  invoiceNumber?: string;
+  /** "Total Amount". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  totalAmount?: number;
+  /** "Installments". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  installments?: number;
+  frequency?: "Weekly" | "Monthly" | string;
+  /** "Start Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  startDate?: string;
+  schedule?: string;
+  status?: "Active" | "Completed" | "Defaulted" | string;
+};
+
+/** What you may write when creating or updating a record in the "Installment Plans" table. */
+export type InstallmentPlansRecordInput = {
+  studentName: string | null;
+  invoiceNumber: string | null;
+  totalAmount: string | number | null;
+  installments: string | number | null;
+  frequency: "Weekly" | "Monthly" | string | null;
+  startDate: string | Date | null;
+  schedule: string | null;
+  status: "Active" | "Completed" | "Defaulted" | string | null;
+};
+
+/** A record in the "Payment Uploads" table, as it is read back. */
+export type PaymentUploadsRecordType = {
+  id: string;
+  /** Primary field. "Reference" */
+  reference?: string;
+  studentName?: string;
+  invoiceNumber?: string;
+  /** "Amount". 2 decimal places, format: local (e.g. 1,000,000.50) */
+  amount?: number;
+  /** "Paid On". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  paidOn?: string;
+  method?: "Bank Transfer" | "Mobile Money" | "Cash" | string;
+  receipt?: ZiteAttachment[];
+  status?: "Pending" | "Approved" | "Rejected" | string;
+  reviewNote?: string;
+};
+
+/** What you may write when creating or updating a record in the "Payment Uploads" table. */
+export type PaymentUploadsRecordInput = {
+  reference: string | null;
+  studentName: string | null;
+  invoiceNumber: string | null;
+  amount: string | number | null;
+  paidOn: string | Date | null;
+  method: "Bank Transfer" | "Mobile Money" | "Cash" | string | null;
+  receipt: ZiteAttachmentInput[] | ZiteAttachmentInput | null;
+  status: "Pending" | "Approved" | "Rejected" | string | null;
+  reviewNote: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -2473,6 +2558,9 @@ export const zite = {
   seatingPlans: createTableClient<SeatingPlansRecordType, SeatingPlansRecordInput>('SeatingPlans'), // "Seating Plans"
   supportPlans: createTableClient<SupportPlansRecordType, SupportPlansRecordInput>('SupportPlans'), // "Support Plans"
   learningProfiles: createTableClient<LearningProfilesRecordType, LearningProfilesRecordInput>('LearningProfiles'), // "Learning Profiles"
+  paymentPromises: createTableClient<PaymentPromisesRecordType, PaymentPromisesRecordInput>('PaymentPromises'), // "Payment Promises"
+  installmentPlans: createTableClient<InstallmentPlansRecordType, InstallmentPlansRecordInput>('InstallmentPlans'), // "Installment Plans"
+  paymentUploads: createTableClient<PaymentUploadsRecordType, PaymentUploadsRecordInput>('PaymentUploads'), // "Payment Uploads"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

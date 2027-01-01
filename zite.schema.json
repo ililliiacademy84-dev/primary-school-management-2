@@ -9096,6 +9096,354 @@
           }
         }
       ]
+    },
+    {
+      "id": "tasDX79YHVE",
+      "sdkName": "paymentPromises",
+      "name": "Payment Promises",
+      "primaryFieldId": "f3fCrBkQWXT",
+      "fields": [
+        {
+          "id": "f3fCrBkQWXT",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fazvEYsoP62",
+          "sdkName": "invoiceNumber",
+          "definition": {
+            "name": "Invoice Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2YsM79UHUz",
+          "sdkName": "guardianName",
+          "definition": {
+            "name": "Guardian Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2sxaY3VHEn",
+          "sdkName": "promisedAmount",
+          "definition": {
+            "name": "Promised Amount",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2
+            }
+          }
+        },
+        {
+          "id": "fmzqT6pPogw",
+          "sdkName": "promiseDate",
+          "definition": {
+            "name": "Promise Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f9LCLmXSZ41",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "uroq",
+                  "label": "Pending",
+                  "color": "purple"
+                },
+                {
+                  "value": "1NXy",
+                  "label": "Kept",
+                  "color": "orange"
+                },
+                {
+                  "value": "atri",
+                  "label": "Broken",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f5vtLhsHW5X",
+          "sdkName": "notes",
+          "definition": {
+            "name": "Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t86X5jbRX4t",
+      "sdkName": "installmentPlans",
+      "name": "Installment Plans",
+      "primaryFieldId": "f8Wf9PdC5cS",
+      "fields": [
+        {
+          "id": "f8Wf9PdC5cS",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fw1aaiiehnP",
+          "sdkName": "invoiceNumber",
+          "definition": {
+            "name": "Invoice Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faEDqWgxybg",
+          "sdkName": "totalAmount",
+          "definition": {
+            "name": "Total Amount",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2
+            }
+          }
+        },
+        {
+          "id": "fvq3mkJPTXX",
+          "sdkName": "installments",
+          "definition": {
+            "name": "Installments",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f1p8N6GJPKi",
+          "sdkName": "frequency",
+          "definition": {
+            "name": "Frequency",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "sryD",
+                  "label": "Weekly",
+                  "color": "purple"
+                },
+                {
+                  "value": "1qJf",
+                  "label": "Monthly",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "foWmUhCXdSe",
+          "sdkName": "startDate",
+          "definition": {
+            "name": "Start Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fjdXAzBfTXq",
+          "sdkName": "schedule",
+          "definition": {
+            "name": "Schedule",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fogmr7Sb4RT",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "sDNm",
+                  "label": "Active",
+                  "color": "purple"
+                },
+                {
+                  "value": "cyFW",
+                  "label": "Completed",
+                  "color": "orange"
+                },
+                {
+                  "value": "aBEU",
+                  "label": "Defaulted",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tw98YCMVHjJ",
+      "sdkName": "paymentUploads",
+      "name": "Payment Uploads",
+      "primaryFieldId": "f4e77Xw3pYc",
+      "fields": [
+        {
+          "id": "f4e77Xw3pYc",
+          "sdkName": "reference",
+          "definition": {
+            "name": "Reference",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f788RDg75yi",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsmPw5gHrnv",
+          "sdkName": "invoiceNumber",
+          "definition": {
+            "name": "Invoice Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiAzV2ZDuoF",
+          "sdkName": "amount",
+          "definition": {
+            "name": "Amount",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2
+            }
+          }
+        },
+        {
+          "id": "f759VUJLFtj",
+          "sdkName": "paidOn",
+          "definition": {
+            "name": "Paid On",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f7tNr468pG8",
+          "sdkName": "method",
+          "definition": {
+            "name": "Method",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "dcM5",
+                  "label": "Bank Transfer",
+                  "color": "purple"
+                },
+                {
+                  "value": "mN95",
+                  "label": "Mobile Money",
+                  "color": "orange"
+                },
+                {
+                  "value": "1kRr",
+                  "label": "Cash",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fqC67hb6xJW",
+          "sdkName": "receipt",
+          "definition": {
+            "name": "Receipt",
+            "type": "attachments",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvXVUgvybA1",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "a6SL",
+                  "label": "Pending",
+                  "color": "purple"
+                },
+                {
+                  "value": "vVab",
+                  "label": "Approved",
+                  "color": "orange"
+                },
+                {
+                  "value": "887h",
+                  "label": "Rejected",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f6ngVyoSKXU",
+          "sdkName": "reviewNote",
+          "definition": {
+            "name": "Review Note",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

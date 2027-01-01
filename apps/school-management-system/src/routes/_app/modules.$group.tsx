@@ -8,13 +8,15 @@ import { PageHeader, StatTile } from '../../components/kit';
 import { ResourceManager, resourceQuery } from '../../components/ResourceManager';
 import { LibraryDesk, ReturnButton } from '../../components/LibraryDesk';
 import { PaperBuilder, SeatingGenerator } from '../../components/ExamTools';
+import { FamilyVouchers, LateFees, PaymentUploads, familyQuery, uploadsQuery } from '../../components/FeeTools';
 
 export const Route = createFileRoute('/_app/modules/$group')({
   head: ({ params }) => ({ meta: [{ title: GROUPS[params.group as GroupKey]?.title ?? 'Module' }] }),
   loader: ({ context, params }) => {
     const g = GROUPS[params.group as GroupKey];
     if (!g) throw notFound();
-    return Promise.all(g.tabs.map(t => context.queryClient.query(resourceQuery(t))));
+    const extra = params.group === 'fees' ? [context.queryClient.query(familyQuery), context.queryClient.query(uploadsQuery)] : [];
+    return Promise.all([...g.tabs.map(t => context.queryClient.query(resourceQuery(t))), ...extra]);
   },
   component: Hub,
 });
@@ -24,18 +26,25 @@ function Hub() {
   const g = GROUPS[group as GroupKey];
   const isLib = group === 'library';
   const isExam = group === 'examtools';
+  const isFees = group === 'fees';
   return (
     <div>
       <PageHeader title={g.title} icon={g.icon} subtitle={g.subtitle} />
       <Stats group={group as GroupKey} />
-      <Tabs key={group} defaultValue={isLib ? 'desk' : g.tabs[0]}>
+      <Tabs key={group} defaultValue={isLib ? 'desk' : isFees ? 'family' : g.tabs[0]}>
         <TabsList className="flex-wrap h-auto">
           {isLib && <TabsTrigger value="desk">Issue & return desk</TabsTrigger>}
+          {isFees && <TabsTrigger value="family">Family vouchers</TabsTrigger>}
+          {isFees && <TabsTrigger value="uploads">Uploaded receipts</TabsTrigger>}
+          {isFees && <TabsTrigger value="late">Late fees</TabsTrigger>}
           {isExam && <TabsTrigger value="builder">Paper builder</TabsTrigger>}
           {isExam && <TabsTrigger value="seating">Seating generator</TabsTrigger>}
           {g.tabs.map(t => <TabsTrigger key={t} value={t}>{RESOURCES[t].title}</TabsTrigger>)}
         </TabsList>
         {isLib && <TabsContent value="desk"><LibraryDesk /></TabsContent>}
+        {isFees && <TabsContent value="family"><FamilyVouchers /></TabsContent>}
+        {isFees && <TabsContent value="uploads"><PaymentUploads /></TabsContent>}
+        {isFees && <TabsContent value="late"><LateFees /></TabsContent>}
         {isExam && <TabsContent value="builder"><PaperBuilder /></TabsContent>}
         {isExam && <TabsContent value="seating"><SeatingGenerator /></TabsContent>}
         {g.tabs.map(t => (
@@ -69,6 +78,8 @@ function Stats({ group }: { group: GroupKey }) {
       [money(sum(a.rows, 'openingBalance') + sum(b.rows, 'credit') - sum(b.rows, 'debit')), 'Trial balance']],
     examtools: [[String(a.rows.length), 'Questions in bank'], [String(b.rows.length), 'Papers'], [String(b.rows.filter(r => r.status === 'Final').length), 'Final papers'], [String(new Set(a.rows.map(r => r.subject)).size), 'Subjects covered']],
     support: [[String(a.rows.length), 'Support plans'], [String(a.rows.filter(r => r.status === 'Active').length), 'Active'], [String(a.rows.filter(r => r.reviewDate && String(r.reviewDate) <= today && r.status !== 'Closed').length), 'Reviews due'], [String(b.rows.length), 'Learning profiles']],
+    fees: [[String(a.rows.filter(r => r.status === 'Pending').length), 'Pending promises'], [String(a.rows.filter(r => r.status === 'Pending' && r.promiseDate && String(r.promiseDate) < today).length), 'Promises overdue'],
+      [String(b.rows.filter(r => r.status === 'Active').length), 'Active instalment plans'], [String(b.rows.filter(r => r.status === 'Defaulted').length), 'Defaulted plans']],
   } as Record<GroupKey, [string, string][]>)[group];
   const tones = ['blue', 'green', 'amber', 'red'] as const;
   return (
