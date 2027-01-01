@@ -23,6 +23,7 @@ const schema = z.object({
   classId: z.string().min(1, { error: 'Choose a class' }),
   enrollmentDate: z.string().min(1, { error: 'Enrollment date is required' }),
   email: z.union([z.literal(''), z.email({ error: 'Enter a valid email' })]),
+  busRoute: z.string(),
   emergencyContactName: z.string(),
   emergencyContactPhone: z.string(),
   guardian: z.object({
@@ -37,7 +38,7 @@ const schema = z.object({
 export type StudentFormValues = z.infer<typeof schema>;
 
 export const emptyStudent = (): StudentFormValues => ({
-  fullName: '', gender: 'Male', dateOfBirth: '', address: '', classId: '', enrollmentDate: todayISO(), email: '',
+  fullName: '', gender: 'Male', dateOfBirth: '', address: '', classId: '', enrollmentDate: todayISO(), email: '', busRoute: '',
   emergencyContactName: '', emergencyContactPhone: '',
   guardian: { fullName: '', relationship: 'Father', phone: '', email: '', address: '', nationalId: '', occupation: '' },
 });
@@ -105,6 +106,7 @@ export function StudentForm({ id, initial, photo, onDone }: { id?: string; initi
               <Controller control={control} name="enrollmentDate" render={({ field }) => <DateField value={field.value} onChange={field.onChange} />} />
             </Field>
             <Field label="Student email (portal sign-in)" error={errors.email?.message}><Input {...register('email')} placeholder="optional" /></Field>
+            <Field label="Bus route (for live tracking)"><Input {...register('busRoute')} placeholder="Exact route name, or leave empty" /></Field>
             <Field label="Address" className="sm:col-span-2 lg:col-span-3"><Textarea rows={2} {...register('address')} /></Field>
           </div>
         </div>

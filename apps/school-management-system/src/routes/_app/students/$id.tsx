@@ -109,7 +109,7 @@ function Profile() {
             id={id} photo={s.photo} onDone={() => setEditing(false)}
             initial={{
               fullName: s.fullName, gender: s.gender === 'Female' ? 'Female' : 'Male', dateOfBirth: s.dateOfBirth, address: s.address,
-              classId: s.classId ?? '', enrollmentDate: s.enrollmentDate, email: s.email, emergencyContactName: s.emergencyContactName,
+              classId: s.classId ?? '', enrollmentDate: s.enrollmentDate, email: s.email, busRoute: s.busRoute, emergencyContactName: s.emergencyContactName,
               emergencyContactPhone: s.emergencyContactPhone,
               guardian: data.guardian ? { ...data.guardian } : { fullName: '', relationship: 'Father', phone: '', email: '', address: '', nationalId: '', occupation: '' },
             }}

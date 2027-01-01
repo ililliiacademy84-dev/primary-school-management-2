@@ -9,6 +9,7 @@ import { notificationsQuery, sessionQuery } from '../../lib/queries';
 import { useI18n } from '../../lib/i18n';
 import { fmtDate, fmtDateTime, money } from '../../lib/format';
 import { printVoucher } from '../../lib/billing';
+import { ChildBuses, FamilyActions } from '../../components/FamilyExtras';
 import { Empty, PageHeader, Panel, StatusBadge } from '../../components/kit';
 
 const portalQuery = queryOptions({ queryKey: ['students', 'portal'], queryFn: () => getPortal() });
@@ -65,6 +66,8 @@ function Portal() {
           ))}
         </Panel>
       </div>
+      {session.actor.role === 'Parent' && <FamilyActions studentId={child.id} invoices={child.invoices} />}
+      <ChildBuses />
       {!!notes?.board.length && (
         <Panel title={t('noticeBoard')} className="mt-5">
           {notes.board.map(b => <div key={b.id} className="py-2 border-b border-border last:border-0"><div className="font-medium text-sm">{b.title}</div><div className="text-sm text-muted-foreground">{b.message}</div><div className="text-xs text-muted-foreground">{fmtDateTime(b.at)}</div></div>)}

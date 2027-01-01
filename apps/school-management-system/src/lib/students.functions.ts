@@ -87,7 +87,7 @@ export const getStudent = signedInFn({ method: 'GET', description: 'One student 
         id: s.id, fullName: s.fullName ?? '', studentNumber: s.studentNumber ?? '', gender: s.gender ?? '', dateOfBirth: s.dateOfBirth ?? '',
         photo: s.photo?.[0]?.url ?? null, address: s.address ?? '', emergencyContactName: s.emergencyContactName ?? '',
         emergencyContactPhone: s.emergencyContactPhone ?? '', classId: first(s.class), enrollmentDate: s.enrollmentDate ?? '',
-        status: s.status ?? 'Active', allergy: !!s.hasAllergyAlert, email: s.email ?? '',
+        status: s.status ?? 'Active', allergy: !!s.hasAllergyAlert, email: s.email ?? '', busRoute: s.busRoute ?? '',
       },
       guardian: guardian ? {
         id: guardian.id, fullName: guardian.fullName ?? '', relationship: guardian.relationship ?? '', phone: guardian.phone ?? '',
@@ -122,7 +122,7 @@ async function nextStudentNumber() {
 const studentInput = z.object({
   id: z.string().optional(),
   fullName: z.string().min(2), gender: z.enum(['Male', 'Female']), dateOfBirth: z.string().min(1),
-  address: z.string(), classId: z.string().min(1), enrollmentDate: z.string().min(1), email: z.string(),
+  address: z.string(), classId: z.string().min(1), enrollmentDate: z.string().min(1), email: z.string(), busRoute: z.string().optional(),
   emergencyContactName: z.string(), emergencyContactPhone: z.string(), photoUrl: z.string().nullable(),
   guardian: z.object({
     id: z.string().optional(), fullName: z.string().min(2), relationship: z.string(), phone: z.string().min(5),
@@ -146,6 +146,7 @@ export const saveStudent = signedInFn({ method: 'POST', description: 'Register a
     const record = {
       fullName: data.fullName, gender: data.gender, dateOfBirth: data.dateOfBirth, address: data.address,
       class: data.classId, enrollmentDate: data.enrollmentDate, email: data.email.trim().toLowerCase() || null,
+      ...(data.busRoute !== undefined ? { busRoute: data.busRoute || null } : {}),
       emergencyContactName: data.emergencyContactName, emergencyContactPhone: data.emergencyContactPhone,
       guardian: guardian.id, ...(data.photoUrl !== null ? { photo: data.photoUrl ? [data.photoUrl] : [] } : {}),
     };

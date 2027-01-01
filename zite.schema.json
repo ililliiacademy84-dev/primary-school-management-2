@@ -1397,6 +1397,15 @@
             "type": "long_text",
             "template": {}
           }
+        },
+        {
+          "id": "fgpRgvitqL2",
+          "sdkName": "busRoute",
+          "definition": {
+            "name": "Bus Route",
+            "type": "single_line_text",
+            "template": {}
+          }
         }
       ]
     },
@@ -9441,6 +9450,105 @@
             "name": "Review Note",
             "type": "long_text",
             "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcrRXMSxtZR",
+      "sdkName": "busLocations",
+      "name": "Bus Locations",
+      "primaryFieldId": "f8FqbrpsuuY",
+      "fields": [
+        {
+          "id": "f8FqbrpsuuY",
+          "sdkName": "routeName",
+          "definition": {
+            "name": "Route Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f218GbFR5hG",
+          "sdkName": "latitude",
+          "definition": {
+            "name": "Latitude",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 6
+            }
+          }
+        },
+        {
+          "id": "f44Q5yoNZNr",
+          "sdkName": "longitude",
+          "definition": {
+            "name": "Longitude",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 6
+            }
+          }
+        },
+        {
+          "id": "ffVa5E9hhT5",
+          "sdkName": "speedKmh",
+          "definition": {
+            "name": "Speed Kmh",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fr9BdHHMqCZ",
+          "sdkName": "recordedAt",
+          "definition": {
+            "name": "Recorded At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fj5Ebzta8gE",
+          "sdkName": "driverName",
+          "definition": {
+            "name": "Driver Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fn4eMbfqTqq",
+          "sdkName": "tripStatus",
+          "definition": {
+            "name": "Trip Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "47zN",
+                  "label": "On trip",
+                  "color": "purple"
+                },
+                {
+                  "value": "bQVg",
+                  "label": "Ended",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
           }
         }
       ]

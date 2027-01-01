@@ -449,6 +449,7 @@ export type StudentsRecordType = {
   /** Links to studentGroups ("Student Groups"). "Student Groups" */
   studentGroups?: string | string[];
   yearbookQuote?: string;
+  busRoute?: string;
 };
 
 /** What you may write when creating or updating a record in the "Students" table. */
@@ -482,6 +483,7 @@ export type StudentsRecordInput = {
   assignmentSubmissions: string | string[] | null;
   studentGroups: string | string[] | null;
   yearbookQuote: string | null;
+  busRoute: string | null;
 };
 
 /** A record in the "Enrollments" table, as it is read back. */
@@ -2472,6 +2474,34 @@ export type PaymentUploadsRecordInput = {
   reviewNote: string | null;
 };
 
+/** A record in the "Bus Locations" table, as it is read back. */
+export type BusLocationsRecordType = {
+  id: string;
+  /** Primary field. "Route Name" */
+  routeName?: string;
+  /** "Latitude". 6 decimal places, format: local (e.g. 1,000,000.50) */
+  latitude?: number;
+  /** "Longitude". 6 decimal places, format: local (e.g. 1,000,000.50) */
+  longitude?: number;
+  /** "Speed Kmh". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  speedKmh?: number;
+  /** "Recorded At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  recordedAt?: string;
+  driverName?: string;
+  tripStatus?: "On trip" | "Ended" | string;
+};
+
+/** What you may write when creating or updating a record in the "Bus Locations" table. */
+export type BusLocationsRecordInput = {
+  routeName: string | null;
+  latitude: string | number | null;
+  longitude: string | number | null;
+  speedKmh: string | number | null;
+  recordedAt: string | Date | null;
+  driverName: string | null;
+  tripStatus: "On trip" | "Ended" | string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -2561,6 +2591,7 @@ export const zite = {
   paymentPromises: createTableClient<PaymentPromisesRecordType, PaymentPromisesRecordInput>('PaymentPromises'), // "Payment Promises"
   installmentPlans: createTableClient<InstallmentPlansRecordType, InstallmentPlansRecordInput>('InstallmentPlans'), // "Installment Plans"
   paymentUploads: createTableClient<PaymentUploadsRecordType, PaymentUploadsRecordInput>('PaymentUploads'), // "Payment Uploads"
+  busLocations: createTableClient<BusLocationsRecordType, BusLocationsRecordInput>('BusLocations'), // "Bus Locations"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
