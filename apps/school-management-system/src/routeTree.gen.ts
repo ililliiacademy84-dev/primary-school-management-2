@@ -22,6 +22,7 @@ import { Route as AppCertificatesRouteImport } from './routes/_app/certificates'
 import { Route as AppCheckInRouteImport } from './routes/_app/check-in'
 import { Route as AppClassesRouteImport } from './routes/_app/classes'
 import { Route as AppClassroomRouteImport } from './routes/_app/classroom'
+import { Route as AppControlCenterRouteImport } from './routes/_app/control-center'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppDevicesRouteImport } from './routes/_app/devices'
 import { Route as AppDocumentsRouteImport } from './routes/_app/documents'
@@ -114,6 +115,11 @@ const AppClassesRoute = AppClassesRouteImport.update({
 const AppClassroomRoute = AppClassroomRouteImport.update({
   id: '/classroom',
   path: '/classroom',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppControlCenterRoute = AppControlCenterRouteImport.update({
+  id: '/control-center',
+  path: '/control-center',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDashboardRoute = AppDashboardRouteImport.update({
@@ -275,6 +281,7 @@ export interface FileRoutesByFullPath {
   '/check-in': typeof AppCheckInRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
+  '/control-center': typeof AppControlCenterRoute
   '/dashboard': typeof AppDashboardRoute
   '/devices': typeof AppDevicesRoute
   '/documents': typeof AppDocumentsRoute
@@ -318,6 +325,7 @@ export interface FileRoutesByTo {
   '/check-in': typeof AppCheckInRoute
   '/classes': typeof AppClassesRoute
   '/classroom': typeof AppClassroomRoute
+  '/control-center': typeof AppControlCenterRoute
   '/dashboard': typeof AppDashboardRoute
   '/devices': typeof AppDevicesRoute
   '/documents': typeof AppDocumentsRoute
@@ -363,6 +371,7 @@ export interface FileRoutesById {
   '/_app/check-in': typeof AppCheckInRoute
   '/_app/classes': typeof AppClassesRoute
   '/_app/classroom': typeof AppClassroomRoute
+  '/_app/control-center': typeof AppControlCenterRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/devices': typeof AppDevicesRoute
   '/_app/documents': typeof AppDocumentsRoute
@@ -408,6 +417,7 @@ export interface FileRouteTypes {
     | '/check-in'
     | '/classes'
     | '/classroom'
+    | '/control-center'
     | '/dashboard'
     | '/devices'
     | '/documents'
@@ -451,6 +461,7 @@ export interface FileRouteTypes {
     | '/check-in'
     | '/classes'
     | '/classroom'
+    | '/control-center'
     | '/dashboard'
     | '/devices'
     | '/documents'
@@ -495,6 +506,7 @@ export interface FileRouteTypes {
     | '/_app/check-in'
     | '/_app/classes'
     | '/_app/classroom'
+    | '/_app/control-center'
     | '/_app/dashboard'
     | '/_app/devices'
     | '/_app/documents'
@@ -622,6 +634,13 @@ declare module '@tanstack/react-router' {
       path: '/classroom'
       fullPath: '/classroom'
       preLoaderRoute: typeof AppClassroomRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/control-center': {
+      id: '/_app/control-center'
+      path: '/control-center'
+      fullPath: '/control-center'
+      preLoaderRoute: typeof AppControlCenterRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/dashboard': {
@@ -842,6 +861,7 @@ interface AppRouteChildren {
   AppCheckInRoute: typeof AppCheckInRoute
   AppClassesRoute: typeof AppClassesRoute
   AppClassroomRoute: typeof AppClassroomRoute
+  AppControlCenterRoute: typeof AppControlCenterRoute
   AppDashboardRoute: typeof AppDashboardRoute
   AppDevicesRoute: typeof AppDevicesRoute
   AppDocumentsRoute: typeof AppDocumentsRoute
@@ -885,6 +905,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCheckInRoute: AppCheckInRoute,
   AppClassesRoute: AppClassesRoute,
   AppClassroomRoute: AppClassroomRoute,
+  AppControlCenterRoute: AppControlCenterRoute,
   AppDashboardRoute: AppDashboardRoute,
   AppDevicesRoute: AppDevicesRoute,
   AppDocumentsRoute: AppDocumentsRoute,

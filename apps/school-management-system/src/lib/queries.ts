@@ -6,3 +6,6 @@ export const lookupsQuery = queryOptions({ queryKey: ['lookups'], queryFn: () =>
 import { listNotifications } from './notifications.functions';
 
 export const notificationsQuery = queryOptions({ queryKey: ['notifications'], queryFn: () => listNotifications(), refetchInterval: 60_000 });
+
+import { getPolicyDefaults } from './control.functions';
+export const policyQuery = queryOptions({ queryKey: ['controlSettings', 'defaults'], queryFn: () => getPolicyDefaults(), staleTime: 60_000 });

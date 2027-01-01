@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { policyQuery } from '../lib/queries';
+import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Button } from '@project/components/ui/button';
@@ -16,7 +18,9 @@ export function LibraryDesk() {
   const [scan, setScan] = useState('');
   const [borrower, setBorrower] = useState('');
   const [type, setType] = useState<'Student' | 'Staff'>('Student');
+  const { data: policy } = useQuery(policyQuery);
   const [days, setDays] = useState(14);
+  useEffect(() => { if (policy) setDays(policy.libraryLoanDays); }, [policy]);
   const issue = useMutation({
     mutationFn: () => issueBook({ data: { bookId: bookId!, borrower, borrowerType: type, days } }),
     onSuccess: r => { toast.success(`Issued — due ${fmtDate(r.dueDate)}`); setBorrower(''); setBookId(undefined); return qc.invalidateQueries({ queryKey: ['ops'] }); },
@@ -48,7 +52,7 @@ export function ReturnButton({ id }: { id: string }) {
   const qc = useQueryClient();
   const m = useMutation({
     mutationFn: (lost: boolean) => returnBook({ data: { issueId: id, lost } }),
-    onSuccess: r => { toast.success(r.fine ? `Returned ${r.late} days late — fine ${r.fine} ETB` : 'Returned on time'); return qc.invalidateQueries({ queryKey: ['ops'] }); },
+    onSuccess: r => { toast.success(r.fine ? `Returned ${r.late} days late — fine ${r.fine}` : 'Returned on time'); return qc.invalidateQueries({ queryKey: ['ops'] }); },
     onError: e => toast.error(e.message),
   });
   return (

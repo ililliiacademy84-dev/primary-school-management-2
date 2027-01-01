@@ -9552,6 +9552,166 @@
           }
         }
       ]
+    },
+    {
+      "id": "ttoagLdV6xR",
+      "sdkName": "recycleBin",
+      "name": "Recycle Bin",
+      "primaryFieldId": "fmcx2s2AMCj",
+      "fields": [
+        {
+          "id": "fmcx2s2AMCj",
+          "sdkName": "label",
+          "definition": {
+            "name": "Label",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsrZ89bUUsf",
+          "sdkName": "resource",
+          "definition": {
+            "name": "Resource",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foo95KDHuxF",
+          "sdkName": "moduleTitle",
+          "definition": {
+            "name": "Module Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3aezQpiWVC",
+          "sdkName": "originalId",
+          "definition": {
+            "name": "Original Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fiPqV87L2L3",
+          "sdkName": "data",
+          "definition": {
+            "name": "Data",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f15kT3WNzED",
+          "sdkName": "deletedBy",
+          "definition": {
+            "name": "Deleted By",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fw9C123tiXW",
+          "sdkName": "deletedAt",
+          "definition": {
+            "name": "Deleted At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thmrg9czttw",
+      "sdkName": "loginHistory",
+      "name": "Login History",
+      "primaryFieldId": "fvqinQoPT6v",
+      "fields": [
+        {
+          "id": "fvqinQoPT6v",
+          "sdkName": "userEmail",
+          "definition": {
+            "name": "User Email",
+            "type": "email",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2dWPiLLfir",
+          "sdkName": "userName",
+          "definition": {
+            "name": "User Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2HVNeuAh2d",
+          "sdkName": "role",
+          "definition": {
+            "name": "Role",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fp9jAVZadsz",
+          "sdkName": "signedInAt",
+          "definition": {
+            "name": "Signed In At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fw4V5BPHUsr",
+          "sdkName": "device",
+          "definition": {
+            "name": "Device",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "twjtgLzUMYZ",
+      "sdkName": "controlSettings",
+      "name": "Control Settings",
+      "primaryFieldId": "ftHNsPtFP3B",
+      "fields": [
+        {
+          "id": "ftHNsPtFP3B",
+          "sdkName": "settingKey",
+          "definition": {
+            "name": "Setting Key",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffGv1LfnpM4",
+          "sdkName": "value",
+          "definition": {
+            "name": "Value",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
     }
   ]
 }

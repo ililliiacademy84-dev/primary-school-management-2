@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { recordLogin } from '../lib/control.functions';
 import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake, Receipt,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake, Receipt, SlidersHorizontal,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -65,6 +66,7 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/website', key: 'website', icon: Globe, module: 'admin' },
   { to: '/automations', key: 'automations', icon: Workflow, module: 'admin' },
   { to: '/campuses', key: 'campuses', icon: Building2, module: 'campuses' },
+  { to: '/control-center', key: 'controlCenter', icon: SlidersHorizontal, module: 'admin' },
   { to: '/admin', key: 'admin', icon: Settings, module: 'admin' },
 ];
 
@@ -73,6 +75,12 @@ function Sidebar({ session, onNavigate }: { session: Session; onNavigate?: () =>
   const { t } = useI18n();
   const { pathname } = useLocation();
   const role = session.actor.role;
+  useEffect(() => {
+    // Record one login-history entry per browser session.
+    if (sessionStorage.getItem('loginRecorded')) return;
+    sessionStorage.setItem('loginRecorded', '1');
+    recordLogin({ data: { device: navigator.userAgent.slice(0, 300) } }).catch(() => sessionStorage.removeItem('loginRecorded'));
+  }, []);
   const family = role === 'Parent' || role === 'Student';
   const items = NAV.filter(n => (n.module === 'portal' ? family : family ? FAMILY_MODULES.includes(n.module as Module) || n.to === '/check-in' : canRead(role, n.module as Module)));
   return (

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { queryOptions, useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Check, ExternalLink, Printer, Timer, Upload, X } from 'lucide-react';
@@ -7,7 +7,7 @@ import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
 import { applyLateFees, getFamilyBalances, listPaymentUploads, reviewPaymentUpload, submitPaymentUpload } from '../lib/fees.functions';
-import { sessionQuery } from '../lib/queries';
+import { policyQuery, sessionQuery } from '../lib/queries';
 import { esc, money, todayISO } from '../lib/format';
 import { openPrint } from '../lib/exporters';
 import { DataTable } from './DataTable';
@@ -49,7 +49,9 @@ export function FamilyVouchers() {
 
 export function LateFees() {
   const qc = useQueryClient();
+  const { data: policy } = useQuery(policyQuery);
   const [v, setV] = useState({ mode: 'flat' as 'flat' | 'perDay', amount: 100, graceDays: 5, maxFee: 0 });
+  useEffect(() => { if (policy) setV(x => ({ ...x, amount: policy.lateFeeAmount || x.amount, graceDays: policy.lateFeeGraceDays, maxFee: policy.lateFeeMax })); }, [policy]);
   const m = useMutation({
     mutationFn: () => applyLateFees({ data: { ...v, maxFee: v.maxFee || undefined } }),
     onSuccess: r => { toast.success(`Late fee applied to ${r.changed} invoice(s)`); return qc.invalidateQueries({ queryKey: ['invoices'] }); },

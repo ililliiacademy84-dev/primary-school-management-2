@@ -2502,6 +2502,66 @@ export type BusLocationsRecordInput = {
   tripStatus: "On trip" | "Ended" | string | null;
 };
 
+/** A record in the "Recycle Bin" table, as it is read back. */
+export type RecycleBinRecordType = {
+  id: string;
+  /** Primary field. "Label" */
+  label?: string;
+  resource?: string;
+  moduleTitle?: string;
+  originalId?: string;
+  data?: string;
+  deletedBy?: string;
+  /** "Deleted At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  deletedAt?: string;
+};
+
+/** What you may write when creating or updating a record in the "Recycle Bin" table. */
+export type RecycleBinRecordInput = {
+  label: string | null;
+  resource: string | null;
+  moduleTitle: string | null;
+  originalId: string | null;
+  data: string | null;
+  deletedBy: string | null;
+  deletedAt: string | Date | null;
+};
+
+/** A record in the "Login History" table, as it is read back. */
+export type LoginHistoryRecordType = {
+  id: string;
+  /** Primary field. "User Email" */
+  userEmail?: string;
+  userName?: string;
+  role?: string;
+  /** "Signed In At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  signedInAt?: string;
+  device?: string;
+};
+
+/** What you may write when creating or updating a record in the "Login History" table. */
+export type LoginHistoryRecordInput = {
+  userEmail: string | null;
+  userName: string | null;
+  role: string | null;
+  signedInAt: string | Date | null;
+  device: string | null;
+};
+
+/** A record in the "Control Settings" table, as it is read back. */
+export type ControlSettingsRecordType = {
+  id: string;
+  /** Primary field. "Setting Key" */
+  settingKey?: string;
+  value?: string;
+};
+
+/** What you may write when creating or updating a record in the "Control Settings" table. */
+export type ControlSettingsRecordInput = {
+  settingKey: string | null;
+  value: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -2592,6 +2652,9 @@ export const zite = {
   installmentPlans: createTableClient<InstallmentPlansRecordType, InstallmentPlansRecordInput>('InstallmentPlans'), // "Installment Plans"
   paymentUploads: createTableClient<PaymentUploadsRecordType, PaymentUploadsRecordInput>('PaymentUploads'), // "Payment Uploads"
   busLocations: createTableClient<BusLocationsRecordType, BusLocationsRecordInput>('BusLocations'), // "Bus Locations"
+  recycleBin: createTableClient<RecycleBinRecordType, RecycleBinRecordInput>('RecycleBin'), // "Recycle Bin"
+  loginHistory: createTableClient<LoginHistoryRecordType, LoginHistoryRecordInput>('LoginHistory'), // "Login History"
+  controlSettings: createTableClient<ControlSettingsRecordType, ControlSettingsRecordInput>('ControlSettings'), // "Control Settings"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

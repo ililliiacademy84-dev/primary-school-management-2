@@ -4,6 +4,7 @@ import { zite } from 'zitejs/db';
 import { audit, first, getActor, today } from './actor.server';
 import { canRead, canWrite } from './roles';
 import { isFamily } from './family.server';
+import { numSetting } from './settings.server';
 import { RESOURCES, RESOURCE_KEYS, type FieldDef, type ResourceKey, type Row } from './resources';
 
 type Rec = Record<string, unknown> & { id: string };
@@ -88,8 +89,18 @@ export const deleteResource = signedInFn({ method: 'POST', description: 'Delete 
   .handler(async ({ data, context }) => {
     const a = await getActor(context.user);
     if (!canWrite(a.role, RESOURCES[data.resource].module)) throw new ZiteError('FORBIDDEN', 'Not allowed');
+    const def = RESOURCES[data.resource];
+    const rec = await table(data.resource).findOne({ id: data.id });
+    if (!rec) throw new ZiteError('NOT_FOUND', 'Record not found');
+    const snapshot: Record<string, unknown> = {};
+    for (const f of (def.fields as FieldDef[])) if (rec[f.key] !== undefined) snapshot[f.key] = f.kind === 'staff' ? first(rec[f.key] as string | string[] | null) : rec[f.key];
+    const labelField = (def.fields as FieldDef[])[0].key;
+    await zite.recycleBin.create({ record: {
+      label: String(rec[labelField] ?? def.singular), resource: data.resource, moduleTitle: def.title, originalId: rec.id,
+      data: JSON.stringify(snapshot), deletedBy: a.name, deletedAt: new Date().toISOString(),
+    } });
     await table(data.resource).delete({ id: data.id });
-    await audit(a, RESOURCES[data.resource].title, 'Deleted', data.id);
+    await audit(a, def.title, 'Deleted (to recycle bin)', data.id);
   });
 
 // ---------- Point of sale ----------
@@ -196,7 +207,6 @@ export const staffOptions = signedInFn({ method: 'GET', description: 'Staff name
 });
 
 // ---------- Library desk ----------
-const FINE_PER_DAY = 5;
 export const issueBook = signedInFn({ method: 'POST', description: 'Lend a library book to a student or staff member' })
   .validator(z.object({ bookId: z.string(), borrower: z.string().min(2).max(120), borrowerType: z.enum(['Student', 'Staff']), days: z.number().int().min(1).max(90) }))
   .handler(async ({ data, context }) => {
@@ -221,7 +231,7 @@ export const returnBook = signedInFn({ method: 'POST', description: 'Take back a
     if (!issue) throw new ZiteError('NOT_FOUND', 'Issue not found');
     if (issue.status !== 'Issued') throw new ZiteError('CONFLICT', 'Already closed');
     const late = issue.dueDate ? Math.max(0, Math.floor((Date.parse(today()) - Date.parse(issue.dueDate)) / 86400000)) : 0;
-    const fine = late * FINE_PER_DAY;
+    const fine = late * (await numSetting('libraryFinePerDay'));
     await zite.libraryIssues.update({ id: issue.id, record: { status: data.lost ? 'Lost' : 'Returned', returnDate: today(), fine } });
     if (!data.lost && issue.bookId) {
       const book = await zite.libraryBooks.findOne({ id: issue.bookId });
