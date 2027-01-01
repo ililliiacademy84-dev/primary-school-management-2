@@ -2718,6 +2718,11 @@
                   "value": "mzj7",
                   "label": "Student",
                   "color": "emerald"
+                },
+                {
+                  "value": "vdmj",
+                  "label": "Homeroom Teacher",
+                  "color": "sky"
                 }
               ],
               "disableColors": false
@@ -3017,6 +3022,21 @@
                   "value": "fvGB",
                   "label": "Settings",
                   "color": "tangerine"
+                },
+                {
+                  "value": "fjsU",
+                  "label": "Certificate templates",
+                  "color": "emerald"
+                },
+                {
+                  "value": "wzNJ",
+                  "label": "Academics",
+                  "color": "sky"
+                },
+                {
+                  "value": "1Duq",
+                  "label": "Online classes",
+                  "color": "teal"
                 }
               ],
               "disableColors": false
@@ -6879,6 +6899,1477 @@
               ],
               "disableColors": false
             }
+          }
+        }
+      ]
+    },
+    {
+      "id": "thcEcH19kp6",
+      "sdkName": "libraryBooks",
+      "name": "Library Books",
+      "primaryFieldId": "fhjKYqW1Mn1",
+      "fields": [
+        {
+          "id": "fhjKYqW1Mn1",
+          "sdkName": "title",
+          "definition": {
+            "name": "Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fez2LLhM6Lt",
+          "sdkName": "author",
+          "definition": {
+            "name": "Author",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftKaxcJHjGV",
+          "sdkName": "isbn",
+          "definition": {
+            "name": "Isbn",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgrPQoyvjbM",
+          "sdkName": "barcode",
+          "definition": {
+            "name": "Barcode",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuk8vmMvXYm",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnE5Dc8HkfQ",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmPQ5u69RJ7",
+          "sdkName": "shelf",
+          "definition": {
+            "name": "Shelf",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmV6xdXgjan",
+          "sdkName": "totalCopies",
+          "definition": {
+            "name": "Total Copies",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fiK29PYkbxV",
+          "sdkName": "availableCopies",
+          "definition": {
+            "name": "Available Copies",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f8bDMmdpTd6",
+          "sdkName": "condition",
+          "definition": {
+            "name": "Condition",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "aDWm",
+                  "label": "Good",
+                  "color": "purple"
+                },
+                {
+                  "value": "2Czz",
+                  "label": "Damaged",
+                  "color": "orange"
+                },
+                {
+                  "value": "r8cU",
+                  "label": "Lost",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tc1grYa73w2",
+      "sdkName": "libraryIssues",
+      "name": "Library Issues",
+      "primaryFieldId": "f7BmKS3DaWZ",
+      "fields": [
+        {
+          "id": "f7BmKS3DaWZ",
+          "sdkName": "bookTitle",
+          "definition": {
+            "name": "Book Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftqizNE2RnV",
+          "sdkName": "bookId",
+          "definition": {
+            "name": "Book Id",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdr4iPXit1a",
+          "sdkName": "borrower",
+          "definition": {
+            "name": "Borrower",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbBAwgE8g7L",
+          "sdkName": "borrowerType",
+          "definition": {
+            "name": "Borrower Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "c5ou",
+                  "label": "Student",
+                  "color": "purple"
+                },
+                {
+                  "value": "rUpk",
+                  "label": "Staff",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fkhscJiAaea",
+          "sdkName": "issueDate",
+          "definition": {
+            "name": "Issue Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fmVymRBruKy",
+          "sdkName": "dueDate",
+          "definition": {
+            "name": "Due Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fcqbmbCZi5L",
+          "sdkName": "returnDate",
+          "definition": {
+            "name": "Return Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fm6818j86T2",
+          "sdkName": "fine",
+          "definition": {
+            "name": "Fine",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        },
+        {
+          "id": "fcNV6KqSk5T",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "8zbq",
+                  "label": "Issued",
+                  "color": "purple"
+                },
+                {
+                  "value": "1XtK",
+                  "label": "Returned",
+                  "color": "orange"
+                },
+                {
+                  "value": "pEVg",
+                  "label": "Lost",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ti2PuQC8Wzq",
+      "sdkName": "hostelRooms",
+      "name": "Hostel Rooms",
+      "primaryFieldId": "fvENbGx2nt7",
+      "fields": [
+        {
+          "id": "fvENbGx2nt7",
+          "sdkName": "roomNumber",
+          "definition": {
+            "name": "Room Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcZjc3a2emY",
+          "sdkName": "hostelName",
+          "definition": {
+            "name": "Hostel Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7jGafpPHoE",
+          "sdkName": "roomType",
+          "definition": {
+            "name": "Room Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "iBa3",
+                  "label": "Boys",
+                  "color": "purple"
+                },
+                {
+                  "value": "tgr6",
+                  "label": "Girls",
+                  "color": "orange"
+                },
+                {
+                  "value": "5Res",
+                  "label": "Staff",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "faepAY8NBr2",
+          "sdkName": "beds",
+          "definition": {
+            "name": "Beds",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fqBUBHDuCpg",
+          "sdkName": "occupied",
+          "definition": {
+            "name": "Occupied",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f2MAdfT1Css",
+          "sdkName": "monthlyFee",
+          "definition": {
+            "name": "Monthly Fee",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tmuegJFbUaL",
+      "sdkName": "hostelResidents",
+      "name": "Hostel Residents",
+      "primaryFieldId": "ffP1cM9SNyB",
+      "fields": [
+        {
+          "id": "ffP1cM9SNyB",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbb9T5P89bd",
+          "sdkName": "roomNumber",
+          "definition": {
+            "name": "Room Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpQHuNUdpy6",
+          "sdkName": "bed",
+          "definition": {
+            "name": "Bed",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fk1jHyVYiXJ",
+          "sdkName": "checkInDate",
+          "definition": {
+            "name": "Check In Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "frRFKvTqqvk",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "oLrb",
+                  "label": "Resident",
+                  "color": "purple"
+                },
+                {
+                  "value": "1xRS",
+                  "label": "On out-pass",
+                  "color": "orange"
+                },
+                {
+                  "value": "tY1b",
+                  "label": "Left",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fmELjue8KgU",
+          "sdkName": "outPassNotes",
+          "definition": {
+            "name": "Out Pass Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8LhbjfJnY6",
+      "sdkName": "behaviourIncidents",
+      "name": "Behaviour Incidents",
+      "primaryFieldId": "fcBaf4Cra9p",
+      "fields": [
+        {
+          "id": "fcBaf4Cra9p",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frmzVQbzidg",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fx7EkkCbVwm",
+          "sdkName": "incidentDate",
+          "definition": {
+            "name": "Incident Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f3qTCsLbNa1",
+          "sdkName": "type",
+          "definition": {
+            "name": "Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "bTw5",
+                  "label": "Positive",
+                  "color": "purple"
+                },
+                {
+                  "value": "nXKc",
+                  "label": "Negative",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f5Bgt6gLndT",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffx6i9Rqsxo",
+          "sdkName": "points",
+          "definition": {
+            "name": "Points",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fw3X3YgfXbZ",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnpwazyL7RV",
+          "sdkName": "actionTaken",
+          "definition": {
+            "name": "Action Taken",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwoYMVs2xoU",
+          "sdkName": "reportedBy",
+          "definition": {
+            "name": "Reported By",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t8iQ82zjuvi",
+      "sdkName": "parentMeetings",
+      "name": "Parent Meetings",
+      "primaryFieldId": "fdJrkQW6Dgg",
+      "fields": [
+        {
+          "id": "fdJrkQW6Dgg",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkxMAVo6vF3",
+          "sdkName": "parentName",
+          "definition": {
+            "name": "Parent Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frtcrEyqJRP",
+          "sdkName": "teacher",
+          "definition": {
+            "name": "Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2cdiiyJnZd",
+          "sdkName": "meetingAt",
+          "definition": {
+            "name": "Meeting At",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fjuN7MGWQWp",
+          "sdkName": "mode",
+          "definition": {
+            "name": "Mode",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "bLbf",
+                  "label": "In person",
+                  "color": "purple"
+                },
+                {
+                  "value": "fJps",
+                  "label": "Phone",
+                  "color": "orange"
+                },
+                {
+                  "value": "piSq",
+                  "label": "Online",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fvNLaAAmyqZ",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "mkB3",
+                  "label": "Requested",
+                  "color": "purple"
+                },
+                {
+                  "value": "5Tge",
+                  "label": "Scheduled",
+                  "color": "orange"
+                },
+                {
+                  "value": "2iNB",
+                  "label": "Completed",
+                  "color": "blue"
+                },
+                {
+                  "value": "uCAZ",
+                  "label": "Cancelled",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "faGn2GKGo4Z",
+          "sdkName": "agenda",
+          "definition": {
+            "name": "Agenda",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "finZpGTx34T",
+          "sdkName": "minutes",
+          "definition": {
+            "name": "Minutes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t9LuSGDjL9R",
+      "sdkName": "visitorLogs",
+      "name": "Visitor Logs",
+      "primaryFieldId": "fr158yQsgbe",
+      "fields": [
+        {
+          "id": "fr158yQsgbe",
+          "sdkName": "visitorName",
+          "definition": {
+            "name": "Visitor Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faQVwqfTJgW",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "f2MoZwasMxc",
+          "sdkName": "purpose",
+          "definition": {
+            "name": "Purpose",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkmPnEq2kXu",
+          "sdkName": "personToMeet",
+          "definition": {
+            "name": "Person To Meet",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fky3yuY9AxU",
+          "sdkName": "peopleCount",
+          "definition": {
+            "name": "People Count",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f49BGrNA3SW",
+          "sdkName": "checkIn",
+          "definition": {
+            "name": "Check In",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f579bZQ8BnD",
+          "sdkName": "checkOut",
+          "definition": {
+            "name": "Check Out",
+            "type": "datetime",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "fh6QkNqVjfe",
+          "sdkName": "idCard",
+          "definition": {
+            "name": "Id Card",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbmUYb5rsQ7",
+      "sdkName": "postalRecords",
+      "name": "Postal Records",
+      "primaryFieldId": "fn2E5XoXGBy",
+      "fields": [
+        {
+          "id": "fn2E5XoXGBy",
+          "sdkName": "reference",
+          "definition": {
+            "name": "Reference",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpvMGEJziCh",
+          "sdkName": "direction",
+          "definition": {
+            "name": "Direction",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "neZc",
+                  "label": "Received",
+                  "color": "purple"
+                },
+                {
+                  "value": "sWRG",
+                  "label": "Dispatched",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fqwP7CRuejX",
+          "sdkName": "fromTitle",
+          "definition": {
+            "name": "From Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsu2RFtWaPj",
+          "sdkName": "toTitle",
+          "definition": {
+            "name": "To Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f7QwFiENA1s",
+          "sdkName": "postalDate",
+          "definition": {
+            "name": "Postal Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fcjc1egmAhY",
+          "sdkName": "note",
+          "definition": {
+            "name": "Note",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t2Y8WpmEMVR",
+      "sdkName": "phoneCallLogs",
+      "name": "Phone Call Logs",
+      "primaryFieldId": "fvr3w8BQ8yP",
+      "fields": [
+        {
+          "id": "fvr3w8BQ8yP",
+          "sdkName": "callerName",
+          "definition": {
+            "name": "Caller Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8Rd1t1e3qb",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fuVRJgWc2Qv",
+          "sdkName": "callType",
+          "definition": {
+            "name": "Call Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "cyTk",
+                  "label": "Incoming",
+                  "color": "purple"
+                },
+                {
+                  "value": "4oA5",
+                  "label": "Outgoing",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fvr6s7dkNS1",
+          "sdkName": "callDate",
+          "definition": {
+            "name": "Call Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fqT823MDPEb",
+          "sdkName": "followUpDate",
+          "definition": {
+            "name": "Follow Up Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fcez3WE1aEn",
+          "sdkName": "description",
+          "definition": {
+            "name": "Description",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tmqBqg9cmwn",
+      "sdkName": "lessonPlans",
+      "name": "Lesson Plans",
+      "primaryFieldId": "f3cEoYygGqh",
+      "fields": [
+        {
+          "id": "f3cEoYygGqh",
+          "sdkName": "topic",
+          "definition": {
+            "name": "Topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fngv8oYFqDA",
+          "sdkName": "lesson",
+          "definition": {
+            "name": "Lesson",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbJxQJpvp7H",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1UYogkLcga",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1mZXBusf27",
+          "sdkName": "teacher",
+          "definition": {
+            "name": "Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmZhgTbpk4L",
+          "sdkName": "plannedDate",
+          "definition": {
+            "name": "Planned Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fkbQYguPMBN",
+          "sdkName": "period",
+          "definition": {
+            "name": "Period",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "8is5",
+                  "label": "Daily",
+                  "color": "purple"
+                },
+                {
+                  "value": "dXg9",
+                  "label": "Weekly",
+                  "color": "orange"
+                },
+                {
+                  "value": "ojtb",
+                  "label": "Monthly",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "foVSpB8Cu7V",
+          "sdkName": "objectives",
+          "definition": {
+            "name": "Objectives",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgbHymfxxjL",
+          "sdkName": "activities",
+          "definition": {
+            "name": "Activities",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcq528xvdvc",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "g4Lc",
+                  "label": "Draft",
+                  "color": "purple"
+                },
+                {
+                  "value": "g1Yf",
+                  "label": "Submitted",
+                  "color": "orange"
+                },
+                {
+                  "value": "x9YZ",
+                  "label": "Approved",
+                  "color": "blue"
+                },
+                {
+                  "value": "9Mhe",
+                  "label": "Rejected",
+                  "color": "gray"
+                },
+                {
+                  "value": "8oHV",
+                  "label": "Completed",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "to45aNmyWBz",
+      "sdkName": "syllabusTopics",
+      "name": "Syllabus Topics",
+      "primaryFieldId": "f1AbZWyF66v",
+      "fields": [
+        {
+          "id": "f1AbZWyF66v",
+          "sdkName": "topic",
+          "definition": {
+            "name": "Topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffS1N5kSNw6",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftyHxcKzibX",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmGHvjdA6wf",
+          "sdkName": "learningOutcome",
+          "definition": {
+            "name": "Learning Outcome",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5BZySDt4ha",
+          "sdkName": "textbook",
+          "definition": {
+            "name": "Textbook",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgz5Y236WTw",
+          "sdkName": "teachingDays",
+          "definition": {
+            "name": "Teaching Days",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "ftLyjy8djrN",
+          "sdkName": "completion",
+          "definition": {
+            "name": "Completion",
+            "type": "percent",
+            "template": {
+              "numberFormat": "local",
+              "allowNegative": false,
+              "decimalPlaces": 0,
+              "showProgressBar": false
+            }
+          }
+        },
+        {
+          "id": "fd9UuAYmvFE",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "b63u",
+                  "label": "Not started",
+                  "color": "purple"
+                },
+                {
+                  "value": "n8hy",
+                  "label": "In progress",
+                  "color": "orange"
+                },
+                {
+                  "value": "w17Y",
+                  "label": "Completed",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tgEauRGXiJk",
+      "sdkName": "schoolAssets",
+      "name": "School Assets",
+      "primaryFieldId": "f8dG5kKtbEp",
+      "fields": [
+        {
+          "id": "f8dG5kKtbEp",
+          "sdkName": "assetName",
+          "definition": {
+            "name": "Asset Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3kNJwCakXo",
+          "sdkName": "assetTag",
+          "definition": {
+            "name": "Asset Tag",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8XgZQyZQey",
+          "sdkName": "category",
+          "definition": {
+            "name": "Category",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ft4Ea3hhkMF",
+          "sdkName": "location",
+          "definition": {
+            "name": "Location",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faBqfH1U7yW",
+          "sdkName": "assignedTo",
+          "definition": {
+            "name": "Assigned To",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9cdJx2VxD7",
+          "sdkName": "purchaseDate",
+          "definition": {
+            "name": "Purchase Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fgKyfo4z1rg",
+          "sdkName": "value",
+          "definition": {
+            "name": "Value",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        },
+        {
+          "id": "fdveJ3J6wao",
+          "sdkName": "condition",
+          "definition": {
+            "name": "Condition",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "pVKW",
+                  "label": "Good",
+                  "color": "purple"
+                },
+                {
+                  "value": "wPXu",
+                  "label": "Needs repair",
+                  "color": "orange"
+                },
+                {
+                  "value": "iJDs",
+                  "label": "Under maintenance",
+                  "color": "blue"
+                },
+                {
+                  "value": "mEvG",
+                  "label": "Disposed",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fqVj1BtGQwy",
+          "sdkName": "maintenanceNotes",
+          "definition": {
+            "name": "Maintenance Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "th18vx2AnwZ",
+      "sdkName": "bankAccounts",
+      "name": "Bank Accounts",
+      "primaryFieldId": "fmbp5HtsP7H",
+      "fields": [
+        {
+          "id": "fmbp5HtsP7H",
+          "sdkName": "accountName",
+          "definition": {
+            "name": "Account Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fasJAySwoCj",
+          "sdkName": "bankName",
+          "definition": {
+            "name": "Bank Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcEfdAU6jtT",
+          "sdkName": "accountNumber",
+          "definition": {
+            "name": "Account Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4z7Pm2Czjv",
+          "sdkName": "openingBalance",
+          "definition": {
+            "name": "Opening Balance",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        },
+        {
+          "id": "f9aAbWgU2o7",
+          "sdkName": "accountType",
+          "definition": {
+            "name": "Account Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "tEaL",
+                  "label": "Bank",
+                  "color": "purple"
+                },
+                {
+                  "value": "fBKa",
+                  "label": "Petty cash",
+                  "color": "orange"
+                },
+                {
+                  "value": "8tke",
+                  "label": "Mobile money",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ttWvAqpqXg2",
+      "sdkName": "journalEntries",
+      "name": "Journal Entries",
+      "primaryFieldId": "fjBAgqEep4v",
+      "fields": [
+        {
+          "id": "fjBAgqEep4v",
+          "sdkName": "voucherNo",
+          "definition": {
+            "name": "Voucher No",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fax1ECRUCSv",
+          "sdkName": "entryDate",
+          "definition": {
+            "name": "Entry Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fwrpEgphB1A",
+          "sdkName": "account",
+          "definition": {
+            "name": "Account",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpstXcgAeQW",
+          "sdkName": "entryType",
+          "definition": {
+            "name": "Entry Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "5rt4",
+                  "label": "Income",
+                  "color": "purple"
+                },
+                {
+                  "value": "vz44",
+                  "label": "Expense",
+                  "color": "orange"
+                },
+                {
+                  "value": "1dMv",
+                  "label": "Transfer",
+                  "color": "blue"
+                },
+                {
+                  "value": "oiKV",
+                  "label": "Journal",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fiPbPXTnWHg",
+          "sdkName": "debit",
+          "definition": {
+            "name": "Debit",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        },
+        {
+          "id": "f7RCwFfCaCa",
+          "sdkName": "credit",
+          "definition": {
+            "name": "Credit",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 2,
+              "currencySymbol": "$"
+            }
+          }
+        },
+        {
+          "id": "f731xRDdAP8",
+          "sdkName": "narration",
+          "definition": {
+            "name": "Narration",
+            "type": "long_text",
+            "template": {}
           }
         }
       ]

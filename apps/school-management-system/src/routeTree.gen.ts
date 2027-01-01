@@ -47,6 +47,7 @@ import { Route as AppTransportRouteImport } from './routes/_app/transport'
 import { Route as AppWalletRouteImport } from './routes/_app/wallet'
 import { Route as AppWebsiteRouteImport } from './routes/_app/website'
 import { Route as AppYearbookRouteImport } from './routes/_app/yearbook'
+import { Route as AppModulesGroupRouteImport } from './routes/_app/modules.$group'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app/students/index'
 import { Route as AppStudentsIdRouteImport } from './routes/_app/students/$id'
 import { Route as AppStudentsNewRouteImport } from './routes/_app/students/new'
@@ -240,6 +241,11 @@ const AppYearbookRoute = AppYearbookRouteImport.update({
   path: '/yearbook',
   getParentRoute: () => AppRoute,
 } as any)
+const AppModulesGroupRoute = AppModulesGroupRouteImport.update({
+  id: '/modules/$group',
+  path: '/modules/$group',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppStudentsIndexRoute = AppStudentsIndexRouteImport.update({
   id: '/students/',
   path: '/students/',
@@ -294,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/wallet': typeof AppWalletRoute
   '/website': typeof AppWebsiteRoute
   '/yearbook': typeof AppYearbookRoute
+  '/modules/$group': typeof AppModulesGroupRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
   '/students/': typeof AppStudentsIndexRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/wallet': typeof AppWalletRoute
   '/website': typeof AppWebsiteRoute
   '/yearbook': typeof AppYearbookRoute
+  '/modules/$group': typeof AppModulesGroupRoute
   '/students/$id': typeof AppStudentsIdRoute
   '/students/new': typeof AppStudentsNewRoute
   '/students': typeof AppStudentsIndexRoute
@@ -380,6 +388,7 @@ export interface FileRoutesById {
   '/_app/wallet': typeof AppWalletRoute
   '/_app/website': typeof AppWebsiteRoute
   '/_app/yearbook': typeof AppYearbookRoute
+  '/_app/modules/$group': typeof AppModulesGroupRoute
   '/_app/students/$id': typeof AppStudentsIdRoute
   '/_app/students/new': typeof AppStudentsNewRoute
   '/_app/students/': typeof AppStudentsIndexRoute
@@ -424,6 +433,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/website'
     | '/yearbook'
+    | '/modules/$group'
     | '/students/$id'
     | '/students/new'
     | '/students/'
@@ -466,6 +476,7 @@ export interface FileRouteTypes {
     | '/wallet'
     | '/website'
     | '/yearbook'
+    | '/modules/$group'
     | '/students/$id'
     | '/students/new'
     | '/students'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/_app/wallet'
     | '/_app/website'
     | '/_app/yearbook'
+    | '/_app/modules/$group'
     | '/_app/students/$id'
     | '/_app/students/new'
     | '/_app/students/'
@@ -787,6 +799,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppYearbookRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/modules/$group': {
+      id: '/_app/modules/$group'
+      path: '/modules/$group'
+      fullPath: '/modules/$group'
+      preLoaderRoute: typeof AppModulesGroupRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/students/': {
       id: '/_app/students/'
       path: '/students'
@@ -848,6 +867,7 @@ interface AppRouteChildren {
   AppWalletRoute: typeof AppWalletRoute
   AppWebsiteRoute: typeof AppWebsiteRoute
   AppYearbookRoute: typeof AppYearbookRoute
+  AppModulesGroupRoute: typeof AppModulesGroupRoute
   AppStudentsIdRoute: typeof AppStudentsIdRoute
   AppStudentsNewRoute: typeof AppStudentsNewRoute
   AppStudentsIndexRoute: typeof AppStudentsIndexRoute
@@ -890,6 +910,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppWalletRoute: AppWalletRoute,
   AppWebsiteRoute: AppWebsiteRoute,
   AppYearbookRoute: AppYearbookRoute,
+  AppModulesGroupRoute: AppModulesGroupRoute,
   AppStudentsIdRoute: AppStudentsIdRoute,
   AppStudentsNewRoute: AppStudentsNewRoute,
   AppStudentsIndexRoute: AppStudentsIndexRoute,

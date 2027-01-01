@@ -183,3 +183,39 @@ export const staffOptions = signedInFn({ method: 'GET', description: 'Staff name
   const { records } = await zite.staffMembers.findAll({ limit: 1000 });
   return records.map(s => ({ id: s.id, name: `${s.fullName ?? ''}${s.staffNumber ? ` (${s.staffNumber})` : ''}` })).sort((x, y) => x.name.localeCompare(y.name));
 });
+
+// ---------- Library desk ----------
+const FINE_PER_DAY = 5;
+export const issueBook = signedInFn({ method: 'POST', description: 'Lend a library book to a student or staff member' })
+  .validator(z.object({ bookId: z.string(), borrower: z.string().min(2).max(120), borrowerType: z.enum(['Student', 'Staff']), days: z.number().int().min(1).max(90) }))
+  .handler(async ({ data, context }) => {
+    const a = await getActor(context.user);
+    if (!canWrite(a.role, 'library')) throw new ZiteError('FORBIDDEN', 'Not allowed');
+    const book = await zite.libraryBooks.findOne({ id: data.bookId });
+    if (!book) throw new ZiteError('NOT_FOUND', 'Book not found');
+    if ((book.availableCopies ?? 0) <= 0) throw new ZiteError('CONFLICT', 'No copies available');
+    const due = new Date(Date.now() + data.days * 86400000).toISOString().slice(0, 10);
+    await zite.libraryBooks.update({ id: book.id, record: { availableCopies: (book.availableCopies ?? 0) - 1 } });
+    const r = await zite.libraryIssues.create({ record: { bookTitle: book.title, bookId: book.id, borrower: data.borrower.trim(), borrowerType: data.borrowerType, issueDate: today(), dueDate: due, status: 'Issued', fine: 0 } });
+    await audit(a, 'Library', 'Issued book', r.id, `${book.title} → ${data.borrower}`);
+    return { dueDate: due };
+  });
+
+export const returnBook = signedInFn({ method: 'POST', description: 'Take back a library book and work out any late fine' })
+  .validator(z.object({ issueId: z.string(), lost: z.boolean().optional() }))
+  .handler(async ({ data, context }) => {
+    const a = await getActor(context.user);
+    if (!canWrite(a.role, 'library')) throw new ZiteError('FORBIDDEN', 'Not allowed');
+    const issue = await zite.libraryIssues.findOne({ id: data.issueId });
+    if (!issue) throw new ZiteError('NOT_FOUND', 'Issue not found');
+    if (issue.status !== 'Issued') throw new ZiteError('CONFLICT', 'Already closed');
+    const late = issue.dueDate ? Math.max(0, Math.floor((Date.parse(today()) - Date.parse(issue.dueDate)) / 86400000)) : 0;
+    const fine = late * FINE_PER_DAY;
+    await zite.libraryIssues.update({ id: issue.id, record: { status: data.lost ? 'Lost' : 'Returned', returnDate: today(), fine } });
+    if (!data.lost && issue.bookId) {
+      const book = await zite.libraryBooks.findOne({ id: issue.bookId });
+      if (book) await zite.libraryBooks.update({ id: book.id, record: { availableCopies: Math.min(book.totalCopies ?? 999, (book.availableCopies ?? 0) + 1) } });
+    }
+    await audit(a, 'Library', data.lost ? 'Marked lost' : 'Returned book', issue.id, `fine ${fine}`);
+    return { fine, late };
+  });

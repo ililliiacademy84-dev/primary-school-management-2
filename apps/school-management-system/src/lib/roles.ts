@@ -8,6 +8,14 @@ export const STAFF_ROLES = [
   'Report Officer',
   'EMIS Officer',
   'Accountant',
+  'Principal',
+  'Vice Principal',
+  'Academic Coordinator',
+  'Librarian',
+  'Receptionist',
+  'Gatekeeper',
+  'Transport Manager',
+  'Driver',
 ] as const;
 export type StaffRole = (typeof STAFF_ROLES)[number];
 export type Role = StaffRole | 'Parent' | 'Student';
@@ -37,17 +45,26 @@ export type Module =
   | 'notices'
   | 'online'
   | 'campuses'
-  | 'messages';
+  | 'messages'
+  | 'library'
+  | 'hostel'
+  | 'behaviour'
+  | 'meetings'
+  | 'frontdesk'
+  | 'lessons'
+  | 'assets'
+  | 'accounts';
 
 type Access = 'r' | 'w';
 
-export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin', 'inventory', 'payroll', 'transport', 'admissions', 'notices', 'online', 'campuses', 'messages'];
+export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin', 'inventory', 'payroll', 'transport', 'admissions', 'notices', 'online', 'campuses', 'messages', 'library', 'hostel', 'behaviour', 'meetings', 'frontdesk', 'lessons', 'assets', 'accounts'];
 
 const ALL_WRITE: Partial<Record<Module, Access>> = {
   dashboard: 'r', students: 'w', classes: 'w', staff: 'w', attendance: 'w', health: 'w',
   playground: 'w', finance: 'w', documents: 'w', emis: 'w', reports: 'r', notifications: 'w', admin: 'w',
   academics: 'w', classroom: 'w', leave: 'w', complaints: 'w',
   inventory: 'w', payroll: 'w', transport: 'w', admissions: 'w', notices: 'w', online: 'w', campuses: 'w', messages: 'w',
+  library: 'w', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'w',
 };
 
 export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
@@ -57,18 +74,37 @@ export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
     finance: 'r', documents: 'w', emis: 'r', reports: 'r', notifications: 'w',
     academics: 'w', classroom: 'r', leave: 'w', complaints: 'w',
     inventory: 'r', payroll: 'r', transport: 'w', admissions: 'w', notices: 'w', online: 'r', campuses: 'r', messages: 'w',
+    library: 'r', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'r',
   },
   Registrar: {
     dashboard: 'r', students: 'w', classes: 'w', staff: 'r', attendance: 'r', documents: 'w',
     reports: 'r', notifications: 'r', academics: 'r', leave: 'r', complaints: 'r',
-    admissions: 'w', transport: 'r', notices: 'r', online: 'r', messages: 'w',
+    admissions: 'w', transport: 'r', notices: 'r', online: 'r', messages: 'w', frontdesk: 'w', hostel: 'r',
   },
-  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', notices: 'r', online: 'w', messages: 'w' },
-  'Homeroom Teacher': { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', reports: 'r', notices: 'r', online: 'w', messages: 'w' },
+  Teacher: { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', notices: 'r', online: 'w', messages: 'w', behaviour: 'w', meetings: 'w', lessons: 'w', library: 'r' },
+  'Homeroom Teacher': { dashboard: 'r', students: 'r', attendance: 'w', playground: 'w', notifications: 'r', academics: 'w', classroom: 'w', leave: 'r', reports: 'r', notices: 'r', online: 'w', messages: 'w', behaviour: 'w', meetings: 'w', lessons: 'w', library: 'r' },
   'Health Officer': { dashboard: 'r', students: 'r', health: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r' },
   'Report Officer': { dashboard: 'r', reports: 'r', notifications: 'r', academics: 'r', leave: 'r', notices: 'r' },
   'EMIS Officer': { dashboard: 'r', emis: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r' },
-  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r', inventory: 'w', payroll: 'w', transport: 'r', messages: 'w' },
+  Accountant: { dashboard: 'r', students: 'r', finance: 'w', reports: 'r', notifications: 'r', leave: 'r', notices: 'r', inventory: 'w', payroll: 'w', transport: 'r', messages: 'w', accounts: 'w', assets: 'w', hostel: 'r' },
+  Principal: {
+    dashboard: 'r', students: 'r', classes: 'w', staff: 'r', attendance: 'r', playground: 'w', documents: 'w', reports: 'r', notifications: 'w',
+    academics: 'w', classroom: 'r', leave: 'w', complaints: 'w', admissions: 'r', notices: 'w', online: 'r', messages: 'w',
+    behaviour: 'w', meetings: 'w', lessons: 'w', library: 'r', hostel: 'r', frontdesk: 'r', assets: 'r',
+  },
+  'Vice Principal': {
+    dashboard: 'r', students: 'r', classes: 'r', staff: 'r', attendance: 'w', playground: 'w', reports: 'r', notifications: 'r',
+    academics: 'w', classroom: 'r', leave: 'r', complaints: 'w', notices: 'w', online: 'r', messages: 'w', behaviour: 'w', meetings: 'w', lessons: 'w',
+  },
+  'Academic Coordinator': {
+    dashboard: 'r', students: 'r', classes: 'r', attendance: 'r', reports: 'r', notifications: 'r', academics: 'w', classroom: 'w',
+    leave: 'r', notices: 'w', online: 'w', messages: 'w', behaviour: 'w', lessons: 'w', meetings: 'r',
+  },
+  Librarian: { dashboard: 'r', students: 'r', library: 'w', notifications: 'r', notices: 'r', leave: 'r' },
+  Receptionist: { dashboard: 'r', frontdesk: 'w', admissions: 'w', complaints: 'r', notifications: 'r', notices: 'r', leave: 'r', messages: 'w' },
+  Gatekeeper: { dashboard: 'r', attendance: 'w', frontdesk: 'w', notifications: 'r', notices: 'r', leave: 'r' },
+  'Transport Manager': { dashboard: 'r', transport: 'w', assets: 'r', notifications: 'r', notices: 'r', leave: 'r', messages: 'w' },
+  Driver: { dashboard: 'r', transport: 'r', notifications: 'r', notices: 'r', leave: 'r' },
   Parent: {},
   Student: {},
 };

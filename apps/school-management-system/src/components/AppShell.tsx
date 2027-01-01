@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -34,10 +34,18 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/yearbook', key: 'yearbook', icon: BookOpen, module: 'classroom' },
   { to: '/online-classes', key: 'onlineClasses', icon: Video, module: 'online' },
   { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
+  { to: '/modules/lessons', key: 'lessons', icon: NotebookPen, module: 'lessons' },
+  { to: '/modules/behaviour', key: 'behaviour', icon: ShieldAlert, module: 'behaviour' },
+  { to: '/modules/meetings', key: 'meetings', icon: Handshake, module: 'meetings' },
+  { to: '/modules/library', key: 'library', icon: BookOpen, module: 'library' },
+  { to: '/modules/hostel', key: 'hostel', icon: BedDouble, module: 'hostel' },
+  { to: '/modules/frontdesk', key: 'frontdesk', icon: DoorOpen, module: 'frontdesk' },
   { to: '/health', key: 'health', icon: HeartPulse, module: 'health' },
   { to: '/playground', key: 'playground', icon: Trophy, module: 'playground' },
   { to: '/finance', key: 'finance', icon: Wallet, module: 'finance' },
   { to: '/payroll', key: 'payroll', icon: Banknote, module: 'payroll' },
+  { to: '/modules/accounts', key: 'accounts', icon: Landmark, module: 'accounts' },
+  { to: '/modules/assets', key: 'assets', icon: Boxes, module: 'assets' },
   { to: '/inventory', key: 'inventory', icon: Package, module: 'inventory' },
   { to: '/transport', key: 'transport', icon: Bus, module: 'transport' },
   { to: '/documents', key: 'documents', icon: IdCard, module: 'documents' },

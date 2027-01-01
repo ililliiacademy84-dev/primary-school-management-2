@@ -18,7 +18,7 @@ import { Pick } from './ScopeFilters';
 export const resourceQuery = (r: ResourceKey) => queryOptions({ queryKey: ['ops', r], queryFn: () => listResource({ data: { resource: r } }) });
 export const staffOptsQuery = queryOptions({ queryKey: ['staff', 'options'], queryFn: () => staffOptions(), staleTime: 60_000 });
 
-const MONEY = ['price', 'cost', 'total', 'basic', 'allowances', 'deductions', 'loanDeduction', 'netPay', 'amount', 'monthlyInstallment', 'balance', 'monthlyFee'];
+const MONEY = ['price', 'cost', 'total', 'basic', 'allowances', 'deductions', 'loanDeduction', 'netPay', 'amount', 'monthlyInstallment', 'balance', 'monthlyFee', 'fine', 'value', 'openingBalance', 'debit', 'credit'];
 
 function display(f: FieldDef, v: Row[string], staff: Map<string, string>): ReactNode {
   if (v == null || v === '') return '—';

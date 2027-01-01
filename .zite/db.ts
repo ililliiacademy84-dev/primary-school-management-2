@@ -775,7 +775,7 @@ export type NotificationsRecordType = {
   title?: string;
   message?: string;
   category?: "Registration" | "Attendance" | "Repeated Absence" | "Health Follow-up" | "Playground" | "Announcement" | string;
-  audienceRoles?: ("Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | string)[];
+  audienceRoles?: ("Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | "Homeroom Teacher" | string)[];
   recipients?: string | string[];
   readBy?: string | string[];
   linkPath?: string;
@@ -791,7 +791,7 @@ export type NotificationsRecordInput = {
   title: string | null;
   message: string | null;
   category: "Registration" | "Attendance" | "Repeated Absence" | "Health Follow-up" | "Playground" | "Announcement" | string | null;
-  audienceRoles: "Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | string | ("Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | string)[] | null;
+  audienceRoles: "Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | "Homeroom Teacher" | string | ("Everyone" | "Super Administrator" | "School Director" | "Registrar" | "Teacher" | "Health Officer" | "Report Officer" | "EMIS Officer" | "Accountant" | "Parent" | "Student" | "Homeroom Teacher" | string)[] | null;
   recipients: string | string[] | null;
   readBy: string | string[] | null;
   linkPath: string | null;
@@ -836,7 +836,7 @@ export type AuditLogsRecordType = {
   id: string;
   /** Primary field. "Action" */
   action?: string;
-  module?: "Students" | "Staff" | "Classes" | "Attendance" | "Health" | "Playground" | "Finance" | "EMIS" | "Users" | "Settings" | string;
+  module?: "Students" | "Staff" | "Classes" | "Attendance" | "Health" | "Playground" | "Finance" | "EMIS" | "Users" | "Settings" | "Certificate templates" | "Academics" | "Online classes" | string;
   recordId?: string;
   actor?: string | string[];
   details?: string;
@@ -847,7 +847,7 @@ export type AuditLogsRecordType = {
 /** What you may write when creating or updating a record in the "Audit Logs" table. */
 export type AuditLogsRecordInput = {
   action: string | null;
-  module: "Students" | "Staff" | "Classes" | "Attendance" | "Health" | "Playground" | "Finance" | "EMIS" | "Users" | "Settings" | string | null;
+  module: "Students" | "Staff" | "Classes" | "Attendance" | "Health" | "Playground" | "Finance" | "EMIS" | "Users" | "Settings" | "Certificate templates" | "Academics" | "Online classes" | string | null;
   recordId: string | null;
   actor: string | string[] | null;
   details: string | null;
@@ -1821,6 +1821,388 @@ export type StaffAttendanceRecordInput = {
   method: "Face" | "Fingerprint" | "Manual" | "Barcode" | string | null;
 };
 
+/** A record in the "Library Books" table, as it is read back. */
+export type LibraryBooksRecordType = {
+  id: string;
+  /** Primary field. "Title" */
+  title?: string;
+  author?: string;
+  isbn?: string;
+  barcode?: string;
+  category?: string;
+  subject?: string;
+  shelf?: string;
+  /** "Total Copies". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  totalCopies?: number;
+  /** "Available Copies". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  availableCopies?: number;
+  condition?: "Good" | "Damaged" | "Lost" | string;
+};
+
+/** What you may write when creating or updating a record in the "Library Books" table. */
+export type LibraryBooksRecordInput = {
+  title: string | null;
+  author: string | null;
+  isbn: string | null;
+  barcode: string | null;
+  category: string | null;
+  subject: string | null;
+  shelf: string | null;
+  totalCopies: string | number | null;
+  availableCopies: string | number | null;
+  condition: "Good" | "Damaged" | "Lost" | string | null;
+};
+
+/** A record in the "Library Issues" table, as it is read back. */
+export type LibraryIssuesRecordType = {
+  id: string;
+  /** Primary field. "Book Title" */
+  bookTitle?: string;
+  bookId?: string;
+  borrower?: string;
+  borrowerType?: "Student" | "Staff" | string;
+  /** "Issue Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  issueDate?: string;
+  /** "Due Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  dueDate?: string;
+  /** "Return Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  returnDate?: string;
+  /** "Fine". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  fine?: number;
+  status?: "Issued" | "Returned" | "Lost" | string;
+};
+
+/** What you may write when creating or updating a record in the "Library Issues" table. */
+export type LibraryIssuesRecordInput = {
+  bookTitle: string | null;
+  bookId: string | null;
+  borrower: string | null;
+  borrowerType: "Student" | "Staff" | string | null;
+  issueDate: string | Date | null;
+  dueDate: string | Date | null;
+  returnDate: string | Date | null;
+  fine: string | number | null;
+  status: "Issued" | "Returned" | "Lost" | string | null;
+};
+
+/** A record in the "Hostel Rooms" table, as it is read back. */
+export type HostelRoomsRecordType = {
+  id: string;
+  /** Primary field. "Room Number" */
+  roomNumber?: string;
+  hostelName?: string;
+  roomType?: "Boys" | "Girls" | "Staff" | string;
+  /** "Beds". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  beds?: number;
+  /** "Occupied". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  occupied?: number;
+  /** "Monthly Fee". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  monthlyFee?: number;
+};
+
+/** What you may write when creating or updating a record in the "Hostel Rooms" table. */
+export type HostelRoomsRecordInput = {
+  roomNumber: string | null;
+  hostelName: string | null;
+  roomType: "Boys" | "Girls" | "Staff" | string | null;
+  beds: string | number | null;
+  occupied: string | number | null;
+  monthlyFee: string | number | null;
+};
+
+/** A record in the "Hostel Residents" table, as it is read back. */
+export type HostelResidentsRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  roomNumber?: string;
+  bed?: string;
+  /** "Check In Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  checkInDate?: string;
+  status?: "Resident" | "On out-pass" | "Left" | string;
+  outPassNotes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Hostel Residents" table. */
+export type HostelResidentsRecordInput = {
+  studentName: string | null;
+  roomNumber: string | null;
+  bed: string | null;
+  checkInDate: string | Date | null;
+  status: "Resident" | "On out-pass" | "Left" | string | null;
+  outPassNotes: string | null;
+};
+
+/** A record in the "Behaviour Incidents" table, as it is read back. */
+export type BehaviourIncidentsRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  className?: string;
+  /** "Incident Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  incidentDate?: string;
+  type?: "Positive" | "Negative" | string;
+  category?: string;
+  /** "Points". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  points?: number;
+  description?: string;
+  actionTaken?: string;
+  reportedBy?: string;
+};
+
+/** What you may write when creating or updating a record in the "Behaviour Incidents" table. */
+export type BehaviourIncidentsRecordInput = {
+  studentName: string | null;
+  className: string | null;
+  incidentDate: string | Date | null;
+  type: "Positive" | "Negative" | string | null;
+  category: string | null;
+  points: string | number | null;
+  description: string | null;
+  actionTaken: string | null;
+  reportedBy: string | null;
+};
+
+/** A record in the "Parent Meetings" table, as it is read back. */
+export type ParentMeetingsRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  parentName?: string;
+  teacher?: string;
+  /** "Meeting At". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  meetingAt?: string;
+  mode?: "In person" | "Phone" | "Online" | string;
+  status?: "Requested" | "Scheduled" | "Completed" | "Cancelled" | string;
+  agenda?: string;
+  minutes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Parent Meetings" table. */
+export type ParentMeetingsRecordInput = {
+  studentName: string | null;
+  parentName: string | null;
+  teacher: string | null;
+  meetingAt: string | Date | null;
+  mode: "In person" | "Phone" | "Online" | string | null;
+  status: "Requested" | "Scheduled" | "Completed" | "Cancelled" | string | null;
+  agenda: string | null;
+  minutes: string | null;
+};
+
+/** A record in the "Visitor Logs" table, as it is read back. */
+export type VisitorLogsRecordType = {
+  id: string;
+  /** Primary field. "Visitor Name" */
+  visitorName?: string;
+  phone?: string;
+  purpose?: string;
+  personToMeet?: string;
+  /** "People Count". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  peopleCount?: number;
+  /** "Check In". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  checkIn?: string;
+  /** "Check Out". Date+time field (ISO 8601 timestamp), null when unset, date: "local" format, time: 12h */
+  checkOut?: string;
+  idCard?: string;
+};
+
+/** What you may write when creating or updating a record in the "Visitor Logs" table. */
+export type VisitorLogsRecordInput = {
+  visitorName: string | null;
+  phone: string | null;
+  purpose: string | null;
+  personToMeet: string | null;
+  peopleCount: string | number | null;
+  checkIn: string | Date | null;
+  checkOut: string | Date | null;
+  idCard: string | null;
+};
+
+/** A record in the "Postal Records" table, as it is read back. */
+export type PostalRecordsRecordType = {
+  id: string;
+  /** Primary field. "Reference" */
+  reference?: string;
+  direction?: "Received" | "Dispatched" | string;
+  fromTitle?: string;
+  toTitle?: string;
+  /** "Postal Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  postalDate?: string;
+  note?: string;
+};
+
+/** What you may write when creating or updating a record in the "Postal Records" table. */
+export type PostalRecordsRecordInput = {
+  reference: string | null;
+  direction: "Received" | "Dispatched" | string | null;
+  fromTitle: string | null;
+  toTitle: string | null;
+  postalDate: string | Date | null;
+  note: string | null;
+};
+
+/** A record in the "Phone Call Logs" table, as it is read back. */
+export type PhoneCallLogsRecordType = {
+  id: string;
+  /** Primary field. "Caller Name" */
+  callerName?: string;
+  phone?: string;
+  callType?: "Incoming" | "Outgoing" | string;
+  /** "Call Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  callDate?: string;
+  /** "Follow Up Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  followUpDate?: string;
+  description?: string;
+};
+
+/** What you may write when creating or updating a record in the "Phone Call Logs" table. */
+export type PhoneCallLogsRecordInput = {
+  callerName: string | null;
+  phone: string | null;
+  callType: "Incoming" | "Outgoing" | string | null;
+  callDate: string | Date | null;
+  followUpDate: string | Date | null;
+  description: string | null;
+};
+
+/** A record in the "Lesson Plans" table, as it is read back. */
+export type LessonPlansRecordType = {
+  id: string;
+  /** Primary field. "Topic" */
+  topic?: string;
+  lesson?: string;
+  className?: string;
+  subject?: string;
+  teacher?: string;
+  /** "Planned Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  plannedDate?: string;
+  period?: "Daily" | "Weekly" | "Monthly" | string;
+  objectives?: string;
+  activities?: string;
+  status?: "Draft" | "Submitted" | "Approved" | "Rejected" | "Completed" | string;
+};
+
+/** What you may write when creating or updating a record in the "Lesson Plans" table. */
+export type LessonPlansRecordInput = {
+  topic: string | null;
+  lesson: string | null;
+  className: string | null;
+  subject: string | null;
+  teacher: string | null;
+  plannedDate: string | Date | null;
+  period: "Daily" | "Weekly" | "Monthly" | string | null;
+  objectives: string | null;
+  activities: string | null;
+  status: "Draft" | "Submitted" | "Approved" | "Rejected" | "Completed" | string | null;
+};
+
+/** A record in the "Syllabus Topics" table, as it is read back. */
+export type SyllabusTopicsRecordType = {
+  id: string;
+  /** Primary field. "Topic" */
+  topic?: string;
+  className?: string;
+  subject?: string;
+  learningOutcome?: string;
+  textbook?: string;
+  /** "Teaching Days". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  teachingDays?: number;
+  /** "Completion". 0 decimal places */
+  completion?: number;
+  status?: "Not started" | "In progress" | "Completed" | string;
+};
+
+/** What you may write when creating or updating a record in the "Syllabus Topics" table. */
+export type SyllabusTopicsRecordInput = {
+  topic: string | null;
+  className: string | null;
+  subject: string | null;
+  learningOutcome: string | null;
+  textbook: string | null;
+  teachingDays: string | number | null;
+  completion: string | number | null;
+  status: "Not started" | "In progress" | "Completed" | string | null;
+};
+
+/** A record in the "School Assets" table, as it is read back. */
+export type SchoolAssetsRecordType = {
+  id: string;
+  /** Primary field. "Asset Name" */
+  assetName?: string;
+  assetTag?: string;
+  category?: string;
+  location?: string;
+  assignedTo?: string;
+  /** "Purchase Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  purchaseDate?: string;
+  /** "Value". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  value?: number;
+  condition?: "Good" | "Needs repair" | "Under maintenance" | "Disposed" | string;
+  maintenanceNotes?: string;
+};
+
+/** What you may write when creating or updating a record in the "School Assets" table. */
+export type SchoolAssetsRecordInput = {
+  assetName: string | null;
+  assetTag: string | null;
+  category: string | null;
+  location: string | null;
+  assignedTo: string | null;
+  purchaseDate: string | Date | null;
+  value: string | number | null;
+  condition: "Good" | "Needs repair" | "Under maintenance" | "Disposed" | string | null;
+  maintenanceNotes: string | null;
+};
+
+/** A record in the "Bank Accounts" table, as it is read back. */
+export type BankAccountsRecordType = {
+  id: string;
+  /** Primary field. "Account Name" */
+  accountName?: string;
+  bankName?: string;
+  accountNumber?: string;
+  /** "Opening Balance". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  openingBalance?: number;
+  accountType?: "Bank" | "Petty cash" | "Mobile money" | string;
+};
+
+/** What you may write when creating or updating a record in the "Bank Accounts" table. */
+export type BankAccountsRecordInput = {
+  accountName: string | null;
+  bankName: string | null;
+  accountNumber: string | null;
+  openingBalance: string | number | null;
+  accountType: "Bank" | "Petty cash" | "Mobile money" | string | null;
+};
+
+/** A record in the "Journal Entries" table, as it is read back. */
+export type JournalEntriesRecordType = {
+  id: string;
+  /** Primary field. "Voucher No" */
+  voucherNo?: string;
+  /** "Entry Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  entryDate?: string;
+  account?: string;
+  entryType?: "Income" | "Expense" | "Transfer" | "Journal" | string;
+  /** "Debit". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  debit?: number;
+  /** "Credit". Value is a raw number; display as currency with symbol "$", 2 decimal places, format: local (e.g. 1,000,000.50) */
+  credit?: number;
+  narration?: string;
+};
+
+/** What you may write when creating or updating a record in the "Journal Entries" table. */
+export type JournalEntriesRecordInput = {
+  voucherNo: string | null;
+  entryDate: string | Date | null;
+  account: string | null;
+  entryType: "Income" | "Expense" | "Transfer" | "Journal" | string | null;
+  debit: string | number | null;
+  credit: string | number | null;
+  narration: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -1887,6 +2269,20 @@ export const zite = {
   publicMessages: createTableClient<PublicMessagesRecordType, PublicMessagesRecordInput>('PublicMessages'), // "Public Messages"
   biometricEnrollments: createTableClient<BiometricEnrollmentsRecordType, BiometricEnrollmentsRecordInput>('BiometricEnrollments'), // "Biometric Enrollments"
   staffAttendance: createTableClient<StaffAttendanceRecordType, StaffAttendanceRecordInput>('StaffAttendance'), // "Staff Attendance"
+  libraryBooks: createTableClient<LibraryBooksRecordType, LibraryBooksRecordInput>('LibraryBooks'), // "Library Books"
+  libraryIssues: createTableClient<LibraryIssuesRecordType, LibraryIssuesRecordInput>('LibraryIssues'), // "Library Issues"
+  hostelRooms: createTableClient<HostelRoomsRecordType, HostelRoomsRecordInput>('HostelRooms'), // "Hostel Rooms"
+  hostelResidents: createTableClient<HostelResidentsRecordType, HostelResidentsRecordInput>('HostelResidents'), // "Hostel Residents"
+  behaviourIncidents: createTableClient<BehaviourIncidentsRecordType, BehaviourIncidentsRecordInput>('BehaviourIncidents'), // "Behaviour Incidents"
+  parentMeetings: createTableClient<ParentMeetingsRecordType, ParentMeetingsRecordInput>('ParentMeetings'), // "Parent Meetings"
+  visitorLogs: createTableClient<VisitorLogsRecordType, VisitorLogsRecordInput>('VisitorLogs'), // "Visitor Logs"
+  postalRecords: createTableClient<PostalRecordsRecordType, PostalRecordsRecordInput>('PostalRecords'), // "Postal Records"
+  phoneCallLogs: createTableClient<PhoneCallLogsRecordType, PhoneCallLogsRecordInput>('PhoneCallLogs'), // "Phone Call Logs"
+  lessonPlans: createTableClient<LessonPlansRecordType, LessonPlansRecordInput>('LessonPlans'), // "Lesson Plans"
+  syllabusTopics: createTableClient<SyllabusTopicsRecordType, SyllabusTopicsRecordInput>('SyllabusTopics'), // "Syllabus Topics"
+  schoolAssets: createTableClient<SchoolAssetsRecordType, SchoolAssetsRecordInput>('SchoolAssets'), // "School Assets"
+  bankAccounts: createTableClient<BankAccountsRecordType, BankAccountsRecordInput>('BankAccounts'), // "Bank Accounts"
+  journalEntries: createTableClient<JournalEntriesRecordType, JournalEntriesRecordInput>('JournalEntries'), // "Journal Entries"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
