@@ -48,7 +48,7 @@ export function MarksEntryTab() {
       </div>}>
       {!ready ? <Empty text="Choose an exam, class and subject to enter marks" icon={PenLine} /> : isFetching && !rows.length ? <Skeleton className="h-64" /> : !rows.length ? <Empty text="No active students in this class" /> : (
         <>
-          {data?.locked && <div className="mb-3 flex items-center gap-2 text-sm bg-warning/10 text-warning rounded-lg px-3 py-2"><Lock className="h-4 w-4" />Results are published — only the super administrator can change marks.</div>}
+          {data?.locked && <div className="mb-3 flex items-center gap-2 text-sm bg-warning/10 text-warning rounded-lg px-3 py-2"><Lock className="h-4 w-4" />Marks are locked or results are published — an administrator must unlock them before changes.</div>}
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="text-start text-xs text-muted-foreground border-b border-border"><th className="text-start py-2">#</th><th className="text-start">Student</th><th className="text-start w-36">Marks / {max}</th><th>Absent</th><th>Grade</th></tr></thead>

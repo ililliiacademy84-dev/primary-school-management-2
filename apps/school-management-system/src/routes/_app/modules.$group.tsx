@@ -7,6 +7,7 @@ import { money } from '../../lib/format';
 import { PageHeader, StatTile } from '../../components/kit';
 import { ResourceManager, resourceQuery } from '../../components/ResourceManager';
 import { LibraryDesk, ReturnButton } from '../../components/LibraryDesk';
+import { PaperBuilder, SeatingGenerator } from '../../components/ExamTools';
 
 export const Route = createFileRoute('/_app/modules/$group')({
   head: ({ params }) => ({ meta: [{ title: GROUPS[params.group as GroupKey]?.title ?? 'Module' }] }),
@@ -22,6 +23,7 @@ function Hub() {
   const { group } = Route.useParams();
   const g = GROUPS[group as GroupKey];
   const isLib = group === 'library';
+  const isExam = group === 'examtools';
   return (
     <div>
       <PageHeader title={g.title} icon={g.icon} subtitle={g.subtitle} />
@@ -29,9 +31,13 @@ function Hub() {
       <Tabs key={group} defaultValue={isLib ? 'desk' : g.tabs[0]}>
         <TabsList className="flex-wrap h-auto">
           {isLib && <TabsTrigger value="desk">Issue & return desk</TabsTrigger>}
+          {isExam && <TabsTrigger value="builder">Paper builder</TabsTrigger>}
+          {isExam && <TabsTrigger value="seating">Seating generator</TabsTrigger>}
           {g.tabs.map(t => <TabsTrigger key={t} value={t}>{RESOURCES[t].title}</TabsTrigger>)}
         </TabsList>
         {isLib && <TabsContent value="desk"><LibraryDesk /></TabsContent>}
+        {isExam && <TabsContent value="builder"><PaperBuilder /></TabsContent>}
+        {isExam && <TabsContent value="seating"><SeatingGenerator /></TabsContent>}
         {g.tabs.map(t => (
           <TabsContent key={t} value={t}>
             <ResourceManager resource={t}
@@ -61,6 +67,8 @@ function Stats({ group }: { group: GroupKey }) {
     assets: [[String(a.rows.length), 'Assets'], [money(sum(a.rows, 'value')), 'Total value'], [String(a.rows.filter(r => r.condition === 'Needs repair').length), 'Need repair'], [String(a.rows.filter(r => r.condition === 'Under maintenance').length), 'In maintenance']],
     accounts: [[money(sum(a.rows, 'openingBalance')), 'Opening balances'], [money(sum(b.rows, 'debit')), 'Total debit'], [money(sum(b.rows, 'credit')), 'Total credit'],
       [money(sum(a.rows, 'openingBalance') + sum(b.rows, 'credit') - sum(b.rows, 'debit')), 'Trial balance']],
+    examtools: [[String(a.rows.length), 'Questions in bank'], [String(b.rows.length), 'Papers'], [String(b.rows.filter(r => r.status === 'Final').length), 'Final papers'], [String(new Set(a.rows.map(r => r.subject)).size), 'Subjects covered']],
+    support: [[String(a.rows.length), 'Support plans'], [String(a.rows.filter(r => r.status === 'Active').length), 'Active'], [String(a.rows.filter(r => r.reviewDate && String(r.reviewDate) <= today && r.status !== 'Closed').length), 'Reviews due'], [String(b.rows.length), 'Learning profiles']],
   } as Record<GroupKey, [string, string][]>)[group];
   const tones = ['blue', 'green', 'amber', 'red'] as const;
   return (

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
-  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark,
+  School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
@@ -34,6 +34,8 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/yearbook', key: 'yearbook', icon: BookOpen, module: 'classroom' },
   { to: '/online-classes', key: 'onlineClasses', icon: Video, module: 'online' },
   { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
+  { to: '/modules/examtools', key: 'examtools', icon: FileQuestion, module: 'academics' },
+  { to: '/modules/support', key: 'support', icon: HeartHandshake, module: 'students' },
   { to: '/modules/lessons', key: 'lessons', icon: NotebookPen, module: 'lessons' },
   { to: '/modules/behaviour', key: 'behaviour', icon: ShieldAlert, module: 'behaviour' },
   { to: '/modules/meetings', key: 'meetings', icon: Handshake, module: 'meetings' },

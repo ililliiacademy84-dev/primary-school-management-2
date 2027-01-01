@@ -937,6 +937,7 @@ export type ExamsRecordType = {
   resultRemarks?: string | string[];
   /** Links to examTimetable ("Exam Timetable"). "Exam Timetable" */
   examTimetable?: string | string[];
+  marksLocked?: boolean;
 };
 
 /** What you may write when creating or updating a record in the "Exams" table. */
@@ -952,6 +953,7 @@ export type ExamsRecordInput = {
   examMarks: string | string[] | null;
   resultRemarks: string | string[] | null;
   examTimetable: string | string[] | null;
+  marksLocked: string | boolean | null;
 };
 
 /** A record in the "Exam Marks" table, as it is read back. */
@@ -2203,6 +2205,188 @@ export type JournalEntriesRecordInput = {
   narration: string | null;
 };
 
+/** A record in the "Question Bank" table, as it is read back. */
+export type QuestionBankRecordType = {
+  id: string;
+  /** Primary field. "Question" */
+  question?: string;
+  subject?: string;
+  gradeLevel?: string;
+  chapter?: string;
+  questionType?: "Multiple choice" | "True/False" | "Fill in the blank" | "Short answer" | "Long answer" | string;
+  difficulty?: "Easy" | "Medium" | "Hard" | string;
+  options?: string;
+  answer?: string;
+  /** "Marks". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  marks?: number;
+};
+
+/** What you may write when creating or updating a record in the "Question Bank" table. */
+export type QuestionBankRecordInput = {
+  question: string | null;
+  subject: string | null;
+  gradeLevel: string | null;
+  chapter: string | null;
+  questionType: "Multiple choice" | "True/False" | "Fill in the blank" | "Short answer" | "Long answer" | string | null;
+  difficulty: "Easy" | "Medium" | "Hard" | string | null;
+  options: string | null;
+  answer: string | null;
+  marks: string | number | null;
+};
+
+/** A record in the "Question Papers" table, as it is read back. */
+export type QuestionPapersRecordType = {
+  id: string;
+  /** Primary field. "Paper Title" */
+  paperTitle?: string;
+  subject?: string;
+  gradeLevel?: string;
+  examName?: string;
+  /** "Duration Minutes". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  durationMinutes?: number;
+  /** "Total Marks". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  totalMarks?: number;
+  instructions?: string;
+  questionIds?: string;
+  status?: "Draft" | "Final" | string;
+};
+
+/** What you may write when creating or updating a record in the "Question Papers" table. */
+export type QuestionPapersRecordInput = {
+  paperTitle: string | null;
+  subject: string | null;
+  gradeLevel: string | null;
+  examName: string | null;
+  durationMinutes: string | number | null;
+  totalMarks: string | number | null;
+  instructions: string | null;
+  questionIds: string | null;
+  status: "Draft" | "Final" | string | null;
+};
+
+/** A record in the "Question Marks" table, as it is read back. */
+export type QuestionMarksRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  className?: string;
+  examName?: string;
+  subject?: string;
+  /** "Question Number". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  questionNumber?: number;
+  /** "Max Marks". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  maxMarks?: number;
+  /** "Obtained Marks". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  obtainedMarks?: number;
+  comment?: string;
+};
+
+/** What you may write when creating or updating a record in the "Question Marks" table. */
+export type QuestionMarksRecordInput = {
+  studentName: string | null;
+  className: string | null;
+  examName: string | null;
+  subject: string | null;
+  questionNumber: string | number | null;
+  maxMarks: string | number | null;
+  obtainedMarks: string | number | null;
+  comment: string | null;
+};
+
+/** A record in the "Seating Plans" table, as it is read back. */
+export type SeatingPlansRecordType = {
+  id: string;
+  /** Primary field. "Plan Name" */
+  planName?: string;
+  examName?: string;
+  hall?: string;
+  /** "Exam Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  examDate?: string;
+  /** "Rows". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  rows?: number;
+  /** "Columns". 1 decimal places, format: local (e.g. 1,000,000.50) */
+  columns?: number;
+  classes?: string;
+  layout?: string;
+  invigilator?: string;
+};
+
+/** What you may write when creating or updating a record in the "Seating Plans" table. */
+export type SeatingPlansRecordInput = {
+  planName: string | null;
+  examName: string | null;
+  hall: string | null;
+  examDate: string | Date | null;
+  rows: string | number | null;
+  columns: string | number | null;
+  classes: string | null;
+  layout: string | null;
+  invigilator: string | null;
+};
+
+/** A record in the "Support Plans" table, as it is read back. */
+export type SupportPlansRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  className?: string;
+  planType?: "Learning support" | "Behaviour support" | "Health support" | "Gifted & talented" | "Language support" | string;
+  concerns?: string;
+  goals?: string;
+  strategies?: string;
+  responsibleStaff?: string;
+  /** "Start Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  startDate?: string;
+  /** "Review Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  reviewDate?: string;
+  status?: "Active" | "Under review" | "Closed" | string;
+  progressNotes?: string;
+};
+
+/** What you may write when creating or updating a record in the "Support Plans" table. */
+export type SupportPlansRecordInput = {
+  studentName: string | null;
+  className: string | null;
+  planType: "Learning support" | "Behaviour support" | "Health support" | "Gifted & talented" | "Language support" | string | null;
+  concerns: string | null;
+  goals: string | null;
+  strategies: string | null;
+  responsibleStaff: string | null;
+  startDate: string | Date | null;
+  reviewDate: string | Date | null;
+  status: "Active" | "Under review" | "Closed" | string | null;
+  progressNotes: string | null;
+};
+
+/** A record in the "Learning Profiles" table, as it is read back. */
+export type LearningProfilesRecordType = {
+  id: string;
+  /** Primary field. "Student Name" */
+  studentName?: string;
+  className?: string;
+  learningStyle?: "Visual" | "Auditory" | "Reading/Writing" | "Kinesthetic" | "Mixed" | string;
+  strengths?: string;
+  areasToImprove?: string;
+  interests?: string;
+  accommodations?: string;
+  homeLanguage?: string;
+  /** "Last Updated". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  lastUpdated?: string;
+};
+
+/** What you may write when creating or updating a record in the "Learning Profiles" table. */
+export type LearningProfilesRecordInput = {
+  studentName: string | null;
+  className: string | null;
+  learningStyle: "Visual" | "Auditory" | "Reading/Writing" | "Kinesthetic" | "Mixed" | string | null;
+  strengths: string | null;
+  areasToImprove: string | null;
+  interests: string | null;
+  accommodations: string | null;
+  homeLanguage: string | null;
+  lastUpdated: string | Date | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -2283,6 +2467,12 @@ export const zite = {
   schoolAssets: createTableClient<SchoolAssetsRecordType, SchoolAssetsRecordInput>('SchoolAssets'), // "School Assets"
   bankAccounts: createTableClient<BankAccountsRecordType, BankAccountsRecordInput>('BankAccounts'), // "Bank Accounts"
   journalEntries: createTableClient<JournalEntriesRecordType, JournalEntriesRecordInput>('JournalEntries'), // "Journal Entries"
+  questionBank: createTableClient<QuestionBankRecordType, QuestionBankRecordInput>('QuestionBank'), // "Question Bank"
+  questionPapers: createTableClient<QuestionPapersRecordType, QuestionPapersRecordInput>('QuestionPapers'), // "Question Papers"
+  questionMarks: createTableClient<QuestionMarksRecordType, QuestionMarksRecordInput>('QuestionMarks'), // "Question Marks"
+  seatingPlans: createTableClient<SeatingPlansRecordType, SeatingPlansRecordInput>('SeatingPlans'), // "Seating Plans"
+  supportPlans: createTableClient<SupportPlansRecordType, SupportPlansRecordInput>('SupportPlans'), // "Support Plans"
+  learningProfiles: createTableClient<LearningProfilesRecordType, LearningProfilesRecordInput>('LearningProfiles'), // "Learning Profiles"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };

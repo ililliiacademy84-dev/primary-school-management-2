@@ -94,9 +94,20 @@ export const listExams = signedInFn({ method: 'GET', description: 'Exams, tests 
     .filter(e => !isFamily(a) || e.status === 'Published')
     .map(e => ({
       id: e.id, name: e.name ?? '', type: e.examType ?? 'Test', yearId: first(e.academicYear) ?? '', start: d(e.startDate), end: d(e.endDate),
-      maxMarks: e.maxMarks ?? 100, weight: e.weight ?? 1, status: e.status ?? 'Upcoming',
+      maxMarks: e.maxMarks ?? 100, weight: e.weight ?? 1, status: e.status ?? 'Upcoming', locked: Boolean(e.marksLocked),
     }));
 });
+
+export const setMarksLock = signedInFn({ method: 'POST', description: 'Lock or unlock marks entry for an exam' })
+  .validator(z.object({ id: z.string(), locked: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    const a = await requireWrite(context.user, 'academics');
+    if (a.role === 'Teacher' || a.role === 'Homeroom Teacher') throw new ZiteError('FORBIDDEN', 'Only administrators lock marks');
+    const exam = await zite.exams.findOne({ id: data.id, fields: ['name'] });
+    if (!exam) throw new ZiteError('NOT_FOUND', 'Exam not found');
+    await zite.exams.update({ id: data.id, record: { marksLocked: data.locked } });
+    await audit(a, 'Academics', data.locked ? 'Locked marks' : 'Unlocked marks', data.id, exam.name ?? '');
+  });
 
 export const saveExam = signedInFn({ method: 'POST', description: 'Create or update an exam, test or term' })
   .validator(z.object({
@@ -197,7 +208,7 @@ export const getMarkSheet = signedInFn({ method: 'GET', description: 'Students o
     const [students, marks, exam] = await Promise.all([classStudents(data.classId), marksFor([data.examId]), zite.exams.findOne({ id: data.examId })]);
     const m = new Map(marks.filter(x => x.subjectId === data.subjectId).map(x => [x.studentId, x]));
     return {
-      maxMarks: exam?.maxMarks ?? 100, locked: exam?.status === 'Published',
+      maxMarks: exam?.maxMarks ?? 100, locked: exam?.status === 'Published' || Boolean(exam?.marksLocked),
       rows: students.map(s => ({ ...s, obtained: m.get(s.id)?.obtained ?? null, absent: m.get(s.id)?.absent ?? false })),
     };
   });
@@ -213,6 +224,7 @@ export const saveMarks = signedInFn({ method: 'POST', description: 'Save marks f
     const exam = await zite.exams.findOne({ id: data.examId });
     if (!exam) throw new ZiteError('NOT_FOUND', 'Exam not found');
     if (exam.status === 'Published' && a.role !== 'Super Administrator') throw new ZiteError('CONFLICT', 'Results are published; ask an administrator to reopen marks entry');
+    if (exam.marksLocked) throw new ZiteError('CONFLICT', 'Marks for this exam are locked; unlock it first');
     const max = exam.maxMarks ?? 100;
     const allowed = new Set((await classStudents(data.classId)).map(s => s.id));
     const entries = data.entries.filter(e => allowed.has(e.studentId) && (e.absent || e.obtained != null));

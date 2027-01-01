@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { CalendarDays, ClipboardList, Pencil, Plus, Trash2 } from 'lucide-react';
+import { CalendarDays, ClipboardList, Lock, LockOpen, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Input } from '@project/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@project/components/ui/dialog';
-import { deleteExam, deleteExamPaper, listExamPapers, saveExam, saveExamPaper } from '../../lib/academics.functions';
+import { setMarksLock, deleteExam, deleteExamPaper, listExamPapers, saveExam, saveExamPaper } from '../../lib/academics.functions';
 import { lookupsQuery } from '../../lib/queries';
 import { fmtDate, todayISO } from '../../lib/format';
 import { DataTable } from '../DataTable';
@@ -27,6 +27,11 @@ export function ExamsTab() {
     onSuccess: () => { toast.success('Exam deleted'); return qc.invalidateQueries({ queryKey: ['exams'] }); },
     onError: e => toast.error(e.message),
   });
+  const lock = useMutation({
+    mutationFn: (v: { id: string; locked: boolean }) => setMarksLock({ data: v }),
+    onSuccess: (_, v) => { toast.success(v.locked ? 'Marks locked' : 'Marks unlocked'); return qc.invalidateQueries({ queryKey: ['exams'] }); },
+    onError: e => toast.error(e.message),
+  });
   const year = (id: string) => lk?.years.find(y => y.id === id)?.name ?? '';
   return (
     <Panel title="Exams, tests & terms" actions={admin && <Button size="sm" onClick={() => setEdit('new')}><Plus className="h-4 w-4 me-1" />New exam / test</Button>}>
@@ -38,11 +43,12 @@ export function ExamsTab() {
           { key: 'year', header: 'Year', cell: e => year(e.yearId) },
           { key: 'dates', header: 'Dates', cell: e => `${fmtDate(e.start)} – ${fmtDate(e.end)}`, sort: e => e.start },
           { key: 'max', header: 'Max marks', cell: e => e.maxMarks },
-          { key: 'status', header: 'Status', cell: e => <StatusBadge value={e.status} />, sort: e => e.status },
+          { key: 'status', header: 'Status', cell: e => <div className="flex items-center gap-1.5"><StatusBadge value={e.status} />{e.locked && <Lock className="h-3.5 w-3.5 text-muted-foreground" aria-label="Marks locked" />}</div>, sort: e => e.status },
           {
             key: 'act', header: '', cell: e => (
               <div className="flex justify-end">
                 <Button size="sm" variant="ghost" onClick={() => setPapers(e)}><CalendarDays className="h-4 w-4 me-1" />Date sheet</Button>
+                {admin && <Button size="sm" variant="ghost" disabled={lock.isPending} onClick={() => lock.mutate({ id: e.id, locked: !e.locked })}>{e.locked ? <><LockOpen className="h-4 w-4 me-1" />Unlock</> : <><Lock className="h-4 w-4 me-1" />Lock marks</>}</Button>}
                 {admin && <Button size="icon" variant="ghost" onClick={() => setEdit(e)}><Pencil className="h-4 w-4" /></Button>}
                 {admin && <Confirm title={`Delete ${e.name}?`} description="All marks and remarks for it are deleted too." onConfirm={() => del.mutate(e.id)}><Button size="icon" variant="ghost" className="text-destructive"><Trash2 className="h-4 w-4" /></Button></Confirm>}
               </div>

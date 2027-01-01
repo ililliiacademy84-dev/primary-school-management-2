@@ -3501,6 +3501,15 @@
               "inverseFieldId": "f8KuvxcvtcH"
             }
           }
+        },
+        {
+          "id": "frHAxgXqyVD",
+          "sdkName": "marksLocked",
+          "definition": {
+            "name": "Marks Locked",
+            "type": "checkbox",
+            "template": {}
+          }
         }
       ]
     },
@@ -8370,6 +8379,720 @@
             "name": "Narration",
             "type": "long_text",
             "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3GscpfRK8R",
+      "sdkName": "questionBank",
+      "name": "Question Bank",
+      "primaryFieldId": "fjbNvbWukDS",
+      "fields": [
+        {
+          "id": "fjbNvbWukDS",
+          "sdkName": "question",
+          "definition": {
+            "name": "Question",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnLG2pD78h1",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faTpV5ETrwv",
+          "sdkName": "gradeLevel",
+          "definition": {
+            "name": "Grade Level",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbx8iLA5xCe",
+          "sdkName": "chapter",
+          "definition": {
+            "name": "Chapter",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftpuzqgynor",
+          "sdkName": "questionType",
+          "definition": {
+            "name": "Question Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "eCd1",
+                  "label": "Multiple choice",
+                  "color": "purple"
+                },
+                {
+                  "value": "rWKR",
+                  "label": "True/False",
+                  "color": "orange"
+                },
+                {
+                  "value": "oyUW",
+                  "label": "Fill in the blank",
+                  "color": "blue"
+                },
+                {
+                  "value": "iKdK",
+                  "label": "Short answer",
+                  "color": "gray"
+                },
+                {
+                  "value": "sjip",
+                  "label": "Long answer",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "frEabLKjMA2",
+          "sdkName": "difficulty",
+          "definition": {
+            "name": "Difficulty",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "fW6C",
+                  "label": "Easy",
+                  "color": "purple"
+                },
+                {
+                  "value": "pFFj",
+                  "label": "Medium",
+                  "color": "orange"
+                },
+                {
+                  "value": "g88n",
+                  "label": "Hard",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fatATf8bcXD",
+          "sdkName": "options",
+          "definition": {
+            "name": "Options",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ff1CgPoCPnv",
+          "sdkName": "answer",
+          "definition": {
+            "name": "Answer",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8YKAEhw6B7",
+          "sdkName": "marks",
+          "definition": {
+            "name": "Marks",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tpEtNcooED6",
+      "sdkName": "questionPapers",
+      "name": "Question Papers",
+      "primaryFieldId": "fdutouBnVef",
+      "fields": [
+        {
+          "id": "fdutouBnVef",
+          "sdkName": "paperTitle",
+          "definition": {
+            "name": "Paper Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fakL2bZfxYE",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fm7jX6tdzGC",
+          "sdkName": "gradeLevel",
+          "definition": {
+            "name": "Grade Level",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwNPE9xnXce",
+          "sdkName": "examName",
+          "definition": {
+            "name": "Exam Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fny12Dparu6",
+          "sdkName": "durationMinutes",
+          "definition": {
+            "name": "Duration Minutes",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fhTExW8zfq8",
+          "sdkName": "totalMarks",
+          "definition": {
+            "name": "Total Marks",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f8RbEvGtPGQ",
+          "sdkName": "instructions",
+          "definition": {
+            "name": "Instructions",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fxgZPLNHVW5",
+          "sdkName": "questionIds",
+          "definition": {
+            "name": "Question Ids",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgBLvMMKM2k",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "jGdL",
+                  "label": "Draft",
+                  "color": "purple"
+                },
+                {
+                  "value": "nB5N",
+                  "label": "Final",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tnK6hsWqvur",
+      "sdkName": "questionMarks",
+      "name": "Question Marks",
+      "primaryFieldId": "fb8M7Cs6g8H",
+      "fields": [
+        {
+          "id": "fb8M7Cs6g8H",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4GhQtShCuQ",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frWpbQYG4nM",
+          "sdkName": "examName",
+          "definition": {
+            "name": "Exam Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgviZcWJAsN",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fwRQiTUaSrD",
+          "sdkName": "questionNumber",
+          "definition": {
+            "name": "Question Number",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "ftQuXHjgrSW",
+          "sdkName": "maxMarks",
+          "definition": {
+            "name": "Max Marks",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fayb1QnHLcx",
+          "sdkName": "obtainedMarks",
+          "definition": {
+            "name": "Obtained Marks",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fgY4uZuaWY2",
+          "sdkName": "comment",
+          "definition": {
+            "name": "Comment",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcWJuEyHf47",
+      "sdkName": "seatingPlans",
+      "name": "Seating Plans",
+      "primaryFieldId": "fv9drjYAANH",
+      "fields": [
+        {
+          "id": "fv9drjYAANH",
+          "sdkName": "planName",
+          "definition": {
+            "name": "Plan Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "figUYPNGhNL",
+          "sdkName": "examName",
+          "definition": {
+            "name": "Exam Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbwdZqbJrbo",
+          "sdkName": "hall",
+          "definition": {
+            "name": "Hall",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "frP6FP6PisC",
+          "sdkName": "examDate",
+          "definition": {
+            "name": "Exam Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f8Jw4xUsdYh",
+          "sdkName": "rows",
+          "definition": {
+            "name": "Rows",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fesWbmwgatS",
+          "sdkName": "columns",
+          "definition": {
+            "name": "Columns",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fscfFJ819MT",
+          "sdkName": "classes",
+          "definition": {
+            "name": "Classes",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foxADWeaHbX",
+          "sdkName": "layout",
+          "definition": {
+            "name": "Layout",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f6oSc6vC8fH",
+          "sdkName": "invigilator",
+          "definition": {
+            "name": "Invigilator",
+            "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "thC9yGU8rsU",
+      "sdkName": "supportPlans",
+      "name": "Support Plans",
+      "primaryFieldId": "f8FY7U9Z71d",
+      "fields": [
+        {
+          "id": "f8FY7U9Z71d",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f64Tf1cgiKD",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftAauoztpcP",
+          "sdkName": "planType",
+          "definition": {
+            "name": "Plan Type",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "i6kf",
+                  "label": "Learning support",
+                  "color": "purple"
+                },
+                {
+                  "value": "uB2x",
+                  "label": "Behaviour support",
+                  "color": "orange"
+                },
+                {
+                  "value": "sqmA",
+                  "label": "Health support",
+                  "color": "blue"
+                },
+                {
+                  "value": "qMtY",
+                  "label": "Gifted & talented",
+                  "color": "gray"
+                },
+                {
+                  "value": "cQW4",
+                  "label": "Language support",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fo1b7zoKkZQ",
+          "sdkName": "concerns",
+          "definition": {
+            "name": "Concerns",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fmySKgpFmab",
+          "sdkName": "goals",
+          "definition": {
+            "name": "Goals",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f8jSoy2481z",
+          "sdkName": "strategies",
+          "definition": {
+            "name": "Strategies",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f3FfHntizY2",
+          "sdkName": "responsibleStaff",
+          "definition": {
+            "name": "Responsible Staff",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcEvxWDLfzb",
+          "sdkName": "startDate",
+          "definition": {
+            "name": "Start Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fpx2UYTWDZx",
+          "sdkName": "reviewDate",
+          "definition": {
+            "name": "Review Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fafVbg3qjAM",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "8vyQ",
+                  "label": "Active",
+                  "color": "purple"
+                },
+                {
+                  "value": "5ymN",
+                  "label": "Under review",
+                  "color": "orange"
+                },
+                {
+                  "value": "hqeH",
+                  "label": "Closed",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fs7ktLEVBj2",
+          "sdkName": "progressNotes",
+          "definition": {
+            "name": "Progress Notes",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "trCMUWoa5yP",
+      "sdkName": "learningProfiles",
+      "name": "Learning Profiles",
+      "primaryFieldId": "fu8WbnhGify",
+      "fields": [
+        {
+          "id": "fu8WbnhGify",
+          "sdkName": "studentName",
+          "definition": {
+            "name": "Student Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffszFybi3FF",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foGqpuA8CzM",
+          "sdkName": "learningStyle",
+          "definition": {
+            "name": "Learning Style",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "nKGK",
+                  "label": "Visual",
+                  "color": "purple"
+                },
+                {
+                  "value": "1HcT",
+                  "label": "Auditory",
+                  "color": "orange"
+                },
+                {
+                  "value": "qNVQ",
+                  "label": "Reading/Writing",
+                  "color": "blue"
+                },
+                {
+                  "value": "nUG8",
+                  "label": "Kinesthetic",
+                  "color": "gray"
+                },
+                {
+                  "value": "aj2C",
+                  "label": "Mixed",
+                  "color": "red"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fsfAx5Hjok6",
+          "sdkName": "strengths",
+          "definition": {
+            "name": "Strengths",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqnSzYNmpEY",
+          "sdkName": "areasToImprove",
+          "definition": {
+            "name": "Areas To Improve",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fi223pakBV8",
+          "sdkName": "interests",
+          "definition": {
+            "name": "Interests",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fatqaUHBDV2",
+          "sdkName": "accommodations",
+          "definition": {
+            "name": "Accommodations",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsHaN2GU98U",
+          "sdkName": "homeLanguage",
+          "definition": {
+            "name": "Home Language",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "feFk5maiUhY",
+          "sdkName": "lastUpdated",
+          "definition": {
+            "name": "Last Updated",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
           }
         }
       ]
