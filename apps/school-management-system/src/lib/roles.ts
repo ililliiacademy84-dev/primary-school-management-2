@@ -1,5 +1,7 @@
 export const STAFF_ROLES = [
   'Super Administrator',
+  'Administrator',
+  'Supervisor',
   'School Director',
   'Registrar',
   'Teacher',
@@ -53,28 +55,38 @@ export type Module =
   | 'frontdesk'
   | 'lessons'
   | 'assets'
-  | 'accounts';
+  | 'accounts'
+  | 'supervision';
 
 type Access = 'r' | 'w';
 
-export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin', 'inventory', 'payroll', 'transport', 'admissions', 'notices', 'online', 'campuses', 'messages', 'library', 'hostel', 'behaviour', 'meetings', 'frontdesk', 'lessons', 'assets', 'accounts'];
+export const ROLE_MODULES: Module[] = ['dashboard', 'students', 'classes', 'staff', 'attendance', 'health', 'playground', 'finance', 'documents', 'emis', 'reports', 'notifications', 'academics', 'classroom', 'leave', 'complaints', 'admin', 'inventory', 'payroll', 'transport', 'admissions', 'notices', 'online', 'campuses', 'messages', 'library', 'hostel', 'behaviour', 'meetings', 'frontdesk', 'lessons', 'assets', 'accounts', 'supervision'];
 
 const ALL_WRITE: Partial<Record<Module, Access>> = {
   dashboard: 'r', students: 'w', classes: 'w', staff: 'w', attendance: 'w', health: 'w',
   playground: 'w', finance: 'w', documents: 'w', emis: 'w', reports: 'r', notifications: 'w', admin: 'w',
   academics: 'w', classroom: 'w', leave: 'w', complaints: 'w',
   inventory: 'w', payroll: 'w', transport: 'w', admissions: 'w', notices: 'w', online: 'w', campuses: 'w', messages: 'w',
-  library: 'w', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'w',
+  library: 'w', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'w', supervision: 'w',
 };
 
 export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
   'Super Administrator': ALL_WRITE,
+  Administrator: {
+    dashboard: 'r', students: 'r', classes: 'w', staff: 'w', attendance: 'r', documents: 'w', reports: 'r', notifications: 'w',
+    academics: 'r', leave: 'w', complaints: 'w', admin: 'w', admissions: 'w', notices: 'w', campuses: 'r', messages: 'w',
+    frontdesk: 'w', meetings: 'w', assets: 'r', supervision: 'r', finance: 'r',
+  },
+  Supervisor: {
+    dashboard: 'r', students: 'r', classes: 'r', attendance: 'r', academics: 'r', classroom: 'r', lessons: 'r', reports: 'r',
+    notifications: 'r', notices: 'r', leave: 'r', messages: 'w', supervision: 'w',
+  },
   'School Director': {
     dashboard: 'r', students: 'r', classes: 'w', staff: 'w', attendance: 'r', playground: 'w',
     finance: 'r', documents: 'w', emis: 'r', reports: 'r', notifications: 'w',
     academics: 'w', classroom: 'r', leave: 'w', complaints: 'w',
     inventory: 'r', payroll: 'r', transport: 'w', admissions: 'w', notices: 'w', online: 'r', campuses: 'r', messages: 'w',
-    library: 'r', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'r',
+    library: 'r', hostel: 'w', behaviour: 'w', meetings: 'w', frontdesk: 'w', lessons: 'w', assets: 'w', accounts: 'r', supervision: 'w',
   },
   Registrar: {
     dashboard: 'r', students: 'w', classes: 'w', staff: 'r', attendance: 'r', documents: 'w',
@@ -90,15 +102,15 @@ export const PERMISSIONS: Record<Role, Partial<Record<Module, Access>>> = {
   Principal: {
     dashboard: 'r', students: 'r', classes: 'w', staff: 'r', attendance: 'r', playground: 'w', documents: 'w', reports: 'r', notifications: 'w',
     academics: 'w', classroom: 'r', leave: 'w', complaints: 'w', admissions: 'r', notices: 'w', online: 'r', messages: 'w',
-    behaviour: 'w', meetings: 'w', lessons: 'w', library: 'r', hostel: 'r', frontdesk: 'r', assets: 'r',
+    behaviour: 'w', meetings: 'w', lessons: 'w', library: 'r', hostel: 'r', frontdesk: 'r', assets: 'r', supervision: 'w',
   },
   'Vice Principal': {
     dashboard: 'r', students: 'r', classes: 'r', staff: 'r', attendance: 'w', playground: 'w', reports: 'r', notifications: 'r',
-    academics: 'w', classroom: 'r', leave: 'r', complaints: 'w', notices: 'w', online: 'r', messages: 'w', behaviour: 'w', meetings: 'w', lessons: 'w',
+    academics: 'w', classroom: 'r', leave: 'r', complaints: 'w', notices: 'w', online: 'r', messages: 'w', behaviour: 'w', meetings: 'w', lessons: 'w', supervision: 'w',
   },
   'Academic Coordinator': {
     dashboard: 'r', students: 'r', classes: 'r', attendance: 'r', reports: 'r', notifications: 'r', academics: 'w', classroom: 'w',
-    leave: 'r', notices: 'w', online: 'w', messages: 'w', behaviour: 'w', lessons: 'w', meetings: 'r',
+    leave: 'r', notices: 'w', online: 'w', messages: 'w', behaviour: 'w', lessons: 'w', meetings: 'r', supervision: 'w',
   },
   Librarian: { dashboard: 'r', students: 'r', library: 'w', notifications: 'r', notices: 'r', leave: 'r' },
   Receptionist: { dashboard: 'r', frontdesk: 'w', admissions: 'w', complaints: 'r', notifications: 'r', notices: 'r', leave: 'r', messages: 'w' },

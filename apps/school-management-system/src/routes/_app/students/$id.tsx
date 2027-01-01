@@ -29,7 +29,7 @@ export const Route = createFileRoute('/_app/students/$id')({
   component: Profile,
 });
 
-type MoveAction = 'promote' | 'repeat' | 'transferIn' | 'transferOut' | 'archive' | 'restore' | 'graduate';
+type MoveAction = 'promote' | 'repeat' | 'transferIn' | 'transferOut' | 'archive' | 'restore' | 'graduate' | 'suspend' | 'disable' | 'withdraw' | 'admit' | 'reject';
 
 function Profile() {
   const { id } = Route.useParams();
@@ -60,6 +60,11 @@ function Profile() {
               <Button variant="outline" size="sm" onClick={() => setMoving('transferOut')}><ArrowRightLeft className="h-3.5 w-3.5 me-1" />Transfer out</Button>
               {s.status === 'Active' ? <ArchiveButton id={id} /> : <QuickMove id={id} action="restore" label="Restore" icon={<RotateCcw className="h-3.5 w-3.5 me-1" />} />}
               {s.status === 'Active' && <QuickMove id={id} action="graduate" label="Graduate" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
+              {s.status === 'Active' && <QuickMove id={id} action="suspend" label="Suspend" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
+              {s.status === 'Active' && <QuickMove id={id} action="disable" label="Disable" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
+              {s.status === 'Active' && <QuickMove id={id} action="withdraw" label="Withdraw" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
+              {s.status === 'Applicant' && <QuickMove id={id} action="admit" label="Admit" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
+              {s.status === 'Applicant' && <QuickMove id={id} action="reject" label="Reject" icon={<ArrowUpCircle className="h-3.5 w-3.5 me-1" />} />}
             </div>
           )}
         </div>

@@ -1,4 +1,4 @@
-import { BookOpen, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, FileQuestion, HeartHandshake, Receipt, type LucideIcon } from 'lucide-react';
+import { BookOpen, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, FileQuestion, HeartHandshake, Receipt, Eye, type LucideIcon } from 'lucide-react';
 import type { Module } from './roles';
 import type { ResourceKey } from './resources';
 
@@ -13,9 +13,10 @@ export const GROUPS = {
   lessons: { title: 'Lesson plans & syllabus', subtitle: 'Plans with approval, syllabus topics, SLOs and coverage', icon: NotebookPen, module: 'lessons', tabs: ['lessonPlans', 'syllabusTopics'] },
   assets: { title: 'Assets', subtitle: 'School property, equipment, allocation and maintenance', icon: Boxes, module: 'assets', tabs: ['schoolAssets'] },
   accounts: { title: 'Accounts', subtitle: 'Bank & cash accounts, journal vouchers, ledger and trial balance', icon: Landmark, module: 'accounts', tabs: ['bankAccounts', 'journalEntries'] },
-  examtools: { title: 'Exam tools', subtitle: 'Question bank, paper builder, question-wise marks and seating plans', icon: FileQuestion, module: 'academics', tabs: ['questionBank', 'questionPapers', 'questionMarks', 'seatingPlans'] },
+  examtools: { title: 'Exam tools', subtitle: 'Question bank, paper builder, question-wise marks and seating plans', icon: FileQuestion, module: 'academics', tabs: ['questionBank', 'questionPapers', 'questionMarks', 'seatingPlans', 'markReviews'] },
   support: { title: 'Student support', subtitle: 'Support plans with goals and reviews, and learning profiles', icon: HeartHandshake, module: 'students', tabs: ['supportPlans', 'learningProfiles'] },
   fees: { title: 'Fee collection', subtitle: 'Family vouchers, payment promises, instalments, late fees and uploaded receipts', icon: Receipt, module: 'finance', tabs: ['paymentPromises', 'installmentPlans'] },
+  supervision: { title: 'Supervision', subtitle: 'Lesson observations, coaching goals, academic audits and teacher substitutions', icon: Eye, module: 'supervision', tabs: ['classroomObservations', 'coachingGoals', 'academicAudits', 'teacherSubstitutions'] },
 } satisfies Record<string, Group>;
 
 export type GroupKey = keyof typeof GROUPS;

@@ -1170,6 +1170,36 @@
                   "value": "5rFu",
                   "label": "Archived",
                   "color": "gray"
+                },
+                {
+                  "value": "3hFc",
+                  "label": "Applicant",
+                  "color": "red"
+                },
+                {
+                  "value": "4okK",
+                  "label": "Admitted",
+                  "color": "yellow"
+                },
+                {
+                  "value": "eo5J",
+                  "label": "Rejected",
+                  "color": "green"
+                },
+                {
+                  "value": "1roS",
+                  "label": "Suspended",
+                  "color": "pink"
+                },
+                {
+                  "value": "m7Tb",
+                  "label": "Disabled",
+                  "color": "lime"
+                },
+                {
+                  "value": "4NUF",
+                  "label": "Withdrawn",
+                  "color": "tangerine"
                 }
               ],
               "disableColors": false
@@ -9708,6 +9738,555 @@
           "definition": {
             "name": "Value",
             "type": "single_line_text",
+            "template": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "t5zxg5F68yg",
+      "sdkName": "classroomObservations",
+      "name": "Classroom Observations",
+      "primaryFieldId": "f2rcMSWsUAk",
+      "fields": [
+        {
+          "id": "f2rcMSWsUAk",
+          "sdkName": "teacher",
+          "definition": {
+            "name": "Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fdVZxVKoyLc",
+          "sdkName": "observedOn",
+          "definition": {
+            "name": "Observed On",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f1v4wPqo3V9",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f816MybWmWE",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fozbixi2tbG",
+          "sdkName": "lessonTopic",
+          "definition": {
+            "name": "Lesson Topic",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fx1oRwmZKc5",
+          "sdkName": "supervisor",
+          "definition": {
+            "name": "Supervisor",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fw91jRk7RRQ",
+          "sdkName": "rating",
+          "definition": {
+            "name": "Rating",
+            "type": "rating",
+            "template": {
+              "maxRating": 5
+            }
+          }
+        },
+        {
+          "id": "fjvxH4ycFBN",
+          "sdkName": "strengths",
+          "definition": {
+            "name": "Strengths",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fu5gbi1GKZk",
+          "sdkName": "areasToImprove",
+          "definition": {
+            "name": "Areas To Improve",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f9r59dVwSEC",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "f7df",
+                  "label": "Scheduled",
+                  "color": "purple"
+                },
+                {
+                  "value": "g2nA",
+                  "label": "Completed",
+                  "color": "orange"
+                },
+                {
+                  "value": "6QRe",
+                  "label": "Postponed",
+                  "color": "blue"
+                },
+                {
+                  "value": "nANo",
+                  "label": "Sent to Director",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t3j3xTbW9GM",
+      "sdkName": "coachingGoals",
+      "name": "Coaching Goals",
+      "primaryFieldId": "ffRtZYvXRFr",
+      "fields": [
+        {
+          "id": "ffRtZYvXRFr",
+          "sdkName": "goal",
+          "definition": {
+            "name": "Goal",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcNh4WFYPiQ",
+          "sdkName": "teacher",
+          "definition": {
+            "name": "Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fr4KCmouGo6",
+          "sdkName": "supervisor",
+          "definition": {
+            "name": "Supervisor",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fne1mCoc3a1",
+          "sdkName": "targetDate",
+          "definition": {
+            "name": "Target Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fgVDtjaojYw",
+          "sdkName": "progress",
+          "definition": {
+            "name": "Progress",
+            "type": "percent",
+            "template": {
+              "numberFormat": "local",
+              "allowNegative": false,
+              "decimalPlaces": 0,
+              "showProgressBar": false
+            }
+          }
+        },
+        {
+          "id": "fcnX1zj4EcM",
+          "sdkName": "actions",
+          "definition": {
+            "name": "Actions",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fsZhzgHAUUr",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "uzzz",
+                  "label": "Open",
+                  "color": "purple"
+                },
+                {
+                  "value": "8NEn",
+                  "label": "In progress",
+                  "color": "orange"
+                },
+                {
+                  "value": "avkX",
+                  "label": "Achieved",
+                  "color": "blue"
+                },
+                {
+                  "value": "oe1H",
+                  "label": "Dropped",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tagJfur2Emr",
+      "sdkName": "academicAudits",
+      "name": "Academic Audits",
+      "primaryFieldId": "fwDm2r3RfYz",
+      "fields": [
+        {
+          "id": "fwDm2r3RfYz",
+          "sdkName": "auditTitle",
+          "definition": {
+            "name": "Audit Title",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fvxvjK69Nw4",
+          "sdkName": "auditDate",
+          "definition": {
+            "name": "Audit Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "f3uu1mqp6FU",
+          "sdkName": "area",
+          "definition": {
+            "name": "Area",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fhW5Joj9rQi",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fjT8zGDw4kJ",
+          "sdkName": "auditor",
+          "definition": {
+            "name": "Auditor",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4iPbk5CiQB",
+          "sdkName": "syllabusCoverage",
+          "definition": {
+            "name": "Syllabus Coverage",
+            "type": "percent",
+            "template": {
+              "numberFormat": "local",
+              "allowNegative": false,
+              "decimalPlaces": 0,
+              "showProgressBar": false
+            }
+          }
+        },
+        {
+          "id": "fpbYvrNthWA",
+          "sdkName": "findings",
+          "definition": {
+            "name": "Findings",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f281buvPrjc",
+          "sdkName": "recommendations",
+          "definition": {
+            "name": "Recommendations",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ftk7u1S4EfJ",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "391N",
+                  "label": "Draft",
+                  "color": "purple"
+                },
+                {
+                  "value": "kiw5",
+                  "label": "Sent to Director",
+                  "color": "orange"
+                },
+                {
+                  "value": "dKXT",
+                  "label": "Closed",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "t6AHQQNmC8K",
+      "sdkName": "teacherSubstitutions",
+      "name": "Teacher Substitutions",
+      "primaryFieldId": "fsgMcBVaSq8",
+      "fields": [
+        {
+          "id": "fsgMcBVaSq8",
+          "sdkName": "substitutionDate",
+          "definition": {
+            "name": "Substitution Date",
+            "type": "date",
+            "template": {
+              "dateFormat": "local"
+            }
+          }
+        },
+        {
+          "id": "fv3rkjExRRn",
+          "sdkName": "absentTeacher",
+          "definition": {
+            "name": "Absent Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fcFdy7kh8js",
+          "sdkName": "substituteTeacher",
+          "definition": {
+            "name": "Substitute Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpBv3HT2XZ7",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fgge9uVfpvX",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f5vfAzJ7sF2",
+          "sdkName": "period",
+          "definition": {
+            "name": "Period",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4zF1X18xcN",
+          "sdkName": "reason",
+          "definition": {
+            "name": "Reason",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1GtAivG6Xt",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "1G9i",
+                  "label": "Assigned",
+                  "color": "purple"
+                },
+                {
+                  "value": "28uX",
+                  "label": "Done",
+                  "color": "orange"
+                },
+                {
+                  "value": "6qWa",
+                  "label": "Cancelled",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tcTECiAktzy",
+      "sdkName": "markReviews",
+      "name": "Mark Reviews",
+      "primaryFieldId": "f7pxreuNuSY",
+      "fields": [
+        {
+          "id": "f7pxreuNuSY",
+          "sdkName": "examName",
+          "definition": {
+            "name": "Exam Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffzxQX5QYZG",
+          "sdkName": "className",
+          "definition": {
+            "name": "Class Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "foEXxae8scP",
+          "sdkName": "subject",
+          "definition": {
+            "name": "Subject",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fqjouafuzH6",
+          "sdkName": "teacher",
+          "definition": {
+            "name": "Teacher",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f4DzcMfDaV9",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "gcnC",
+                  "label": "Draft",
+                  "color": "purple"
+                },
+                {
+                  "value": "rQaJ",
+                  "label": "Submitted",
+                  "color": "orange"
+                },
+                {
+                  "value": "b7vw",
+                  "label": "Returned",
+                  "color": "blue"
+                },
+                {
+                  "value": "re3T",
+                  "label": "Approved",
+                  "color": "gray"
+                },
+                {
+                  "value": "6QJY",
+                  "label": "Locked",
+                  "color": "red"
+                },
+                {
+                  "value": "d93z",
+                  "label": "Published",
+                  "color": "yellow"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fdQGFRjWrYy",
+          "sdkName": "reviewerComments",
+          "definition": {
+            "name": "Reviewer Comments",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fbGAjjaLRC6",
+          "sdkName": "history",
+          "definition": {
+            "name": "History",
+            "type": "long_text",
             "template": {}
           }
         }

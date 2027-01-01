@@ -498,6 +498,72 @@ export const RESOURCES = {
       { key: 'schedule', label: 'Schedule (filled automatically if empty)', kind: 'textarea' },
     ],
   },
+  classroomObservations: {
+    table: 'classroomObservations', module: 'supervision', title: 'Lesson observations', singular: 'observation',
+    fields: [
+      { key: 'teacher', label: 'Teacher', kind: 'text', required: true, list: true },
+      { key: 'observedOn', label: 'Date', kind: 'date', required: true, list: true },
+      { key: 'className', label: 'Class', kind: 'text', list: true },
+      { key: 'subject', label: 'Subject', kind: 'text', list: true },
+      { key: 'lessonTopic', label: 'Lesson topic', kind: 'text' },
+      { key: 'supervisor', label: 'Supervisor', kind: 'text' },
+      { key: 'rating', label: 'Rating (1-5)', kind: 'number', list: true },
+      { key: 'strengths', label: 'Strengths', kind: 'textarea' },
+      { key: 'areasToImprove', label: 'Areas to improve', kind: 'textarea' },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Scheduled', 'Completed', 'Postponed', 'Sent to Director'], list: true },
+    ],
+  },
+  coachingGoals: {
+    table: 'coachingGoals', module: 'supervision', title: 'Coaching goals', singular: 'coaching goal',
+    fields: [
+      { key: 'goal', label: 'Goal', kind: 'text', required: true, list: true },
+      { key: 'teacher', label: 'Teacher', kind: 'text', required: true, list: true },
+      { key: 'supervisor', label: 'Supervisor', kind: 'text' },
+      { key: 'targetDate', label: 'Target date', kind: 'date', list: true },
+      { key: 'progress', label: 'Progress (0-1, e.g. 0.5 = 50%)', kind: 'number', list: true },
+      { key: 'actions', label: 'Agreed actions & follow-up', kind: 'textarea' },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Open', 'In progress', 'Achieved', 'Dropped'], list: true },
+    ],
+  },
+  academicAudits: {
+    table: 'academicAudits', module: 'supervision', title: 'Academic audits', singular: 'audit',
+    fields: [
+      { key: 'auditTitle', label: 'Audit', kind: 'text', required: true, list: true },
+      { key: 'auditDate', label: 'Date', kind: 'date', list: true },
+      { key: 'area', label: 'Area (records, syllabus, marking...)', kind: 'text', list: true },
+      { key: 'className', label: 'Class', kind: 'text' },
+      { key: 'auditor', label: 'Auditor', kind: 'text' },
+      { key: 'syllabusCoverage', label: 'Syllabus coverage (0-1)', kind: 'number', list: true },
+      { key: 'findings', label: 'Findings', kind: 'textarea' },
+      { key: 'recommendations', label: 'Recommendations', kind: 'textarea' },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Draft', 'Sent to Director', 'Closed'], list: true },
+    ],
+  },
+  teacherSubstitutions: {
+    table: 'teacherSubstitutions', module: 'supervision', title: 'Substitutions', singular: 'substitution',
+    fields: [
+      { key: 'substitutionDate', label: 'Date', kind: 'date', required: true, list: true },
+      { key: 'absentTeacher', label: 'Absent teacher', kind: 'text', required: true, list: true },
+      { key: 'substituteTeacher', label: 'Substitute', kind: 'text', required: true, list: true },
+      { key: 'className', label: 'Class', kind: 'text', list: true },
+      { key: 'subject', label: 'Subject', kind: 'text' },
+      { key: 'period', label: 'Period', kind: 'text', list: true },
+      { key: 'reason', label: 'Reason', kind: 'text' },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Assigned', 'Done', 'Cancelled'], list: true },
+    ],
+  },
+  markReviews: {
+    table: 'markReviews', module: 'academics', title: 'Marks approval', singular: 'mark sheet',
+    fields: [
+      { key: 'examName', label: 'Exam', kind: 'text', required: true, list: true },
+      { key: 'className', label: 'Class', kind: 'text', required: true, list: true },
+      { key: 'subject', label: 'Subject', kind: 'text', required: true, list: true },
+      { key: 'teacher', label: 'Teacher', kind: 'text', list: true },
+      { key: 'status', label: 'Status', kind: 'select', options: ['Draft', 'Submitted', 'Returned', 'Approved', 'Locked', 'Published'], list: true },
+      { key: 'reviewerComments', label: 'Reviewer comments', kind: 'textarea' },
+      { key: 'history', label: 'History (filled automatically)', kind: 'textarea' },
+    ],
+  },
 } satisfies Record<string, { table: string; module: Module; title: string; singular: string; fields: FieldDef[] }>;
 
 export type ResourceKey = keyof typeof RESOURCES;

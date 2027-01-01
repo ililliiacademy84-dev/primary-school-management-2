@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { signedInFn, ZiteError } from 'zitejs/start';
 import { zite } from 'zitejs/db';
 import { audit, first, getActor, today } from './actor.server';
-import { canRead, canWrite } from './roles';
+import { canRead, canWrite, TEACHING_ROLES, type Role } from './roles';
 import { isFamily } from './family.server';
 import { numSetting } from './settings.server';
 import { RESOURCES, RESOURCE_KEYS, type FieldDef, type ResourceKey, type Row } from './resources';
@@ -79,6 +79,20 @@ export const saveResource = signedInFn({ method: 'POST', description: 'Create or
       }).join('\n');
     }
     const t = table(data.resource);
+    if (data.resource === 'markReviews') {
+      const prev = data.id ? await t.findOne({ id: data.id }) : null;
+      const from = String(prev?.status ?? ''), to = String(record.status ?? from ?? 'Draft') || 'Draft';
+      const teacher = TEACHING_ROLES.includes(a.role as Role);
+      if (teacher && !['Draft', 'Submitted'].includes(to)) throw new ZiteError('FORBIDDEN', 'Teachers can only save or submit marks; a coordinator approves them');
+      if (teacher && ['Approved', 'Locked', 'Published'].includes(from)) throw new ZiteError('FORBIDDEN', 'These marks are approved or locked; ask the coordinator to reopen them');
+      if (to === 'Approved' && from !== 'Submitted' && from !== 'Approved') throw new ZiteError('BAD_REQUEST', 'Only submitted marks can be approved');
+      if (to === 'Locked' && !['Approved', 'Locked'].includes(from)) throw new ZiteError('BAD_REQUEST', 'Approve the marks before locking them');
+      if (to === 'Published' && !['Locked', 'Published'].includes(from)) throw new ZiteError('BAD_REQUEST', 'Lock the marks before publishing');
+      if (to === 'Returned' && !record.reviewerComments) throw new ZiteError('BAD_REQUEST', 'Add comments explaining what to correct');
+      record.status = to;
+      const line = from !== to ? `${today()} — ${from || 'New'} → ${to} by ${context.user.name || context.user.email}` : '';
+      record.history = [String(prev?.history ?? ''), line].filter(Boolean).join('\n');
+    }
     const r = data.id ? await t.update({ id: data.id, record }) : await t.create({ record });
     await audit(a, def.title, data.id ? 'Updated' : 'Created', r.id);
     return { id: r.id };

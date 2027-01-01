@@ -80,6 +80,8 @@ function Stats({ group }: { group: GroupKey }) {
     support: [[String(a.rows.length), 'Support plans'], [String(a.rows.filter(r => r.status === 'Active').length), 'Active'], [String(a.rows.filter(r => r.reviewDate && String(r.reviewDate) <= today && r.status !== 'Closed').length), 'Reviews due'], [String(b.rows.length), 'Learning profiles']],
     fees: [[String(a.rows.filter(r => r.status === 'Pending').length), 'Pending promises'], [String(a.rows.filter(r => r.status === 'Pending' && r.promiseDate && String(r.promiseDate) < today).length), 'Promises overdue'],
       [String(b.rows.filter(r => r.status === 'Active').length), 'Active instalment plans'], [String(b.rows.filter(r => r.status === 'Defaulted').length), 'Defaulted plans']],
+    supervision: [[String(a.rows.length), 'Observations'], [`${a.rows.filter(r => r.rating).length ? (sum(a.rows, 'rating') / a.rows.filter(r => r.rating).length).toFixed(1) : '–'}`, 'Avg. rating'],
+      [String(b.rows.filter(r => r.status === 'Open' || r.status === 'In progress').length), 'Open coaching goals'], [String(b.rows.filter(r => r.status === 'Achieved').length), 'Goals achieved']],
   } as Record<GroupKey, [string, string][]>)[group];
   const tones = ['blue', 'green', 'amber', 'red'] as const;
   return (

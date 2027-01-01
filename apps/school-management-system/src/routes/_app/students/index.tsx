@@ -89,7 +89,7 @@ function Students() {
         toolbar={<>
           <Pick value={level} onChange={setLevel} placeholder={t('level')} allLabel={`${t('level')}: ${t('all')}`} options={lk.levels.map(l => ({ id: l.id, name: l.code }))} />
           <Pick value={classId} onChange={setClassId} placeholder={t('class')} allLabel={`${t('class')}: ${t('all')}`} options={lk.classes.filter(c => !level || c.levelId === level)} />
-          <Pick value={status} onChange={setStatus} placeholder={t('status')} allLabel={`${t('status')}: ${t('all')}`} options={['Active', 'Transferred', 'Graduated', 'Archived'].map(s => ({ id: s, name: s }))} />
+          <Pick value={status} onChange={setStatus} placeholder={t('status')} allLabel={`${t('status')}: ${t('all')}`} options={['Applicant', 'Admitted', 'Active', 'Suspended', 'Disabled', 'Transferred', 'Withdrawn', 'Graduated', 'Rejected', 'Archived'].map(s => ({ id: s, name: s }))} />
         </>}
       />
     </div>

@@ -6,7 +6,7 @@ import { logout } from 'zitejs/auth';
 import {
   Bell, CalendarRange, ClipboardCheck, FileSpreadsheet, GraduationCap, HeartPulse, IdCard, LayoutDashboard, LogOut, Menu,
   School, Search, ClipboardList, UsersRound, QrCode, BookOpen, Package, Banknote, Bus, UserPlus, Megaphone, Video, Building2, BookMarked, Award, Inbox, Settings, UserRound, Users, Wallet, Trophy, BarChart3, Home, Languages, MessageSquare, FileQuestion, PiggyBank, Fingerprint, Globe, Workflow, ScanFace, BedDouble, ShieldAlert, Handshake, DoorOpen, NotebookPen, Boxes, Landmark, HeartHandshake, Receipt, SlidersHorizontal,
-} from 'lucide-react';
+  Eye } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@project/components/lib/utils';
 import { Sheet, SheetContent } from '@project/components/ui/sheet';
@@ -37,6 +37,7 @@ const NAV: { to: string; key: TKey; icon: LucideIcon; module: Module | 'portal' 
   { to: '/requests', key: 'requests', icon: Inbox, module: 'leave' },
   { to: '/modules/examtools', key: 'examtools', icon: FileQuestion, module: 'academics' },
   { to: '/modules/support', key: 'support', icon: HeartHandshake, module: 'students' },
+  { to: '/modules/supervision', key: 'supervision', icon: Eye, module: 'supervision' },
   { to: '/modules/lessons', key: 'lessons', icon: NotebookPen, module: 'lessons' },
   { to: '/modules/behaviour', key: 'behaviour', icon: ShieldAlert, module: 'behaviour' },
   { to: '/modules/meetings', key: 'meetings', icon: Handshake, module: 'meetings' },

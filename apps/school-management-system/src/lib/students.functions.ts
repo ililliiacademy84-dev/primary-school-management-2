@@ -171,7 +171,7 @@ export const saveStudent = signedInFn({ method: 'POST', description: 'Register a
 
 export const moveStudent = signedInFn({ method: 'POST', description: 'Promote, repeat, transfer or archive a student' })
   .validator(z.object({
-    id: z.string(), action: z.enum(['promote', 'repeat', 'transferIn', 'transferOut', 'archive', 'restore', 'graduate']),
+    id: z.string(), action: z.enum(['promote', 'repeat', 'transferIn', 'transferOut', 'archive', 'restore', 'graduate', 'suspend', 'disable', 'withdraw', 'admit', 'reject']),
     classId: z.string().optional(), notes: z.string().default(''),
   }))
   .handler(async ({ data, context }) => {
@@ -195,7 +195,8 @@ async function applyMove(id: string, name: string, action: string, classId: stri
     await zite.students.update({ id, record: { status: 'Transferred' } });
     await zite.enrollments.create({ record: { label: `${name} · Transfer Out`, student: id, enrollmentType: 'Transfer Out', effectiveDate: today(), notes } });
   } else {
-    const status = action === 'archive' ? 'Archived' : action === 'graduate' ? 'Graduated' : 'Active';
+    const map: Record<string, string> = { archive: 'Archived', graduate: 'Graduated', suspend: 'Suspended', disable: 'Disabled', withdraw: 'Withdrawn', admit: 'Admitted', reject: 'Rejected' };
+    const status = map[action] ?? 'Active';
     await zite.students.update({ id, record: { status } });
   }
 }

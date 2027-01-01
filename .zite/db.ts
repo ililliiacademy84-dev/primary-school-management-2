@@ -418,7 +418,7 @@ export type StudentsRecordType = {
   class?: string | string[];
   /** "Enrollment Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
   enrollmentDate?: string;
-  status?: "Active" | "Transferred" | "Graduated" | "Archived" | string;
+  status?: "Active" | "Transferred" | "Graduated" | "Archived" | "Applicant" | "Admitted" | "Rejected" | "Suspended" | "Disabled" | "Withdrawn" | string;
   hasAllergyAlert?: boolean;
   email?: string;
   account?: string | string[];
@@ -465,7 +465,7 @@ export type StudentsRecordInput = {
   emergencyContactPhone: string | null;
   class: string | string[] | null;
   enrollmentDate: string | Date | null;
-  status: "Active" | "Transferred" | "Graduated" | "Archived" | string | null;
+  status: "Active" | "Transferred" | "Graduated" | "Archived" | "Applicant" | "Admitted" | "Rejected" | "Suspended" | "Disabled" | "Withdrawn" | string | null;
   hasAllergyAlert: string | boolean | null;
   email: string | null;
   account: string | string[] | null;
@@ -2562,6 +2562,144 @@ export type ControlSettingsRecordInput = {
   value: string | null;
 };
 
+/** A record in the "Classroom Observations" table, as it is read back. */
+export type ClassroomObservationsRecordType = {
+  id: string;
+  /** Primary field. "Teacher" */
+  teacher?: string;
+  /** "Observed On". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  observedOn?: string;
+  className?: string;
+  subject?: string;
+  lessonTopic?: string;
+  supervisor?: string;
+  /** "Rating". Max rating: 5 */
+  rating?: number;
+  strengths?: string;
+  areasToImprove?: string;
+  status?: "Scheduled" | "Completed" | "Postponed" | "Sent to Director" | string;
+};
+
+/** What you may write when creating or updating a record in the "Classroom Observations" table. */
+export type ClassroomObservationsRecordInput = {
+  teacher: string | null;
+  observedOn: string | Date | null;
+  className: string | null;
+  subject: string | null;
+  lessonTopic: string | null;
+  supervisor: string | null;
+  rating: string | number | null;
+  strengths: string | null;
+  areasToImprove: string | null;
+  status: "Scheduled" | "Completed" | "Postponed" | "Sent to Director" | string | null;
+};
+
+/** A record in the "Coaching Goals" table, as it is read back. */
+export type CoachingGoalsRecordType = {
+  id: string;
+  /** Primary field. "Goal" */
+  goal?: string;
+  teacher?: string;
+  supervisor?: string;
+  /** "Target Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  targetDate?: string;
+  /** "Progress". 0 decimal places */
+  progress?: number;
+  actions?: string;
+  status?: "Open" | "In progress" | "Achieved" | "Dropped" | string;
+};
+
+/** What you may write when creating or updating a record in the "Coaching Goals" table. */
+export type CoachingGoalsRecordInput = {
+  goal: string | null;
+  teacher: string | null;
+  supervisor: string | null;
+  targetDate: string | Date | null;
+  progress: string | number | null;
+  actions: string | null;
+  status: "Open" | "In progress" | "Achieved" | "Dropped" | string | null;
+};
+
+/** A record in the "Academic Audits" table, as it is read back. */
+export type AcademicAuditsRecordType = {
+  id: string;
+  /** Primary field. "Audit Title" */
+  auditTitle?: string;
+  /** "Audit Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  auditDate?: string;
+  area?: string;
+  className?: string;
+  auditor?: string;
+  /** "Syllabus Coverage". 0 decimal places */
+  syllabusCoverage?: number;
+  findings?: string;
+  recommendations?: string;
+  status?: "Draft" | "Sent to Director" | "Closed" | string;
+};
+
+/** What you may write when creating or updating a record in the "Academic Audits" table. */
+export type AcademicAuditsRecordInput = {
+  auditTitle: string | null;
+  auditDate: string | Date | null;
+  area: string | null;
+  className: string | null;
+  auditor: string | null;
+  syllabusCoverage: string | number | null;
+  findings: string | null;
+  recommendations: string | null;
+  status: "Draft" | "Sent to Director" | "Closed" | string | null;
+};
+
+/** A record in the "Teacher Substitutions" table, as it is read back. */
+export type TeacherSubstitutionsRecordType = {
+  id: string;
+  /** Primary field. "Substitution Date". Date-only field (YYYY-MM-DD string), null when unset, display as "local" format */
+  substitutionDate?: string;
+  absentTeacher?: string;
+  substituteTeacher?: string;
+  className?: string;
+  subject?: string;
+  period?: string;
+  reason?: string;
+  status?: "Assigned" | "Done" | "Cancelled" | string;
+};
+
+/** What you may write when creating or updating a record in the "Teacher Substitutions" table. */
+export type TeacherSubstitutionsRecordInput = {
+  substitutionDate: string | Date | null;
+  absentTeacher: string | null;
+  substituteTeacher: string | null;
+  className: string | null;
+  subject: string | null;
+  period: string | null;
+  reason: string | null;
+  status: "Assigned" | "Done" | "Cancelled" | string | null;
+};
+
+/** A record in the "Mark Reviews" table, as it is read back. */
+export type MarkReviewsRecordType = {
+  id: string;
+  /** Primary field. "Exam Name" */
+  examName?: string;
+  className?: string;
+  subject?: string;
+  teacher?: string;
+  status?: "Draft" | "Submitted" | "Returned" | "Approved" | "Locked" | "Published" | string;
+  reviewerComments?: string;
+  history?: string;
+};
+
+/** What you may write when creating or updating a record in the "Mark Reviews" table. */
+export type MarkReviewsRecordInput = {
+  examName: string | null;
+  className: string | null;
+  subject: string | null;
+  teacher: string | null;
+  status: "Draft" | "Submitted" | "Returned" | "Approved" | "Locked" | "Published" | string | null;
+  reviewerComments: string | null;
+  history: string | null;
+};
+
 export interface ZiteAuthUser {
   id: string;
   name: string;
@@ -2655,6 +2793,11 @@ export const zite = {
   recycleBin: createTableClient<RecycleBinRecordType, RecycleBinRecordInput>('RecycleBin'), // "Recycle Bin"
   loginHistory: createTableClient<LoginHistoryRecordType, LoginHistoryRecordInput>('LoginHistory'), // "Login History"
   controlSettings: createTableClient<ControlSettingsRecordType, ControlSettingsRecordInput>('ControlSettings'), // "Control Settings"
+  classroomObservations: createTableClient<ClassroomObservationsRecordType, ClassroomObservationsRecordInput>('ClassroomObservations'), // "Classroom Observations"
+  coachingGoals: createTableClient<CoachingGoalsRecordType, CoachingGoalsRecordInput>('CoachingGoals'), // "Coaching Goals"
+  academicAudits: createTableClient<AcademicAuditsRecordType, AcademicAuditsRecordInput>('AcademicAudits'), // "Academic Audits"
+  teacherSubstitutions: createTableClient<TeacherSubstitutionsRecordType, TeacherSubstitutionsRecordInput>('TeacherSubstitutions'), // "Teacher Substitutions"
+  markReviews: createTableClient<MarkReviewsRecordType, MarkReviewsRecordInput>('MarkReviews'), // "Mark Reviews"
   sql: createSqlClient(),
   auth: createAuthClient<ZiteAuthUser>(),
 };
